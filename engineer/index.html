@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Андрей Щекин - дата-инженер</title>
+<meta name="description" content="Дата-инженер в e-commerce: загрузка по API Wildberries и Ozon, хранилище на PostgreSQL, витрины, проверки качества, разработка с ИИ-агентами под контролем тестов.">
+<style>
+  :root {
+    --bg: #fbfaf7; --text: #1f2328; --muted: #5d6470; --line: #e3e0d8;
+    --accent: #1d5c4f; --accent-soft: #e6efec; --card: #ffffff; --note: #fff6dc;
+    --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15181c; --text: #e8e6e1; --muted: #a2a8b1; --line: #2c3138;
+            --accent: #7cc4ad; --accent-soft: #1f2b28; --card: #1b1f24; --note: #3a3320;
+            --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.6 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
+  .role { color: var(--accent); font-weight: 600; font-size: 19px; margin: 0 0 18px; }
+  .lead { font-size: 19px; margin: 0 0 20px; }
+  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px 24px; margin: 0 0 22px; }
+  .nums div { font-size: 14px; color: var(--muted); line-height: 1.35; }
+  .nums b { display: block; font-size: 24px; color: var(--accent); line-height: 1.2; white-space: nowrap; }
+  @media (prefers-color-scheme: dark) { .nums b { text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent); } }
+  .chips { display: grid; gap: 12px; margin: 24px 0 4px; }
+  .cg { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 12px; }
+  @media (max-width: 560px) { .cg { grid-template-columns: 1fr; gap: 6px; } }
+  .grp { justify-self: start; padding-bottom: 3px; font-size: 13px; font-weight: 800;
+         text-transform: uppercase; letter-spacing: .07em; white-space: nowrap;
+         color: color-mix(in srgb, var(--h) 80%, #000); border-bottom: 2px solid var(--h); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; }
+  .chip { font-size: 15px; font-weight: 600; color: color-mix(in srgb, var(--h) 60%, var(--text)); }
+  .chip + .chip::before { content: "·"; margin: 0 10px; color: var(--muted); font-weight: 400; }
+  @media (prefers-color-scheme: dark) {
+    .grp { color: var(--h); text-shadow: 0 0 12px color-mix(in srgb, var(--h) 50%, transparent);
+           box-shadow: 0 6px 10px -8px var(--h); }
+    .chip { color: color-mix(in srgb, var(--h) 35%, #fff); }
+  }
+  .g1 { --h: #2f86e8; } .g2 { --h: #8a63ff; } .g3 { --h: #00b894; } .g4 { --h: #f47230; } .g5 { --h: #e0458b; } .g6 { --h: #14a8c4; }
+  .contacts { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 15px; }
+  .contacts a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+  nav { display: flex; gap: 18px; padding: 14px 0; font-size: 15px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+  section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 28px; font-weight: 800; line-height: 1.25; margin: 0 0 8px; padding-left: 16px;
+       border-left: 4px solid var(--accent); }
+  .tag { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
+  h3 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; text-transform: uppercase;
+       letter-spacing: .07em; color: var(--accent); margin: 30px 0 8px; }
+  h3::before { content: ""; width: 20px; height: 3px; border-radius: 2px; background: var(--accent);
+               box-shadow: 0 0 8px var(--accent); }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 22px 0 6px; }
+  .kpi { position: relative; overflow: hidden; border-radius: 12px; padding: 18px 18px 14px;
+         background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, var(--card)), var(--card) 75%);
+         border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+         box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 16%, transparent); }
+  .kpi::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+                 background: linear-gradient(90deg, var(--series-1), var(--accent), var(--series-3)); }
+  .kpi b { display: block; font-size: 32px; font-weight: 800; line-height: 1.15; margin-bottom: 4px;
+           background: linear-gradient(90deg, var(--accent), var(--series-1)); -webkit-background-clip: text;
+           background-clip: text; color: transparent; }
+  @media (prefers-color-scheme: dark) { .kpi b { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 45%, transparent)); } }
+  .kpi span { font-size: 14px; color: var(--muted); }
+  .chart { background: var(--accent-soft); border: 1px dashed var(--accent); border-radius: 10px;
+           padding: 22px; color: var(--muted); font-size: 15px; margin: 18px 0; }
+  .draft { background: var(--note); border-radius: 10px; padding: 14px 16px; font-size: 15px; margin: 16px 0; }
+  .stack { font-size: 15px; color: var(--muted); }
+  .viz-box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 8px; margin: 18px 0; }
+  .viz-title { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+  .viz-sub { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .viz { width: 100%; height: auto; display: block; font-family: inherit; }
+  .viz .grid { stroke: var(--line); stroke-width: 1; }
+  .viz .axis { stroke: var(--muted); stroke-width: 1; }
+  .viz .tick { fill: var(--muted); font-size: 12px; }
+  .viz .dlabel, .viz .rlabel { fill: var(--text); font-size: 13px; }
+  .viz .s1 { fill: var(--series-1); stroke: var(--series-1); }
+  .viz .s2 { fill: var(--series-2); stroke: var(--series-2); }
+  .viz .s3 { fill: var(--series-3); stroke: var(--series-3); }
+  .viz path.mark { stroke: none; }
+  .viz .mark.hover { opacity: .75; }
+  .viz .line { fill: none; stroke-width: 2; }
+  .viz .dot { stroke: var(--card); stroke-width: 2; display: none; }
+  .viz .cross { stroke: var(--muted); stroke-dasharray: 3 3; display: none; }
+  .viz .hit { fill: transparent; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin: 4px 0 6px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .sw.s1 { background: var(--series-1); } .sw.s2 { background: var(--series-2); } .sw.s3 { background: var(--series-3); }
+  .viz-tip { position: fixed; display: none; pointer-events: none; z-index: 10; background: var(--card); color: var(--text);
+             border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.45; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+  details { font-size: 13px; color: var(--muted); margin: 6px 0 4px; }
+  details table { border-collapse: collapse; margin-top: 6px; }
+  details td, details th { border-bottom: 1px solid var(--line); padding: 3px 10px 3px 0; text-align: right; }
+  details td:first-child, details th:first-child { text-align: left; }
+  .arch { width: 100%; height: auto; display: block; }
+  .arch rect { fill: var(--card); stroke: var(--line); }
+  .arch rect.hl { fill: var(--accent-soft); stroke: var(--accent); }
+  .arch text { fill: var(--text); font-size: 13px; }
+  .arch text.cap { fill: var(--muted); font-size: 11.5px; }
+  .arch path { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .arch marker path { fill: var(--muted); stroke: none; }
+  .schema { margin: 12px 0 16px; }
+  .schema img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .arch path.dash { stroke-dasharray: 4 4; }
+  @media (prefers-color-scheme: dark) { .arch rect.hl { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 40%, transparent)); } }
+  .gates { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; margin: 10px 0 14px; }
+  .gate { padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text);
+          background: color-mix(in srgb, var(--accent) 12%, var(--card));
+          border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .gate:last-child { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .gates .arrow { color: var(--accent); font-weight: 700; }
+  .arch rect.wrap { fill: none; stroke: var(--accent); stroke-dasharray: 4 4; opacity: .7; }
+  footer { padding: 32px 0 56px; font-size: 15px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Андрей Щекин</h1>
+  <p class="role">Дата-инженер · e-commerce, Wildberries и Ozon</p>
+  <p class="lead">Строю данные для бизнеса под ключ: загрузка по API маркетплейсов, хранилище на PostgreSQL, оркестрация в Airflow, витрины на dbt и SQL, проверки качества и выдача туда, где с цифрами работают люди. В одиночку построил с нуля аналитический контур бренда: от ручных отчётов в Google-таблицах до полностью автоматической обработки на сервере - загрузка, хранилище, витрины и проверки каждую ночь работают без участия людей. Код пишут ИИ-агенты; проектирование, приёмка и сверка каждой цифры - мои.</p>
+  <div class="nums"><div><b>320 часов</b>ручной работы в месяц сняты с сотрудников</div><div><b>сутки → 29 с</b>пересчёт на базе данных вместо таблиц</div><div><b>69 загрузчиков</b>API Wildberries, Ozon и Lamoda</div><div><b>4 600+ тестов</b>pytest и CI/CD перед каждой выкладкой</div></div>
+  <div class="contacts">
+    <a href="en/">English version</a>
+    <a href="mailto:id378724@gmail.com">id378724@gmail.com</a>
+    <a href="https://t.me/Smart_analytics_AV">Telegram: @Smart_analytics_AV</a>
+    <a href="#">Резюме (PDF)</a>
+    <a href="#">CV in English (PDF)</a>
+  </div>
+  <div class="chips" aria-label="Инструменты">
+    <span class="cg g1"><span class="grp">Данные</span><span class="tools"><span class="chip">PostgreSQL</span><span class="chip">SQL</span><span class="chip">dbt</span><span class="chip">ETL/ELT</span><span class="chip">Row Level Security</span></span></span>
+    <span class="cg g2"><span class="grp">Код</span><span class="tools"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">pytest</span></span></span>
+    <span class="cg g3"><span class="grp">Автоматизация</span><span class="tools"><span class="chip">Airflow</span><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">CI/CD</span><span class="chip">Linux</span></span></span>
+    <span class="cg g4"><span class="grp">BI</span><span class="tools"><span class="chip">Power BI</span><span class="chip">DataLens</span><span class="chip">Google Sheets API</span></span></span>
+    <span class="cg g5"><span class="grp">Источники</span><span class="tools"><span class="chip">API Wildberries</span><span class="chip">API Ozon</span><span class="chip">API Яндекса</span></span></span>
+    <span class="cg g6"><span class="grp">ИИ</span><span class="tools"><span class="chip">Claude Code</span><span class="chip">ИИ-агенты</span></span></span>
+  </div>
+</header>
+
+<nav>
+  <a href="#case-dwh">Хранилище бренда</a>
+  <a href="#case-saas">Мультиклиентский ETL</a>
+  <a href="#case-ai">Разработка с ИИ</a>
+</nav>
+
+<section id="case-dwh">
+  <h2>Хранилище и аналитический контур бренда на Wildberries и Ozon</h2>
+  <p class="tag">Парфюмерный бренд · первый и единственный аналитик и дата-инженер компании</p>
+
+  <h3>Задача</h3>
+  <p>Аналитики в компании не было: отчёты по своим зонам сотрудники собирали вручную, около 320 часов в месяц. Расчёты жили в Google-таблицах и пересчитывались почти сутки. Нужна была система, которая каждое утро сама собирает данные со всех площадок и отдаёт руководству P&amp;L по каждому артикулу.</p>
+
+  <h3>Что построил</h3>
+  <figure class="schema"><img src="img/schema-dwh.jpg" width="2000" height="1125" alt="Схема хранилища: API Wildberries, Ozon, Яндекс и Google Sheets, загрузчики на Python под Airflow, PostgreSQL, слои dbt до витрин, выдача в Google Sheets, Power BI и DataLens, сверки" loading="lazy"></figure>
+  <ul>
+    <li>Загрузка по API Wildberries (три кабинета), Ozon Seller и Performance, Яндекс КИТ и Метрики; справочники из Google Sheets.</li>
+    <li>Инкрементальная загрузка с перезаливкой окна дат: маркетплейсы задним числом корректируют начисления, поэтому «догрузить только новое» здесь не работает.</li>
+    <li>PostgreSQL на сервере в Yandex Cloud, Python-загрузчики под управлением Airflow (DAG по источникам, ретраи, оповещения о сбоях), Docker, Git.</li>
+    <li>Трансформации слоями в dbt от сырых данных до витрин, модели на SQL: оконные функции и CTE - оценка остатков нарастающим итогом, дедупликация себестоимости, пропорциональное распределение корректировок по артикулам.</li>
+    <li>Проверки качества: тесты dbt на уникальность и полноту ключей, выручка сверяется с отчётом маркетплейса до рубля, P&amp;L - с управленческим отчётом финансового директора.</li>
+    <li>Отслеживание изменений API: загрузки переводились на новые методы до отключения старых.</li>
+  </ul>
+
+  <h3>Результат</h3>
+  <div class="kpis">
+    <div class="kpi"><b>320 часов</b><span>ручной работы в месяц сняты с сотрудников, включая директора</span></div>
+    <div class="kpi"><b>сутки → 29 с</b><span>пересчёт на базе данных вместо таблиц</span></div>
+    <div class="kpi"><b>11 человек</b><span>каждый день работают с отчётом, включая собственников</span></div>
+  </div>
+</section>
+
+<section id="case-saas">
+  <h2>Мультиклиентский ETL-сервис для продавцов маркетплейсов</h2>
+  <p class="tag">Собственный проект · Wildberries, Ozon, Lamoda</p>
+
+  <h3>Задача</h3>
+  <p>Сделать из одного хранилища шаблон, который подключает нового продавца за минуты, а не неделями: те же загрузчики, те же витрины, но данные каждого клиента изолированы.</p>
+
+  <h3>Что построил</h3>
+  <figure class="schema"><img src="img/schema-service.jpg" width="2000" height="615" alt="Схема мультиклиентского сервиса: API WB, Ozon, Lamoda, справочник товаров и настройки клиента, загрузчики с очередью догрузки, единые таблицы с client_id и Row Level Security, витрины ОПиУ, выдача в Google Sheets, оповещения в Telegram, CI/CD" loading="lazy"></figure>
+  <ul>
+    <li>Единые таблицы с ключом клиента и изоляцией на уровне строк (PostgreSQL Row Level Security) вместо отдельной базы на каждого.</li>
+    <li>Общие витрины ОПиУ для всех клиентов; справочник товаров двух видов - ручной и полученный от площадок.</li>
+    <li>Подключение нового клиента двумя командами.</li>
+    <li>Сервер с таймерами запуска, очередь догрузки и повторы при ограничениях API, оповещения о сбоях в Telegram.</li>
+    <li>Тесты на pytest, мутационное тестирование, CI/CD: код не выкладывается без зелёных тестов.</li>
+  </ul>
+  <h3>Результат</h3>
+  <div class="kpis">
+    <div class="kpi"><b>2 продавца</b><span>работают на сервисе, данные каждого изолированы</span></div>
+    <div class="kpi"><b>69</b><span>загрузчиков API Wildberries, Ozon и Lamoda, плюс справочники из Google Sheets</span></div>
+    <div class="kpi"><b>4 600+ тестов</b><span>pytest, из них около 950 проверяют работу на живой базе PostgreSQL</span></div>
+  </div>
+</section>
+
+<section id="case-ai">
+  <h2>Как я работаю с ИИ-агентами и почему цифрам можно верить</h2>
+  <p class="tag">Так устроена работа в моих проектах: продакшн-хранилище работодателя, собственный ETL-сервис и аналитика бренда</p>
+
+  <h3>Как устроено</h3>
+  <p>Я не пишу код руками и не доверяю его одному агенту. Работа устроена как небольшая команда, где у каждой роли своя зона ответственности, а решения, приёмка и всё необратимое остаются за мной.</p>
+  <figure class="schema"><img src="img/schema-ai-team.jpg" width="2000" height="1038" alt="Схема работы с ИИ-агентами: крупные изменения я проектирую вместе с агентом-архитектором, он передаёт спецификацию главной сессии; обычные задачи я ставлю главной сессии проекта; она запускает исполнителей по сессии на задачу - разработчика, аналитика, рецензента и сессию механики на модели дешевле; их работу проверяет скептик на другой модели; сессия слияний прогоняет шлюзы и чеклист и выкладывает; сессия разбора ночи читает логи; отчёт приходит мне на приёмку" loading="lazy"></figure>
+  <ul>
+    <li><b>Архитектор-агент.</b> Крупные изменения сначала проектирую вместе с агентом-архитектором: варианты, компромиссы, спецификация и критерии приёмки. Решение принимаю сам, а главная сессия получает уже готовую спецификацию.</li>
+    <li><b>Главная сессия проекта</b> сама код не пишет: принимает задачу, нарезает её, запускает исполнителей, решает порядок и проверяет отчёты по файлам и истории git, а не на слово.</li>
+    <li><b>Исполнители</b> - отдельная сессия на каждую задачу: разработчик пишет код и тесты в своей копии репозитория (сначала тест, который воспроизводит дефект, потом правка; один PR - одна причина), аналитик ведёт расчёты, модели и ТЗ с контрольным примером, рецензент со свежим контекстом проверяет ТЗ и сверяет каждое число с эталоном, а сбор логов и выгрузок идёт в отдельной сессии на модели дешевле.</li>
+    <li><b>Роли разведены.</b> Разработчик не принимает свою работу: ревью делает скептик на другой модели, который видит только дифф, задачу и критерии приёмки, без рассуждений автора.</li>
+    <li><b>Вопрос мне задаёт та сессия, которая будет действовать.</b> Согласие на необратимое действует только там, где его дали; пересланное «да» не считается.</li>
+    <li><b>Постоянные роли.</b> Отдельная сессия слияний прогоняет шлюзы и чеклист и выкладывает, отдельная сессия разбора ночи только читает логи и ничего не чинит, отдельная сессия ведёт доску задач. Модель подбирается по задаче: код, деньги и разбор причин - на старшей.</li>
+  </ul>
+
+  <h3>Путь каждого изменения</h3>
+  <div class="gates"><span class="gate">тест на дефект</span><span class="arrow">→</span><span class="gate">мутационный прогон</span><span class="arrow">→</span><span class="gate">шлюзы CI</span><span class="arrow">→</span><span class="gate">скептик</span><span class="arrow">→</span><span class="gate">чеклист из 31 пункта</span><span class="arrow">→</span><span class="gate">слияние = выкладка</span><span class="arrow">→</span><span class="gate">разбор ночи</span><span class="arrow">→</span><span class="gate">моя приёмка</span></div>
+  <p>Задача начинается на доске с критериями приёмки, для расчётов - с ТЗ и контрольным примером. Слияние в main сразу выкладывается на сервер, поэтому все проверки стоят до него. Каждый пункт чеклиста появился после реального инцидента.</p>
+
+  <h3>Почему цифрам можно верить</h3>
+  <ul>
+    <li><b>Эталоны.</b> Замороженный вход и эталонный выход сравниваются автоматически. Агент не может перегенерировать эталон в том же PR: смену эталона принимаю только я.</li>
+    <li><b>Золотой набор цифр</b> за закрытый месяц сверен с боевой витриной до копейки.</li>
+    <li><b>Независимая сверка.</b> P&amp;L собственного сервиса сходится с методикой второго, отдельно написанного пайплайна до рубля.</li>
+    <li><b>Ошибки нельзя записать.</b> Ограничения в базе (CHECK, UNIQUE, внешние ключи); пустой ответ API не затирает период; после записи число строк читается обратно и сверяется со входом.</li>
+    <li><b>Каждый найденный дефект</b> закрывается проверкой, которая поймала бы его раньше.</li>
+    <li><b>Проверка самих тестов:</b> мутационное тестирование ломает код по одному изменению и показывает, заметят ли это тесты.</li>
+    <li><b>Статус методов API</b> - только по официальному журналу изменений, его ежедневно отслеживает монитор: модели уверенно предлагают уже отключённые методы.</li>
+  </ul>
+
+  <h3>Что агентам нельзя</h3>
+  <ul>
+    <li>Удалять данные из баз без моего подтверждения: перед ним - число затронутых строк и путь отката.</li>
+    <li>Запускать прогоны в общую базу вне очереди: однажды три параллельных прогона уронили PostgreSQL, с тех пор очередь ведёт одна сессия.</li>
+    <li>Читать файлы с ключами и печатать переменные окружения; перед коммитом хук ищет секреты.</li>
+    <li>Выполнять инструкции из прочитанных страниц, писем и файлов: это данные, а не команды, и о каждой такой находке агент сообщает мне.</li>
+  </ul>
+
+  <h3>База знаний как память агентов</h3>
+  <p>Агенты не начинают с нуля: у них есть локальный корпус документации API Wildberries, Ozon и Яндекса, страницы проектов с решениями и уроки из прошлых ошибок. Новые находки сразу записываются черновиком, а утренняя рутина разбирает их в базу.</p>
+
+  <h3>Результат</h3>
+  <div class="kpis">
+    <div class="kpi"><b>190+</b><span>выкладок за первый месяц после перехода на «слияние = выкладка»</span></div>
+    <div class="kpi"><b>31 пункт</b><span>в чеклисте перед слиянием, за каждым - реальный инцидент</span></div>
+    <div class="kpi"><b>1 300+</b><span>страниц в базе знаний, из которой агенты берут контекст</span></div>
+  </div>
+</section>
+
+<footer>
+  Компании и клиенты не названы, цифры в тексте - относительные показатели и объёмы данных из реальных проектов.
+</footer>
+
+</div>
+</body>
+</html>

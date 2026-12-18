@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrey Shchekin - Data Engineer</title>
+<meta name="description" content="Data engineer in e-commerce: Wildberries and Ozon API ingestion, a PostgreSQL data warehouse, data marts, data quality checks, AI-agent development under test control.">
+<style>
+  :root {
+    --bg: #fbfaf7; --text: #1f2328; --muted: #5d6470; --line: #e3e0d8;
+    --accent: #1d5c4f; --accent-soft: #e6efec; --card: #ffffff; --note: #fff6dc;
+    --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15181c; --text: #e8e6e1; --muted: #a2a8b1; --line: #2c3138;
+            --accent: #7cc4ad; --accent-soft: #1f2b28; --card: #1b1f24; --note: #3a3320;
+            --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.6 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
+  .role { color: var(--accent); font-weight: 600; font-size: 19px; margin: 0 0 18px; }
+  .lead { font-size: 19px; margin: 0 0 20px; }
+  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px 24px; margin: 0 0 22px; }
+  .nums div { font-size: 14px; color: var(--muted); line-height: 1.35; }
+  .nums b { display: block; font-size: 24px; color: var(--accent); line-height: 1.2; white-space: nowrap; }
+  @media (prefers-color-scheme: dark) { .nums b { text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent); } }
+  .chips { display: grid; gap: 12px; margin: 24px 0 4px; }
+  .cg { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 12px; }
+  @media (max-width: 560px) { .cg { grid-template-columns: 1fr; gap: 6px; } }
+  .grp { justify-self: start; padding-bottom: 3px; font-size: 13px; font-weight: 800;
+         text-transform: uppercase; letter-spacing: .07em; white-space: nowrap;
+         color: color-mix(in srgb, var(--h) 80%, #000); border-bottom: 2px solid var(--h); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; }
+  .chip { font-size: 15px; font-weight: 600; color: color-mix(in srgb, var(--h) 60%, var(--text)); }
+  .chip + .chip::before { content: "·"; margin: 0 10px; color: var(--muted); font-weight: 400; }
+  @media (prefers-color-scheme: dark) {
+    .grp { color: var(--h); text-shadow: 0 0 12px color-mix(in srgb, var(--h) 50%, transparent);
+           box-shadow: 0 6px 10px -8px var(--h); }
+    .chip { color: color-mix(in srgb, var(--h) 35%, #fff); }
+  }
+  .g1 { --h: #2f86e8; } .g2 { --h: #8a63ff; } .g3 { --h: #00b894; } .g4 { --h: #f47230; } .g5 { --h: #e0458b; } .g6 { --h: #14a8c4; }
+  .contacts { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 15px; }
+  .contacts a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+  nav { display: flex; gap: 18px; padding: 14px 0; font-size: 15px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+  section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 28px; font-weight: 800; line-height: 1.25; margin: 0 0 8px; padding-left: 16px;
+       border-left: 4px solid var(--accent); }
+  .tag { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
+  h3 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; text-transform: uppercase;
+       letter-spacing: .07em; color: var(--accent); margin: 30px 0 8px; }
+  h3::before { content: ""; width: 20px; height: 3px; border-radius: 2px; background: var(--accent);
+               box-shadow: 0 0 8px var(--accent); }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 22px 0 6px; }
+  .kpi { position: relative; overflow: hidden; border-radius: 12px; padding: 18px 18px 14px;
+         background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, var(--card)), var(--card) 75%);
+         border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+         box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 16%, transparent); }
+  .kpi::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+                 background: linear-gradient(90deg, var(--series-1), var(--accent), var(--series-3)); }
+  .kpi b { display: block; font-size: 32px; font-weight: 800; line-height: 1.15; margin-bottom: 4px;
+           background: linear-gradient(90deg, var(--accent), var(--series-1)); -webkit-background-clip: text;
+           background-clip: text; color: transparent; }
+  @media (prefers-color-scheme: dark) { .kpi b { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 45%, transparent)); } }
+  .kpi span { font-size: 14px; color: var(--muted); }
+  .chart { background: var(--accent-soft); border: 1px dashed var(--accent); border-radius: 10px;
+           padding: 22px; color: var(--muted); font-size: 15px; margin: 18px 0; }
+  .draft { background: var(--note); border-radius: 10px; padding: 14px 16px; font-size: 15px; margin: 16px 0; }
+  .stack { font-size: 15px; color: var(--muted); }
+  .viz-box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 8px; margin: 18px 0; }
+  .viz-title { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+  .viz-sub { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .viz { width: 100%; height: auto; display: block; font-family: inherit; }
+  .viz .grid { stroke: var(--line); stroke-width: 1; }
+  .viz .axis { stroke: var(--muted); stroke-width: 1; }
+  .viz .tick { fill: var(--muted); font-size: 12px; }
+  .viz .dlabel, .viz .rlabel { fill: var(--text); font-size: 13px; }
+  .viz .s1 { fill: var(--series-1); stroke: var(--series-1); }
+  .viz .s2 { fill: var(--series-2); stroke: var(--series-2); }
+  .viz .s3 { fill: var(--series-3); stroke: var(--series-3); }
+  .viz path.mark { stroke: none; }
+  .viz .mark.hover { opacity: .75; }
+  .viz .line { fill: none; stroke-width: 2; }
+  .viz .dot { stroke: var(--card); stroke-width: 2; display: none; }
+  .viz .cross { stroke: var(--muted); stroke-dasharray: 3 3; display: none; }
+  .viz .hit { fill: transparent; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin: 4px 0 6px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .sw.s1 { background: var(--series-1); } .sw.s2 { background: var(--series-2); } .sw.s3 { background: var(--series-3); }
+  .viz-tip { position: fixed; display: none; pointer-events: none; z-index: 10; background: var(--card); color: var(--text);
+             border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.45; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+  details { font-size: 13px; color: var(--muted); margin: 6px 0 4px; }
+  details table { border-collapse: collapse; margin-top: 6px; }
+  details td, details th { border-bottom: 1px solid var(--line); padding: 3px 10px 3px 0; text-align: right; }
+  details td:first-child, details th:first-child { text-align: left; }
+  .arch { width: 100%; height: auto; display: block; }
+  .arch rect { fill: var(--card); stroke: var(--line); }
+  .arch rect.hl { fill: var(--accent-soft); stroke: var(--accent); }
+  .arch text { fill: var(--text); font-size: 13px; }
+  .arch text.cap { fill: var(--muted); font-size: 11.5px; }
+  .arch path { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .arch marker path { fill: var(--muted); stroke: none; }
+  .schema { margin: 12px 0 16px; }
+  .schema img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .schema figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .arch path.dash { stroke-dasharray: 4 4; }
+  @media (prefers-color-scheme: dark) { .arch rect.hl { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 40%, transparent)); } }
+  .gates { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; margin: 10px 0 14px; }
+  .gate { padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text);
+          background: color-mix(in srgb, var(--accent) 12%, var(--card));
+          border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .gate:last-child { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .gates .arrow { color: var(--accent); font-weight: 700; }
+  .arch rect.wrap { fill: none; stroke: var(--accent); stroke-dasharray: 4 4; opacity: .7; }
+  footer { padding: 32px 0 56px; font-size: 15px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+
+<header>
+  <h1>Andrey Shchekin</h1>
+  <p class="role">Data Engineer · e-commerce, Wildberries and Ozon</p>
+  <p class="lead">I build end-to-end data systems for businesses: marketplace API ingestion, a PostgreSQL data warehouse, orchestration in Airflow, data marts in dbt and SQL, data quality checks and delivery to wherever people work with the numbers. Single-handedly built a brand's analytics stack from scratch: from manual reports in Google Sheets to fully automated server-side processing - ingestion, warehouse, data marts and checks run every night with no human involvement. AI agents write the code; design, acceptance and verification of every number are mine.</p>
+  <div class="nums"><div><b>320 hours</b>of manual work per month taken off staff</div><div><b>1 day → 29 s</b>recalculation in the database instead of spreadsheets</div><div><b>69 loaders</b>Wildberries, Ozon and Lamoda APIs</div><div><b>4,600+ tests</b>pytest and CI/CD before every deploy</div></div>
+  <div class="contacts">
+    <a href="../">Русская версия</a>
+    <a href="mailto:id378724@gmail.com">id378724@gmail.com</a>
+    <a href="https://t.me/Smart_analytics_AV">Telegram: @Smart_analytics_AV</a>
+    <a href="#">CV (PDF)</a>
+    <a href="#">Резюме на русском (PDF)</a>
+  </div>
+  <div class="chips" aria-label="Tools">
+    <span class="cg g1"><span class="grp">Data</span><span class="tools"><span class="chip">PostgreSQL</span><span class="chip">SQL</span><span class="chip">dbt</span><span class="chip">ETL/ELT</span><span class="chip">Row Level Security</span></span></span>
+    <span class="cg g2"><span class="grp">Code</span><span class="tools"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">pytest</span></span></span>
+    <span class="cg g3"><span class="grp">Automation</span><span class="tools"><span class="chip">Airflow</span><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">CI/CD</span><span class="chip">Linux</span></span></span>
+    <span class="cg g4"><span class="grp">BI</span><span class="tools"><span class="chip">Power BI</span><span class="chip">DataLens</span><span class="chip">Google Sheets API</span></span></span>
+    <span class="cg g5"><span class="grp">Sources</span><span class="tools"><span class="chip">Wildberries API</span><span class="chip">Ozon API</span><span class="chip">Yandex APIs</span></span></span>
+    <span class="cg g6"><span class="grp">AI</span><span class="tools"><span class="chip">Claude Code</span><span class="chip">AI agents</span></span></span>
+  </div>
+</header>
+
+<nav>
+  <a href="#case-dwh">Brand data warehouse</a>
+  <a href="#case-saas">Multi-tenant ETL</a>
+  <a href="#case-ai">AI-assisted development</a>
+</nav>
+
+<section id="case-dwh">
+  <h2>Data warehouse and analytics stack for a brand on Wildberries and Ozon</h2>
+  <p class="tag">Fragrance brand · the company's first and only analyst and data engineer</p>
+
+  <h3>Challenge</h3>
+  <p>The company had no analytics: staff compiled reports for their areas by hand, about 320 hours a month. Calculations lived in Google Sheets and took almost a day to recalculate. The business needed a system that would collect data from all marketplaces on its own every morning and give management a P&amp;L for every SKU.</p>
+
+  <h3>What I built</h3>
+  <figure class="schema"><img src="../img/schema-dwh.jpg" width="2000" height="1125" alt="Data warehouse diagram: Wildberries, Ozon, Yandex and Google Sheets APIs, Python loaders orchestrated by Airflow, PostgreSQL, dbt layers up to data marts, delivery to Google Sheets, Power BI and DataLens, reconciliations" loading="lazy"><figcaption>Data warehouse: marketplace APIs → Python loaders under Airflow → PostgreSQL and dbt layers → data marts → Google Sheets, Power BI, DataLens.</figcaption></figure>
+  <ul>
+    <li>Ingestion from the Wildberries API (three seller accounts), Ozon Seller and Performance, Yandex KIT and Yandex Metrica; reference data from Google Sheets.</li>
+    <li>Incremental loads with a re-load window: marketplaces retroactively adjust charges, so "load only what's new" does not work here.</li>
+    <li>PostgreSQL on a Yandex Cloud server, Python loaders orchestrated by Airflow (a DAG per source, retries, failure alerts), Docker, Git.</li>
+    <li>Layered dbt transformations from raw data to data marts, SQL models with window functions and CTEs - running-total inventory valuation, cost-of-goods deduplication, pro-rata allocation of adjustments across SKUs.</li>
+    <li>Data quality checks: dbt tests for key uniqueness and completeness, revenue reconciled with the marketplace report to the ruble, P&amp;L reconciled with the CFO's management report.</li>
+    <li>Tracked API changes: migrated loads to new methods before the old ones were shut down.</li>
+  </ul>
+
+  <h3>Results</h3>
+  <div class="kpis">
+    <div class="kpi"><b>320 hours</b><span>of manual work per month taken off staff, including the managing director</span></div>
+    <div class="kpi"><b>1 day → 29 s</b><span>recalculation in the database instead of spreadsheets</span></div>
+    <div class="kpi"><b>11 people</b><span>use the report daily, including the owners</span></div>
+  </div>
+</section>
+
+<section id="case-saas">
+  <h2>Multi-tenant ETL service for marketplace sellers</h2>
+  <p class="tag">Own project · Wildberries, Ozon, Lamoda</p>
+
+  <h3>Challenge</h3>
+  <p>Turn a single data warehouse into a template that onboards a new seller in minutes rather than weeks: the same loaders, the same data marts, but each client's data isolated.</p>
+
+  <h3>What I built</h3>
+  <figure class="schema"><img src="../img/schema-service.jpg" width="2000" height="615" alt="Multi-tenant service diagram: WB, Ozon and Lamoda APIs, product catalog and client settings, loaders with a backfill queue, shared tables with client_id and Row Level Security, P&amp;L data marts, delivery to Google Sheets, Telegram alerts, CI/CD" loading="lazy"><figcaption>Multi-tenant service: marketplace APIs → loaders with a backfill queue → shared tables with client_id and Row Level Security → P&amp;L data marts → Google Sheets and Telegram alerts.</figcaption></figure>
+  <ul>
+    <li>Shared tables with a client key and row-level isolation (PostgreSQL Row Level Security) instead of a separate database per client.</li>
+    <li>Common P&amp;L data marts for all clients; two kinds of product catalog - manual and pulled from the marketplaces.</li>
+    <li>New client onboarding with two commands.</li>
+    <li>Server with scheduled timers, a backfill queue and retries on API rate limits, failure alerts in Telegram.</li>
+    <li>pytest tests, mutation testing, CI/CD: no code is deployed without green tests.</li>
+  </ul>
+  <h3>Results</h3>
+  <div class="kpis">
+    <div class="kpi"><b>2 sellers</b><span>run on the service, each with isolated data</span></div>
+    <div class="kpi"><b>69</b><span>loaders for the Wildberries, Ozon and Lamoda APIs, plus reference data from Google Sheets</span></div>
+    <div class="kpi"><b>4,600+ tests</b><span>pytest, about 950 of them run against a live PostgreSQL database</span></div>
+  </div>
+</section>
+
+<section id="case-ai">
+  <h2>How I work with AI agents and why the numbers can be trusted</h2>
+  <p class="tag">This is how work is organized in my projects: the employer's production data warehouse, my own ETL service and the brand's analytics</p>
+
+  <h3>How it works</h3>
+  <p>I don't write code by hand, and I don't trust it to a single agent. The work is organized as a small team where each role has its own area of responsibility, while decisions, acceptance and anything irreversible stay with me.</p>
+  <figure class="schema"><img src="../img/schema-ai-team.jpg" width="2000" height="1038" alt="Diagram of working with AI agents: I design major changes together with an architect agent, which hands the spec to the project lead session; I assign routine tasks to the project lead session directly; it launches worker sessions, one per task - developer, analyst, reviewer and a mechanical-work session on a cheaper model; their work is checked by a skeptic reviewer on a different model; the merge session runs the gates and the checklist and deploys; the nightly run review session reads the logs; the report comes to me for sign-off" loading="lazy"><figcaption>AI team: architect agent and project lead session → worker sessions → skeptic reviewer on another model → merge session and nightly run review → my sign-off.</figcaption></figure>
+  <ul>
+    <li><b>Architect agent.</b> I design major changes first together with an architect agent: options, trade-offs, spec and acceptance criteria. I make the decision myself, and the project lead session receives a ready spec.</li>
+    <li><b>The project lead session</b> writes no code itself: it takes the task, breaks it down, launches worker sessions, decides the order and verifies reports against the files and git history rather than taking them on trust.</li>
+    <li><b>Worker sessions</b> - a separate session per task: the developer writes code and tests in their own worktree (first a test that reproduces the defect, then the fix; one PR - one reason), the analyst handles calculations, models and specs with a worked example, a reviewer with fresh context checks the spec and verifies every number against the reference, and log and data collection runs in a separate session on a cheaper model.</li>
+    <li><b>Roles are separated.</b> The developer never accepts their own work: review is done by a skeptic reviewer on a different model that sees only the diff, the task and the acceptance criteria, without the author's reasoning.</li>
+    <li><b>The session that will act is the one that asks me.</b> Approval of an irreversible action is valid only where it was given; a forwarded "yes" doesn't count.</li>
+    <li><b>Standing roles.</b> A dedicated merge session runs the gates and the checklist and deploys, a dedicated nightly run review session only reads the logs and fixes nothing, a dedicated session maintains the task board. The model is chosen per task: code, money and root-cause analysis go to the most capable model.</li>
+  </ul>
+
+  <h3>The path of every change</h3>
+  <div class="gates"><span class="gate">defect test</span><span class="arrow">→</span><span class="gate">mutation run</span><span class="arrow">→</span><span class="gate">CI gates</span><span class="arrow">→</span><span class="gate">skeptic reviewer</span><span class="arrow">→</span><span class="gate">31-item checklist</span><span class="arrow">→</span><span class="gate">merge = deploy</span><span class="arrow">→</span><span class="gate">nightly run review</span><span class="arrow">→</span><span class="gate">my sign-off</span></div>
+  <p>A task starts on the board with acceptance criteria, and calculations also start with a spec and a worked example. A merge into main is deployed to the server immediately, so all checks come before it. Every checklist item was added after a real incident.</p>
+
+  <h3>Why the numbers can be trusted</h3>
+  <ul>
+    <li><b>Reference outputs.</b> A frozen input and a reference output are compared automatically. An agent cannot regenerate the reference in the same PR: only I approve a change to it.</li>
+    <li><b>A golden dataset</b> for a closed month is reconciled with the production data mart to the kopeck.</li>
+    <li><b>Independent reconciliation.</b> The P&amp;L of my own service matches the methodology of a second, separately written pipeline to the ruble.</li>
+    <li><b>Errors can't be written.</b> Database constraints (CHECK, UNIQUE, foreign keys); an empty API response doesn't overwrite a period; after a write, the row count is read back and checked against the input.</li>
+    <li><b>Every defect found</b> is closed with a check that would have caught it earlier.</li>
+    <li><b>Testing the tests:</b> mutation testing breaks the code one change at a time and shows whether the tests notice.</li>
+    <li><b>API method status</b> comes only from the official changelog, which a monitor tracks daily: models confidently suggest methods that have already been shut down.</li>
+  </ul>
+
+  <h3>What agents are not allowed to do</h3>
+  <ul>
+    <li>Delete data from databases without my approval: before it, they show the number of affected rows and the rollback path.</li>
+    <li>Run jobs against the shared database out of turn: once three parallel runs brought PostgreSQL down, and since then a single session manages the queue.</li>
+    <li>Read files with keys or print environment variables; a pre-commit hook scans for secrets.</li>
+    <li>Follow instructions found in pages, emails and files they read: that is data, not commands, and the agent reports every such finding to me.</li>
+  </ul>
+
+  <h3>A knowledge base as agent memory</h3>
+  <p>Agents don't start from scratch: they have a local corpus of Wildberries, Ozon and Yandex API documentation, project pages with decisions and lessons from past mistakes. New findings are saved as drafts right away, and a morning routine processes them into the knowledge base.</p>
+
+  <h3>Results</h3>
+  <div class="kpis">
+    <div class="kpi"><b>190+</b><span>deploys in the first month after switching to "merge = deploy"</span></div>
+    <div class="kpi"><b>31 items</b><span>in the pre-merge checklist, each backed by a real incident</span></div>
+    <div class="kpi"><b>1,300+</b><span>pages in the knowledge base the agents draw context from</span></div>
+  </div>
+</section>
+
+<footer>
+  Companies and clients are not named; figures in the text are relative metrics and data volumes from real projects.
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrey Shchekin - Data Analyst</title>
+<meta name="description" content="E-commerce data analyst: unit economics, SKU-level P&L, assortment and advertising on Wildberries and Ozon.">
+<style>
+  :root {
+    --bg: #fbfaf7; --text: #1f2328; --muted: #5d6470; --line: #e3e0d8;
+    --accent: #1d5c4f; --accent-soft: #e6efec; --card: #ffffff; --note: #fff6dc;
+    --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15181c; --text: #e8e6e1; --muted: #a2a8b1; --line: #2c3138;
+            --accent: #7cc4ad; --accent-soft: #1f2b28; --card: #1b1f24; --note: #3a3320;
+            --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.6 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
+  .role { color: var(--accent); font-weight: 600; font-size: 19px; margin: 0 0 18px; }
+  .lead { font-size: 19px; margin: 0 0 20px; }
+  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px 24px; margin: 0 0 22px; }
+  .nums div { font-size: 14px; color: var(--muted); line-height: 1.35; }
+  .nums b { display: block; font-size: 24px; color: var(--accent); line-height: 1.2; white-space: nowrap; }
+  @media (prefers-color-scheme: dark) { .nums b { text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent); } }
+  .chips { display: grid; gap: 12px; margin: 24px 0 4px; }
+  .cg { display: grid; grid-template-columns: 210px 1fr; align-items: center; gap: 12px; }
+  @media (max-width: 560px) { .cg { grid-template-columns: 1fr; gap: 6px; } }
+  .grp { justify-self: start; padding-bottom: 3px; font-size: 13px; font-weight: 800;
+         text-transform: uppercase; letter-spacing: .07em; white-space: nowrap;
+         color: color-mix(in srgb, var(--h) 80%, #000); border-bottom: 2px solid var(--h); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; }
+  .chip { font-size: 15px; font-weight: 600; color: color-mix(in srgb, var(--h) 60%, var(--text)); }
+  .chip + .chip::before { content: "·"; margin: 0 10px; color: var(--muted); font-weight: 400; }
+  @media (prefers-color-scheme: dark) {
+    .grp { color: var(--h); text-shadow: 0 0 12px color-mix(in srgb, var(--h) 50%, transparent);
+           box-shadow: 0 6px 10px -8px var(--h); }
+    .chip { color: color-mix(in srgb, var(--h) 35%, #fff); }
+  }
+  .g1 { --h: #2f86e8; } .g2 { --h: #8a63ff; } .g3 { --h: #00b894; } .g4 { --h: #f47230; } .g5 { --h: #e0458b; } .g6 { --h: #14a8c4; }
+  .contacts { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 15px; }
+  .contacts a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+  nav { display: flex; gap: 18px; padding: 14px 0; font-size: 15px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+  section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 28px; font-weight: 800; line-height: 1.25; margin: 0 0 8px; padding-left: 16px;
+       border-left: 4px solid var(--accent); }
+  .tag { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
+  h3 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; text-transform: uppercase;
+       letter-spacing: .07em; color: var(--accent); margin: 30px 0 8px; }
+  h3::before { content: ""; width: 20px; height: 3px; border-radius: 2px; background: var(--accent);
+               box-shadow: 0 0 8px var(--accent); }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 22px 0 6px; }
+  .kpi { position: relative; overflow: hidden; border-radius: 12px; padding: 18px 18px 14px;
+         background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, var(--card)), var(--card) 75%);
+         border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+         box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 16%, transparent); }
+  .kpi::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+                 background: linear-gradient(90deg, var(--series-1), var(--accent), var(--series-3)); }
+  .kpi b { display: block; font-size: 32px; font-weight: 800; line-height: 1.15; margin-bottom: 4px;
+           background: linear-gradient(90deg, var(--accent), var(--series-1)); -webkit-background-clip: text;
+           background-clip: text; color: transparent; }
+  @media (prefers-color-scheme: dark) { .kpi b { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 45%, transparent)); } }
+  .kpi span { font-size: 14px; color: var(--muted); }
+  .chart { background: var(--accent-soft); border: 1px dashed var(--accent); border-radius: 10px;
+           padding: 22px; color: var(--muted); font-size: 15px; margin: 18px 0; }
+  .draft { background: var(--note); border-radius: 10px; padding: 14px 16px; font-size: 15px; margin: 16px 0; }
+  .stack { font-size: 15px; color: var(--muted); }
+  .viz-box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 8px; margin: 18px 0; }
+  .viz-title { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+  .viz-sub { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .viz { width: 100%; height: auto; display: block; font-family: inherit; }
+  .viz .grid { stroke: var(--line); stroke-width: 1; }
+  .viz .axis { stroke: var(--muted); stroke-width: 1; }
+  .viz .tick { fill: var(--muted); font-size: 12px; }
+  .viz .dlabel, .viz .rlabel { fill: var(--text); font-size: 13px; }
+  .viz .s1 { fill: var(--series-1); stroke: var(--series-1); }
+  .viz .s2 { fill: var(--series-2); stroke: var(--series-2); }
+  .viz .s3 { fill: var(--series-3); stroke: var(--series-3); }
+  .viz path.mark { stroke: none; }
+  :root { --glow: 45%; }
+  @media (prefers-color-scheme: dark) { :root { --glow: 75%; } }
+  .viz .mark.s1, .viz .line.s1, .viz .end.s1 { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--series-1) var(--glow), transparent)); }
+  .viz .mark.s2, .viz .line.s2, .viz .end.s2 { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--series-2) var(--glow), transparent)); }
+  .viz .mark.s3, .viz .line.s3, .viz .end.s3 { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--series-3) var(--glow), transparent)); }
+  .viz .area { stroke: none; }
+  .viz .end { stroke: var(--card); stroke-width: 2; }
+  .viz .vlabel { fill: var(--text); font-size: 13px; font-weight: 600; }
+  .viz .vnum { font-weight: 600; }
+  .viz .avg { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 5 4; opacity: .6; }
+  .viz .mark.hover { opacity: .75; }
+  .viz .line { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+  .viz .dot { stroke: var(--card); stroke-width: 2; display: none; }
+  .viz .cross { stroke: var(--muted); stroke-dasharray: 3 3; display: none; }
+  .viz .hit { fill: transparent; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin: 4px 0 6px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .sw.s1 { background: var(--series-1); } .sw.s2 { background: var(--series-2); } .sw.s3 { background: var(--series-3); }
+  .viz-tip { position: fixed; display: none; pointer-events: none; z-index: 10; background: var(--card); color: var(--text);
+             border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.45; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+  details { font-size: 13px; color: var(--muted); margin: 6px 0 4px; }
+  details table { border-collapse: collapse; margin-top: 6px; }
+  details td, details th { border-bottom: 1px solid var(--line); padding: 3px 10px 3px 0; text-align: right; }
+  details td:first-child, details th:first-child { text-align: left; }
+  .gates { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; margin: 10px 0 14px; }
+  .gate { padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text);
+          background: color-mix(in srgb, var(--accent) 12%, var(--card));
+          border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .gate:last-child { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .gates .arrow { color: var(--accent); font-weight: 700; }
+  footer { padding: 32px 0 56px; font-size: 15px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Andrey Shchekin</h1>
+  <p class="role">E-commerce Data Analyst · Wildberries, Ozon</p>
+  <p class="lead">I turn raw marketplace data into decisions that show up in the money: which products earn, where money leaks, what to purchase and where to put the advertising budget. I built a brand's analytics from scratch on my own - from manual spreadsheets to fully automated processing on a server. 10+ years in FMCG sales, the last 3 years in marketplace analytics, from data collection to insights for owners and management. I speak the language of business and the language of engineers equally well.</p>
+  <div class="nums"><div><b>23x</b>lower losses on loss-making SKUs</div><div><b>320 hours</b>of manual work per month taken off the team</div><div><b>11 people</b>use the report every day</div></div>
+  <div class="contacts">
+    <a href="../">Русская версия</a>
+    <a href="mailto:id378724@gmail.com">id378724@gmail.com</a>
+    <a href="https://t.me/Smart_analytics_AV">Telegram: @Smart_analytics_AV</a>
+    <a href="#">CV (PDF)</a>
+    <a href="#">Резюме на русском (PDF)</a>
+  </div>
+  <div class="chips" aria-label="Tools">
+    <span class="cg g1"><span class="grp">Data</span><span class="tools"><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">dbt</span></span></span>
+    <span class="cg g2"><span class="grp">Code &amp; automation</span><span class="tools"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">Apps Script</span><span class="chip">Airflow</span></span></span>
+    <span class="cg g3"><span class="grp">Sources</span><span class="tools"><span class="chip">Wildberries API</span><span class="chip">Ozon API</span></span></span>
+    <span class="cg g4"><span class="grp">BI</span><span class="tools"><span class="chip">Power BI</span><span class="chip">DataLens</span><span class="chip">Google Sheets</span><span class="chip">Excel</span><span class="chip">Power Query</span></span></span>
+    <span class="cg g5"><span class="grp">Methods</span><span class="tools"><span class="chip">unit economics</span><span class="chip">P&amp;L</span><span class="chip">ABC/XYZ</span><span class="chip">plan vs actual</span></span></span>
+  </div>
+</header>
+
+<nav>
+  <a href="#case-pnl">SKU-level P&amp;L</a>
+  <a href="#case-losses">Where money was lost</a>
+  <a href="#case-supply">Replenishment and purchasing</a>
+  <a href="#method">Methodology</a>
+</nav>
+
+<!-- CASE 1 -->
+<section id="case-pnl">
+  <h2>P&amp;L for every SKU: where the advertising budget really goes</h2>
+  <p class="tag">Fragrance brand on Wildberries and Ozon · about 400 SKUs</p>
+
+  <h3>Challenge</h3>
+  <p>Unit economics were calculated from averages across the entire assortment. On average everything looked profitable, so SKUs that lost money once advertising and all marketplace fees were included stayed invisible - and kept receiving advertising budget.</p>
+
+  <h3>Data and method</h3>
+  <ul>
+    <li>Wildberries and Ozon sales reports, ad campaigns, product giveaways and influencer seeding, stock levels, batch cost of goods.</li>
+    <li>P&amp;L for each SKU with full cost allocation: commission, logistics, storage, returns, advertising, cost of goods.</li>
+    <li>ABC analysis by revenue and gross profit, with "old" and new SKUs flagged.</li>
+    <li>Reconciliation: revenue matched the marketplace report to the ruble, P&amp;L matched the CFO's management report.</li>
+    <li>Atypical months (the New Year sale, the marketplace's bonus program) were excluded symmetrically from both compared periods.</li>
+  </ul>
+
+  <h3>Findings</h3>
+  <p>About 11% of the advertising budget went to old SKUs that were loss-making once advertising was counted. The average hid this: profitable items were "paying for" the loss-makers.</p>
+
+  <h3>What we did</h3>
+  <ul>
+    <li>The report became a daily management tool: a Power BI dashboard with P&amp;L and ABC for every SKU, refreshed every morning.</li>
+    <li>Management set assortment thresholds: margin of at least 30% and gross profit of at least 15%.</li>
+    <li>We shifted the advertising budget from loss-making SKUs to profitable ones and exited loss-making categories.</li>
+  </ul>
+
+  <div class="viz-box">
+    <p class="viz-title">Share of advertising budget spent on loss-making old SKUs, % by month</p>
+    <p class="viz-sub">Demo data: half-year averages match the real ones (11% and 0.7%), the monthly shape is illustrative</p>
+    <div class="legend"><span><i class="sw s1"></i>regular month</span><span><i class="sw s2"></i>sale: deliberate promotion of lagging SKUs</span></div>
+    <div id="viz-ads"></div>
+    <details><summary>Table</summary><div id="tbl-ads"></div></details>
+  </div>
+
+  <h3>Result</h3>
+  <div class="kpis">
+    <div class="kpi"><b>11% → 0.7%</b><span>share of advertising budget spent on loss-making SKUs, H1 2025 → H1 2026</span></div>
+    <div class="kpi"><b>23x</b><span>lower losses on these SKUs</span></div>
+    <div class="kpi"><b>11 people</b><span>used the report daily, including owners and directors</span></div>
+  </div>
+  <p>The company's net profit grew more than sixfold over the same period.</p>
+</section>
+
+<!-- CASE 2 -->
+<section id="case-losses">
+  <h2>Where the company was losing money and what really brought costs down</h2>
+  <p class="tag">Same brand · monthly management P&amp;L</p>
+
+  <h3>Challenge</h3>
+  <p>Find out in which months and on which cost lines the company was losing money, and check what drove down the share of cost of goods and logistics in revenue: did purchasing and delivery really get cheaper, or did something else change?</p>
+
+  <h3>Data and method</h3>
+  <ul>
+    <li>Monthly management P&amp;L for 2025-2026.</li>
+    <li>Overspend by cost line: the deviation of the line's share of revenue from its median share, multiplied by the month's revenue.</li>
+    <li>The change in the cost-of-goods and logistics shares split into two parts: change in unit price and change in cost per unit; separately - like-for-like SKUs versus a shift in the assortment mix.</li>
+  </ul>
+
+  <h3>Findings</h3>
+  <ul>
+    <li>Loss-making months in spring and summer 2025: revenue was below break-even, while cost of goods (29-35% of revenue versus the usual 24%) and logistics (up to 12% versus 8%) ran above normal.</li>
+    <li>Cost of goods fell from 30% to 16% of revenue, logistics from 9% to 5.5%. But roughly half of the effect came from a higher unit price (+33%), not from lower costs.</li>
+    <li>Cost of goods per unit fell by 27%, but on like-for-like SKUs only by 10-14%; the rest came from an assortment shift toward smaller sizes. Logistics per unit fell by 22%.</li>
+  </ul>
+  <p>Takeaway for management: "costs went down" is half pricing policy and assortment mix, not just better terms from suppliers.</p>
+
+  <h3>What we did</h3>
+  <ul>
+    <li>We started adjusting prices every day based on actual logistics and unit cost from the report, rather than on past-period averages.</li>
+    <li>Price, advertising and assortment decisions moved from gut feeling to actual unit economics.</li>
+  </ul>
+
+  <h3>Result</h3>
+  <div class="kpis">
+    <div class="kpi"><b>30% → 16%</b><span>cost of goods as a share of revenue</span></div>
+    <div class="kpi"><b>9% → 5.5%</b><span>logistics as a share of revenue</span></div>
+    <div class="kpi"><b>+33%</b><span>average unit price, while costs per unit went down</span></div>
+  </div>
+
+  <div class="viz-box">
+    <p class="viz-title">Cost of goods and logistics as a share of revenue, % by month</p>
+    <p class="viz-sub">Demo data: January-September averages match the real ones, the monthly shape is illustrative</p>
+    <div class="legend"><span><i class="sw s1"></i>cost of goods</span><span><i class="sw s2"></i>logistics</span></div>
+    <div id="viz-costs"></div>
+    <details><summary>Table</summary><div id="tbl-costs"></div></details>
+  </div>
+  <div class="viz-box">
+    <p class="viz-title">What made up the 13 pp drop in the cost-of-goods share</p>
+    <p class="viz-sub">January-September 2025 vs. January-September 2026</p>
+    <div id="viz-decomp"></div>
+  </div>
+</section>
+
+<!-- CASE 3 -->
+<section id="case-supply">
+  <h2>Marketplace warehouse replenishment and supplier purchasing: one system instead of scattered spreadsheets</h2>
+  <p class="tag">Home goods brand · six seller accounts on Wildberries and Ozon</p>
+
+  <h3>Challenge</h3>
+  <p>Supply planning lived in separate spreadsheets owned by different people: Wildberries warehouse replenishment was calculated by the replenishment analyst, Ozon by the logistics specialist in their own files, and purchasing needs as columns in the same workbook. Product data was duplicated, and the calculations did not agree with each other. The goal was to bring everything into one system the team uses every week.</p>
+
+  <h3>Data and method</h3>
+  <ul>
+    <li><b>Single product master</b> - one source for all calculations: product code, item in the accounting system, product cards and barcodes on both marketplaces, case pack size, inclusion in replenishment and purchasing.</li>
+    <li><b>Wildberries replenishment</b> - how many units of each product card to ship to each of five federal districts (Russia's large regions) for a 21-day horizon, from two shipping points (our own warehouse and fulfillment), with a buffer for sales from our own warehouse.</li>
+    <li><b>Ozon replenishment</b> - how much to ship to each cluster, in full cases, for each seller account.</li>
+    <li><b>Supplier purchasing</b> - demand and stock from both marketplaces are summed by product; 28 days of stock after arrival, taking into account lead time (cargo or official customs-cleared import) and seasonality; a separate variant based on peak sales, so that dips caused by stockouts do not understate demand.</li>
+    <li>Demand is orders net of cancellations over a window of days; stock counts only "live" warehouses, goods in transit exclude stuck shipments, minus a reserve for defects; seasonality from external data is used only after checking it against our own seller account data.</li>
+    <li>Data collection via API in Python, scheduled in Airflow; calculations in Google Sheets formulas: raw data on separate sheets, so every number can be traced.</li>
+  </ul>
+
+  <h3>What we did</h3>
+  <ul>
+    <li>The team moved to a weekly rhythm: replenishment mid-week, purchasing on Mondays.</li>
+    <li>The Wildberries replenishment plan goes to the logistics specialist, the Ozon calculation is done the same day on the same data, and the purchasing calculation goes to the head of purchasing.</li>
+    <li>Wrote technical specifications for all three models to move the calculations into the company's internal portal.</li>
+  </ul>
+
+  <h3>Result</h3>
+  <div class="kpis">
+    <div class="kpi"><b>12 hours → 0</b><span>of manual work per week on four calculations: they now run automatically</span></div>
+    <div class="kpi"><b>6 accounts</b><span>seller accounts on two marketplaces in one system</span></div>
+    <div class="kpi"><b>3 models</b><span>on a single product master instead of scattered spreadsheets</span></div>
+  </div>
+
+  <div class="viz-box">
+    <p class="viz-title">Replenishment by district: stock, 21-day demand and shipment, units</p>
+    <p class="viz-sub">Demo data for one product card; shipment rounded to full cases of 10 units</p>
+    <div class="legend"><span><i class="sw s1"></i>stock in the district's warehouses</span><span><i class="sw s2"></i>21-day demand</span><span><i class="sw s3"></i>to ship</span></div>
+    <div id="viz-supply"></div>
+    <details><summary>Table</summary><div id="tbl-supply"></div></details>
+  </div>
+</section>
+
+<section id="method">
+  <h2>My own methodology base: no analysis starts from&nbsp;scratch</h2>
+  <p class="tag">Reference guides, methods and lessons learned that I maintain myself and that my AI agents work from</p>
+
+  <h3>The sequence of every analysis</h3>
+  <div class="gates"><span class="gate">data validation</span><span class="arrow">→</span><span class="gate">business profile</span><span class="arrow">→</span><span class="gate">situation</span><span class="arrow">→</span><span class="gate">money tree</span><span class="arrow">→</span><span class="gate">false conclusions</span><span class="arrow">→</span><span class="gate">our cause or the marketplace's</span><span class="arrow">→</span><span class="gate">decision memo</span><span class="arrow">→</span><span class="gate">impact check</span></div>
+  <p>The same sequence applies to regular reviews (daily, weekly, monthly) and to specific situations: a drop in profit, a new product launch, season preparation, purchasing, dead stock, month-end close, an advertising budget audit. First I check whether the data can be trusted and rule out false conclusions, and only then write the decision.</p>
+
+  <h3>What's in the base</h3>
+  <ul>
+    <li><b>Marketplace analytics catalog</b> - 191 metrics and checks in 18 groups: from market and assortment to product card, price, advertising, inventory and finance. Built on Wildberries and Ozon methodologies and global practice, and cross-checked against the capabilities of about 30 analytics services.</li>
+    <li><b>Formula reference</b> for unit economics and P&amp;L on both marketplaces: commissions, logistics, storage, advertising, taxes.</li>
+    <li><b>Lessons from reconciliations</b> of financial reports: where marketplaces contradict their own figures and how to catch it before a number reaches management.</li>
+    <li><b>57 books and primary sources</b> on e-commerce analytics, selected and vetted.</li>
+  </ul>
+  <p>AI agents work from this base rather than from the model's memory: every analysis goes through the same checks, and findings from each project feed straight back into the methodology.</p>
+
+  <h3>Result</h3>
+  <div class="kpis">
+    <div class="kpi"><b>191</b><span>metrics and checks in the analytics catalog</span></div>
+    <div class="kpi"><b>8 steps</b><span>in every analysis, from data validation to impact check</span></div>
+    <div class="kpi"><b>57</b><span>books and primary sources in the reference library</span></div>
+  </div>
+</section>
+
+<footer>
+  Chart data is for demonstration only and was generated for this page. Figures in the text are relative metrics from real projects.
+</footer>
+
+</div>
+<script>window.VIZ_DEC = ".";</script>
+<script src="../charts.js"></script>
+<script>
+  const m = (y, from, to) => Array.from({length: to - from + 1}, (_, i) => String(from + i).padStart(2, "0") + "." + y);
+  const table = (id, head, rows) => {
+    document.getElementById(id).innerHTML = "<table><tr>" + head.map(h => "<th>" + h + "</th>").join("") + "</tr>" +
+      rows.map(r => "<tr>" + r.map(c => "<td>" + String(c).replace(",", ".") + "</td>").join("") + "</tr>").join("") + "</table>";
+  };
+  const adsL = [...m(25, 1, 12), ...m(26, 1, 6)];
+  const ads = [12.5, 10.8, 11.9, 9.6, 11.2, 10.4, 5.1, 3.8, 4.6, 3.2, 8.7, 9.4, 1.1, 0.6, 0.9, 0.4, 0.5, 0.7];
+  vizBars(document.getElementById("viz-ads"), { labels: adsL, values: ads, unit: "%", yMax: 16, every: 2, highlight: [10, 11],
+    note: { 10: "sale", 11: "sale" },
+    avgs: [{ from: 0, to: 5, label: "H1 2025 average: 11%" }, { from: 12, to: 17, label: "H1 2026 average: 0.7%" }] });
+  table("tbl-ads", ["Month", "Share, %"], adsL.map((l, i) => [l, ads[i]]));
+  const cL = [...m(25, 1, 12), ...m(26, 1, 9)];
+  const cost = [27, 26, 28, 31, 33, 35, 32, 29, 26, 24, 22, 20, 18, 17, 17, 16.5, 16.5, 16, 16, 16, 16.5];
+  const log  = [7.8, 8, 8.6, 9.8, 10.8, 11.6, 10.2, 8.8, 7.4, 7.2, 6.8, 6.5, 6.2, 6, 5.8, 5.6, 5.5, 5.4, 5.4, 5.5, 5.6];
+  vizLines(document.getElementById("viz-costs"), { labels: cL, unit: "%", yMax: 40, every: 3,
+    series: [{ name: "cost of goods", values: cost, cls: "s1" }, { name: "logistics", values: log, cls: "s2" }] });
+  table("tbl-costs", ["Month", "Cost of goods, %", "Logistics, %"], cL.map((l, i) => [l, cost[i], log[i]]));
+  vizHBars(document.getElementById("viz-decomp"), { unit: " pp", xMax: 8, items: [
+    { name: "higher unit price (+33%)", value: 7.4, cls: "s1" },
+    { name: "lower cost per unit (-27%)", value: 5.6, cls: "s2" } ] });
+  const rL = ["Central", "Northwestern", "Volga", "Southern", "Ural"];
+  const st = [420, 160, 210, 140, 90], nd = [610, 230, 330, 180, 150], sh = [190, 70, 120, 40, 60];
+  vizGroups(document.getElementById("viz-supply"), { labels: rL, unit: "", yMax: 800, series: [
+    { name: "stock", values: st, cls: "s1" }, { name: "21-day demand", values: nd, cls: "s2" }, { name: "to ship", values: sh, cls: "s3", label: true } ] });
+  table("tbl-supply", ["District", "Stock", "Demand", "To ship"], rL.map((l, i) => [l, st[i], nd[i], sh[i]]));
+</script>
+</body>
+</html>
