@@ -36,7 +36,7 @@
          color: color-mix(in srgb, var(--h) 80%, #000); border-bottom: 2px solid var(--h); }
   .tools { display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; }
   .chip { font-size: 15px; font-weight: 600; color: color-mix(in srgb, var(--h) 60%, var(--text)); }
-  .chip + .chip::before { content: "·"; margin: 0 10px; color: var(--muted); font-weight: 400; }
+  .chip:not(:last-child)::after { content: "·"; margin: 0 10px; color: var(--muted); font-weight: 400; }
   @media (prefers-color-scheme: dark) {
     .grp { color: var(--h); text-shadow: 0 0 12px color-mix(in srgb, var(--h) 50%, transparent);
            box-shadow: 0 6px 10px -8px var(--h); }
@@ -119,6 +119,16 @@
   .gates .arrow { color: var(--accent); font-weight: 700; }
   .arch rect.wrap { fill: none; stroke: var(--accent); stroke-dasharray: 4 4; opacity: .7; }
   footer { padding: 32px 0 56px; font-size: 15px; color: var(--muted); }
+  @media (max-width: 560px) {
+    h1 { font-size: 28px; } h2 { font-size: 22px; padding-left: 12px; } .lead { font-size: 17px; }
+    nav { flex-wrap: wrap; overflow-x: visible; gap: 8px 16px; }
+    .nums b { font-size: 21px; } .kpi b { font-size: 26px; }
+    .contacts { gap: 8px 14px; font-size: 14px; }
+    /* графики и схемы на телефоне не сжимаются до нечитаемого: прокрутка по горизонтали внутри блока */
+    .viz-box, .schema { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .viz-box .viz, .viz-box .arch { min-width: 640px; }
+    .schema img { width: 900px; max-width: none; }
+  }
 </style>
 </head>
 <body>
