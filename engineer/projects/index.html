@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Андрей Щекин - проекты дата-инженера</title>
+<meta name="description" content="Реализованные проекты: что построено и какой результат. Отмеченные как кейс разобраны подробно на основной странице.">
+<style>
+  :root {
+    --bg: #fbfaf7; --text: #1f2328; --muted: #5d6470; --line: #e3e0d8;
+    --accent: #1d5c4f; --accent-soft: #e6efec; --card: #ffffff; --note: #fff6dc;
+    --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15181c; --text: #e8e6e1; --muted: #a2a8b1; --line: #2c3138;
+            --accent: #7cc4ad; --accent-soft: #1f2b28; --card: #1b1f24; --note: #3a3320;
+            --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.6 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
+  .role { color: var(--accent); font-weight: 600; font-size: 19px; margin: 0 0 18px; }
+  .lead { font-size: 19px; margin: 0 0 20px; }
+  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px 24px; margin: 0 0 22px; }
+  .nums div { font-size: 14px; color: var(--muted); line-height: 1.35; }
+  .nums b { display: block; font-size: 24px; color: var(--accent); line-height: 1.2; white-space: nowrap; }
+  @media (prefers-color-scheme: dark) { .nums b { text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent); } }
+  .chips { display: grid; gap: 12px; margin: 24px 0 4px; }
+  .cg { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 12px; }
+  @media (max-width: 560px) { .cg { grid-template-columns: 1fr; gap: 6px; } }
+  .grp { justify-self: start; padding-bottom: 3px; font-size: 13px; font-weight: 800;
+         text-transform: uppercase; letter-spacing: .07em; white-space: nowrap;
+         color: color-mix(in srgb, var(--h) 80%, #000); border-bottom: 2px solid var(--h); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; }
+  .chip { font-size: 15px; font-weight: 600; color: color-mix(in srgb, var(--h) 60%, var(--text)); }
+  .chip:not(:last-child)::after { content: "·"; margin: 0 10px; color: var(--muted); font-weight: 400; }
+  @media (prefers-color-scheme: dark) {
+    .grp { color: var(--h); text-shadow: 0 0 12px color-mix(in srgb, var(--h) 50%, transparent);
+           box-shadow: 0 6px 10px -8px var(--h); }
+    .chip { color: color-mix(in srgb, var(--h) 35%, #fff); }
+  }
+  .g1 { --h: #2f86e8; } .g2 { --h: #8a63ff; } .g3 { --h: #00b894; } .g4 { --h: #f47230; } .g5 { --h: #e0458b; } .g6 { --h: #14a8c4; }
+  .contacts { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 15px; }
+  .contacts a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+  nav { display: flex; gap: 18px; padding: 14px 0; font-size: 15px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+  section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 28px; font-weight: 800; line-height: 1.25; margin: 0 0 8px; padding-left: 16px;
+       border-left: 4px solid var(--accent); }
+  .tag { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
+  h3 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; text-transform: uppercase;
+       letter-spacing: .07em; color: var(--accent); margin: 30px 0 8px; }
+  h3::before { content: ""; width: 20px; height: 3px; border-radius: 2px; background: var(--accent);
+               box-shadow: 0 0 8px var(--accent); }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 22px 0 6px; }
+  .kpi { position: relative; overflow: hidden; border-radius: 12px; padding: 18px 18px 14px;
+         background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, var(--card)), var(--card) 75%);
+         border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+         box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 16%, transparent); }
+  .kpi::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+                 background: linear-gradient(90deg, var(--series-1), var(--accent), var(--series-3)); }
+  .kpi b { display: block; font-size: 32px; font-weight: 800; line-height: 1.15; margin-bottom: 4px;
+           background: linear-gradient(90deg, var(--accent), var(--series-1)); -webkit-background-clip: text;
+           background-clip: text; color: transparent; }
+  @media (prefers-color-scheme: dark) { .kpi b { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 45%, transparent)); } }
+  .kpi span { font-size: 14px; color: var(--muted); }
+  .chart { background: var(--accent-soft); border: 1px dashed var(--accent); border-radius: 10px;
+           padding: 22px; color: var(--muted); font-size: 15px; margin: 18px 0; }
+  .draft { background: var(--note); border-radius: 10px; padding: 14px 16px; font-size: 15px; margin: 16px 0; }
+  .stack { font-size: 15px; color: var(--muted); }
+  .viz-box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 8px; margin: 18px 0; }
+  .viz-title { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+  .viz-sub { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .viz { width: 100%; height: auto; display: block; font-family: inherit; }
+  .viz .grid { stroke: var(--line); stroke-width: 1; }
+  .viz .axis { stroke: var(--muted); stroke-width: 1; }
+  .viz .tick { fill: var(--muted); font-size: 12px; }
+  .viz .dlabel, .viz .rlabel { fill: var(--text); font-size: 13px; }
+  .viz .s1 { fill: var(--series-1); stroke: var(--series-1); }
+  .viz .s2 { fill: var(--series-2); stroke: var(--series-2); }
+  .viz .s3 { fill: var(--series-3); stroke: var(--series-3); }
+  .viz path.mark { stroke: none; }
+  .viz .mark.hover { opacity: .75; }
+  .viz .line { fill: none; stroke-width: 2; }
+  .viz .dot { stroke: var(--card); stroke-width: 2; display: none; }
+  .viz .cross { stroke: var(--muted); stroke-dasharray: 3 3; display: none; }
+  .viz .hit { fill: transparent; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin: 4px 0 6px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .sw.s1 { background: var(--series-1); } .sw.s2 { background: var(--series-2); } .sw.s3 { background: var(--series-3); }
+  .viz-tip { position: fixed; display: none; pointer-events: none; z-index: 10; background: var(--card); color: var(--text);
+             border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.45; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+  details { font-size: 13px; color: var(--muted); margin: 6px 0 4px; }
+  details table { border-collapse: collapse; margin-top: 6px; }
+  details td, details th { border-bottom: 1px solid var(--line); padding: 3px 10px 3px 0; text-align: right; }
+  details td:first-child, details th:first-child { text-align: left; }
+  .arch { width: 100%; height: auto; display: block; }
+  .arch rect { fill: var(--card); stroke: var(--line); }
+  .arch rect.hl { fill: var(--accent-soft); stroke: var(--accent); }
+  .arch text { fill: var(--text); font-size: 13px; }
+  .arch text.cap { fill: var(--muted); font-size: 11.5px; }
+  .arch path { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .arch marker path { fill: var(--muted); stroke: none; }
+  .schema { margin: 12px 0 16px; }
+  .schema img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .arch path.dash { stroke-dasharray: 4 4; }
+  @media (prefers-color-scheme: dark) { .arch rect.hl { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 40%, transparent)); } }
+  .gates { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; margin: 10px 0 14px; }
+  .gate { padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text);
+          background: color-mix(in srgb, var(--accent) 12%, var(--card));
+          border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .gate:last-child { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .gates .arrow { color: var(--accent); font-weight: 700; }
+  .arch rect.wrap { fill: none; stroke: var(--accent); stroke-dasharray: 4 4; opacity: .7; }
+  footer { padding: 32px 0 56px; font-size: 15px; color: var(--muted); }
+  @media (max-width: 560px) {
+    h1 { font-size: 28px; } h2 { font-size: 22px; padding-left: 12px; } .lead { font-size: 17px; }
+    nav { flex-wrap: wrap; overflow-x: visible; gap: 8px 16px; }
+    .nums b { font-size: 21px; } .kpi b { font-size: 26px; }
+    .contacts { gap: 8px 14px; font-size: 14px; }
+    /* графики и схемы на телефоне не сжимаются до нечитаемого: прокрутка по горизонтали внутри блока */
+    .viz-box, .schema { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .viz-box .viz, .viz-box .arch { min-width: 640px; }
+    .schema img { width: 900px; max-width: none; }
+  }
+
+  .back { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 15px; margin: 0 0 6px; }
+  .back a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+  .plist { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin: 24px 0 8px; }
+  .proj { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 14px; display: flex; flex-direction: column; }
+  .proj.case { border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+               box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 12%, transparent); }
+  .proj h3 { margin: 0 0 4px; font-size: 18px; text-transform: none; letter-spacing: 0; color: var(--text); display: block; }
+  .proj h3::before { display: none; }
+  .proj .ctx { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+  .proj p { margin: 0 0 8px; font-size: 15px; }
+  .proj ul { margin: 0 0 10px; padding-left: 20px; font-size: 15px; }
+  .proj li { margin: 3px 0; }
+  .proj .st { margin-top: auto; font-size: 13px; color: color-mix(in srgb, var(--accent) 70%, var(--text)); font-weight: 600; }
+  .proj .more { font-size: 14px; margin-top: 8px; }
+  .proj .more a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+  .badge { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+           color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+  @media (max-width: 560px) { .plist { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Андрей Щекин</h1>
+  <p class="role">Дата-инженер · проекты</p>
+  <p class="lead">Реализованные проекты: что построено и какой результат. Отмеченные как кейс разобраны подробно на основной странице.</p>
+  <div class="back"><a href="../">← К резюме</a><a href="en/">English version</a></div>
+</header>
+<section>
+<div class="plist">
+  <article class="proj case">
+    <h3>Хранилище и аналитический контур бренда<span class="badge">кейс</span></h3>
+    <p class="ctx">Парфюмерный бренд · первый и единственный дата-инженер</p>
+    <p>С нуля: от ручных отчётов в Google-таблицах до автоматической ночной обработки на сервере.</p>
+    <ul><li>320 часов ручной работы в месяц сняты с сотрудников</li><li>пересчёт: почти сутки → 29 секунд</li><li>2 577 юнит- и 840 интеграционных тестов</li></ul>
+    <div class="st">Python · PostgreSQL · Airflow · dbt · Docker</div><div class="more"><a href="../#case-dwh">Подробнее в кейсе →</a></div>
+  </article>
+  <article class="proj case">
+    <h3>Мультиклиентский ETL-сервис<span class="badge">кейс</span></h3>
+    <p class="ctx">Собственный проект · Wildberries, Ozon, Lamoda</p>
+    <p>Одно хранилище для многих продавцов с изоляцией данных каждого клиента.</p>
+    <ul><li>2 продавца, 69 загрузчиков API, 4 600+ тестов</li><li>полный прогон: 225,6 → 82,5 минуты, сборка витрины: 24 минуты → 16 секунд</li><li>изоляция клиентов проверена на 56 таблицах</li></ul>
+    <div class="st">Python · PostgreSQL · Row Level Security · CI/CD</div><div class="more"><a href="../#case-saas">Подробнее в кейсе →</a></div>
+  </article>
+  <article class="proj case">
+    <h3>Разработка с ИИ-агентами<span class="badge">кейс</span></h3>
+    <p class="ctx">Все проекты</p>
+    <p>Команда сессий с разведёнными ролями: архитектор, главная сессия, исполнители, скептик, сессия слияний.</p>
+    <ul><li>190+ выкладок за первый месяц после перехода на «слияние = выкладка»</li><li>чеклист из 31 пункта, за каждым - реальный инцидент</li></ul>
+    <div class="st">Claude Code · pytest · мутационное тестирование</div><div class="more"><a href="../#case-ai">Подробнее в кейсе →</a></div>
+  </article>
+  <article class="proj">
+    <h3>Перенос аналитики на облачный сервер</h3>
+    <p class="ctx">Парфюмерный бренд</p>
+    <p>Аналитика бренда переехала с ноутбука на сервер с автозапуском загрузок.</p>
+    <ul><li>заказы обновляются 2 раза в день, остатки - каждые 4 часа</li><li>заполнение диска сервера: 80% → 30%</li><li>расход Яндекс Директа разнесён по товарам: 90 из 90 строк без расхождений</li></ul>
+    <div class="st">Docker · PostgreSQL · API Яндекс Директа · GitHub Actions</div>
+  </article>
+  <article class="proj">
+    <h3>Автосборка финансовой детализации Wildberries</h3>
+    <p class="ctx">Бренд товаров для дома</p>
+    <p>Детализация начислений собирается по API на сервере вместо ручного файла.</p>
+    <ul><li>найдено 6 544 строки, которых не было в ручном файле, в том числе штрафы</li><li>при тестовой сверке совпали все строки</li><li>с декабря 2026 работает на сервере автоматически</li></ul>
+    <div class="st">Python · API Wildberries · Excel</div>
+  </article>
+  <article class="proj">
+    <h3>ETL для заказчиков</h3>
+    <p class="ctx">Фриланс</p>
+    <p>Перевёл выгрузки Wildberries и Ozon заказчиков с Google-таблиц на ETL на Python.</p>
+    <ul><li>4 пайплайна вместо ручных выгрузок в таблицы</li></ul>
+    <div class="st">Python · PostgreSQL · gspread</div>
+  </article>
+  <article class="proj">
+    <h3>Запись и расшифровка звонков</h3>
+    <p class="ctx">Собственный проект · приложение для macOS</p>
+    <p>Приложение в строке меню: само записывает звонки, расшифровывает их локально на Mac и готовит конспект.</p>
+    <ul><li>две дорожки, локальная расшифровка и разделение собеседников</li><li>выгрузка в Google Docs и Telegram</li><li>обкатано на реальных планёрках</li></ul>
+    <div class="st">Swift · SwiftUI · ScreenCaptureKit · mlx-whisper · Python</div>
+  </article>
+  <article class="proj">
+    <h3>База знаний, которую ведут ИИ-агенты</h3>
+    <p class="ctx">Собственный проект</p>
+    <p>Личная база знаний на Obsidian: агенты записывают находки, разбирают их и берут из базы контекст.</p>
+    <ul><li>1 300+ страниц, утренняя рутина разбирает новые записи</li><li>5 агентов-мониторов, в том числе за изменениями API маркетплейсов</li><li>навыки агентов по API Wildberries, Ozon, Яндекс Метрики и Директа</li></ul>
+    <div class="st">Claude Code · Python · cron</div>
+  </article>
+  <article class="proj">
+    <h3>Панель сессий для Claude Code</h3>
+    <p class="ctx">Открытый проект · лицензия MIT</p>
+    <p>Мод для Claude Code: живая панель сессий со статусами, лимитами и звуками.</p>
+    <ul><li>опубликован на GitHub</li></ul>
+    <div class="st">TypeScript</div><div class="more"><a href="https://github.com/SmartAnalyticsAV/claude-sessions-panel">Репозиторий на GitHub →</a></div>
+  </article>
+  <article class="proj">
+    <h3>Автоматический учёт времени</h3>
+    <p class="ctx">Собственный проект</p>
+    <p>Сводит активность за компьютером и работу ИИ-сессий в одну таблицу.</p>
+    <ul><li>ActivityWatch и логи Claude Code сводятся в Google-таблицу каждые 10 минут</li></ul>
+    <div class="st">Python · LaunchAgent · Google Sheets API</div>
+  </article>
+</div>
+</section>
+<footer>Компании и клиенты не названы, цифры - объёмы данных и показатели из реальных проектов.</footer>
+</div>
+</body>
+</html>
