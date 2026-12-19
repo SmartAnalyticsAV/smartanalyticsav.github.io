@@ -48,10 +48,11 @@
   .top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }
   .top h1 { margin-bottom: 8px; }
   .lang { font-size: 15px; color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); white-space: nowrap; margin-left: auto; }
-  nav { display: flex; align-items: center; gap: 6px; padding: 8px; margin: 22px 0 0; font-size: 15px; overflow-x: auto;
+  nav { display: flex; align-items: center; gap: 8px; padding: 8px; margin: 22px 0 0; font-size: 15px; overflow-x: auto;
         background: color-mix(in srgb, var(--accent) 7%, var(--card)); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
         border-radius: 12px; box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 10%, transparent); }
-  nav a { color: var(--text); font-weight: 600; text-decoration: none; white-space: nowrap; padding: 7px 12px; border-radius: 8px; }
+  nav a { color: var(--text); font-weight: 600; text-decoration: none; white-space: nowrap; padding: 7px 12px; border-radius: 8px;
+          background: color-mix(in srgb, var(--text) 6%, transparent); border: 1px solid color-mix(in srgb, var(--text) 14%, transparent); }
   nav a:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
   nav a.all { margin-left: auto; color: var(--accent); font-weight: 800; background: color-mix(in srgb, var(--accent) 16%, transparent);
               border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); }
@@ -139,6 +140,14 @@
     .viz-box .viz, .viz-box .arch { min-width: 640px; }
     .schema img { width: 900px; max-width: none; }
   }
+  /* полосы прокрутки в изумрудных тонах */
+  :root { --sb-thumb: #14a37f; --sb-track: color-mix(in srgb, #14a37f 10%, var(--bg)); }
+  @media (prefers-color-scheme: dark) { :root { --sb-thumb: #23b892; --sb-track: color-mix(in srgb, #23b892 12%, var(--bg)); } }
+  html, nav, .viz-box, .schema { scrollbar-color: var(--sb-thumb) var(--sb-track); scrollbar-width: thin; }
+  ::-webkit-scrollbar { width: 10px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--sb-track); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #0e8f6e, var(--sb-thumb)); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2fd1a6; }
 </style>
 </head>
 <body>

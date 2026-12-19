@@ -147,6 +147,14 @@
   .badge { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
            color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
   @media (max-width: 560px) { .plist { grid-template-columns: 1fr; } }
+  /* полосы прокрутки в изумрудных тонах */
+  :root { --sb-thumb: #14a37f; --sb-track: color-mix(in srgb, #14a37f 10%, var(--bg)); }
+  @media (prefers-color-scheme: dark) { :root { --sb-thumb: #23b892; --sb-track: color-mix(in srgb, #23b892 12%, var(--bg)); } }
+  html, nav, .viz-box, .schema { scrollbar-color: var(--sb-thumb) var(--sb-track); scrollbar-width: thin; }
+  ::-webkit-scrollbar { width: 10px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--sb-track); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #0e8f6e, var(--sb-thumb)); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2fd1a6; }
 </style>
 </head>
 <body>
