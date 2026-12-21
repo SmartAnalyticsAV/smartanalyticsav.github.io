@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="ru">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Андрей Щекин - аналитика и автоматизация для продавцов маркетплейсов</title>
+<title>Андрей Щекин - аналитика и автоматизация для бизнеса и продавцов маркетплейсов</title>
 <meta name="description" content="P&L по артикулам, разбор прибыли, автоматические выгрузки по API, планирование поставок, проверка начислений Wildberries и Ozon. Примеры проектов и что вы получите на выходе.">
 <style>
   :root {
@@ -11,15 +12,14 @@
     --accent: #1d5c4f; --accent-soft: #e6efec; --card: #ffffff; --note: #fff6dc;
     --series-1: #257de0; --series-3: #00b894;
   }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #15181c; --text: #e8e6e1; --muted: #a2a8b1; --line: #2c3138;
+  :root[data-theme="dark"] {
+    --bg: #15181c; --text: #e8e6e1; --muted: #a2a8b1; --line: #2c3138;
             --accent: #7cc4ad; --accent-soft: #1f2b28; --card: #1b1f24; --note: #3a3320;
             --series-1: #338ced; --series-3: #00a888; }
-  }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
          font: 17px/1.6 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
   header { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
   h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
   .role { color: var(--accent); font-weight: 600; font-size: 19px; margin: 0 0 18px; }
@@ -27,7 +27,11 @@
   .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 24px; margin: 0 0 22px; }
   .nums div { font-size: 14px; color: var(--muted); line-height: 1.35; }
   .nums b { display: block; font-size: 24px; color: var(--accent); line-height: 1.2; white-space: nowrap; }
-  @media (prefers-color-scheme: dark) { .nums b { text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent); } }
+  :root[data-theme="dark"] .nums b { text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent); }
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }
+  .theme { font: inherit; font-size: 14px; color: var(--muted); background: none; cursor: pointer; padding: 4px 10px;
+           border: 1px solid var(--line); border-radius: 999px; margin-left: auto; }
+  .theme:hover { color: var(--accent); border-color: var(--accent); }
   .contacts { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 15px; }
   .contacts a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
   .contacts a.cta, .cta { border-bottom: 0; display: inline-block; margin: 4px 0 0; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 16px;
@@ -47,6 +51,8 @@
   .tag { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
   p { margin: 0 0 12px; }
   ul { margin: 0 0 12px; padding-left: 20px; }
+  .plist.p3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 980px) { .plist.p3 { grid-template-columns: repeat(2, 1fr); } }
   .plist { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin: 24px 0 8px; }
   .proj { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 14px; display: flex; flex-direction: column; }
   .proj.svc { position: relative; overflow: hidden; border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
@@ -76,7 +82,7 @@
   }
   /* полосы прокрутки в изумрудных тонах, как на остальных страницах */
   :root { --sb-thumb: #14a37f; --sb-track: color-mix(in srgb, #14a37f 10%, var(--bg)); }
-  @media (prefers-color-scheme: dark) { :root { --sb-thumb: #23b892; --sb-track: color-mix(in srgb, #23b892 12%, var(--bg)); } }
+  :root[data-theme="dark"] { --sb-thumb: #23b892; --sb-track: color-mix(in srgb, #23b892 12%, var(--bg)); }
   html, nav { scrollbar-color: var(--sb-thumb) var(--sb-track); scrollbar-width: thin; }
   ::-webkit-scrollbar { width: 10px; height: 8px; }
   ::-webkit-scrollbar-track { background: var(--sb-track); border-radius: 8px; }
@@ -86,11 +92,11 @@
 <body>
 <div class="wrap">
 <header>
-  <h1>Андрей Щекин</h1>
-  <p class="role">Аналитика и автоматизация для продавцов маркетплейсов · Wildberries, Ozon</p>
-  <p class="lead">Показываю, какой товар зарабатывает, а какой съедает деньги, и убираю ручную работу с таблицами: данные сами приходят из кабинетов по API, отчёты сходятся с маркетплейсом до рубля.</p>
+  <div class="top"><h1>Андрей Щекин</h1><button class="theme" id="theme" type="button">Тёмная тема</button></div>
+  <p class="role">Аналитика и автоматизация для продавцов маркетплейсов - и для любого бизнеса, где люди тонут в таблицах</p>
+  <p class="lead">Забираю у команды рутину: данные сами приходят из кабинетов и систем, отчёты собираются без участия людей и сходятся с источником до рубля. А сотрудники занимаются тем, в чём они эксперты и за что им платят, - закупкой, продажами, продуктом, - а не переносом цифр из таблицы в таблицу. Заодно видно, какой товар зарабатывает, а какой съедает деньги.</p>
   <div class="nums">
-    <div><b>320 часов</b>ручной работы в месяц сняты с команды клиента</div>
+    <div><b>≈ 2 оклада</b>в месяц возвращены бизнесу: 320 часов ручной работы сняты с команды - это две полные ставки сотрудника</div>
     <div><b>до рубля</b>сходится выгрузка с отчётами маркетплейсов о реализации</div>
     <div><b>69 загрузчиков</b>API Wildberries, Ozon и Lamoda в моём ETL-сервисе</div>
     <div><b>191 анализ</b>в моей методической базе по аналитике маркетплейсов</div>
@@ -100,13 +106,12 @@
   </div>
   <div class="contacts" style="margin-top:14px">
     <a href="https://t.me/Smart_analytics_AV">Telegram: @Smart_analytics_AV</a>
-    <a href="mailto:id378724@gmail.com">id378724@gmail.com</a>
+    <a href="mailto:regprofile48@gmail.com">regprofile48@gmail.com</a>
   </div>
   <nav>
     <a href="#services">Что делаю</a>
     <a href="#projects">Примеры проектов</a>
     <a href="#how">Как работаю</a>
-    <a class="all" href="#contact">Написать →</a>
   </nav>
 </header>
 
@@ -176,7 +181,7 @@
 <section id="projects">
   <h2>Примеры проектов</h2>
   <p class="tag">Названия компаний не раскрываю, цифры - из реальных проектов</p>
-  <div class="plist">
+  <div class="plist p3">
     <article class="proj">
       <h3>P&amp;L по каждому артикулу</h3>
       <p class="ctx">Парфюмерный бренд · Wildberries и Ozon</p>
@@ -259,6 +264,41 @@
       <p>Калькулятор себестоимости продукции для одного магазина, структура годового бюджет-планировщика для другого.</p>
       <div class="st">Google Sheets</div>
     </article>
+    <article class="proj">
+      <h3>Личная база знаний, которую ведут ИИ-агенты</h3>
+      <p class="ctx">Собственный проект</p>
+      <p>База знаний на Obsidian: агенты записывают находки, разбирают их и берут из базы контекст для работы.</p>
+      <ul><li>1 300+ страниц, утренняя рутина разбирает новые записи</li><li>5 агентов-мониторов, в том числе за изменениями API маркетплейсов</li><li>навыки агентов по API Wildberries, Ozon, Яндекс Метрики и Директа</li></ul>
+      <div class="st">Claude Code · Python · Obsidian</div>
+    </article>
+    <article class="proj">
+      <h3>Запись и расшифровка встреч</h3>
+      <p class="ctx">Собственный проект · приложение для macOS</p>
+      <p>Приложение в строке меню само записывает звонки в Zoom, Meet, Telegram и других программах, расшифровывает их прямо на Mac и готовит конспект.</p>
+      <ul><li>две дорожки: свой микрофон и собеседники, разделение собеседников по голосу</li><li>расшифровка локально, разговор никуда не отправляется</li><li>обкатано на реальных планёрках</li></ul>
+      <div class="st">Swift · SwiftUI · mlx-whisper · Python</div>
+    </article>
+    <article class="proj">
+      <h3>Видеозапись встреч</h3>
+      <p class="ctx">Собственный проект · режим приложения записи звонков</p>
+      <p>Вместе со звуком пишется окно звонка, а видео идёт синхронно с расшифровкой: клик по фразе переносит к этому месту и звук, и картинку.</p>
+      <ul><li>около 100 МБ в час: кадры пишутся, только когда меняется изображение</li><li>ИИ видит в конспекте то, что показывали на экране</li></ul>
+      <div class="st">Swift · ScreenCaptureKit · HEVC</div>
+    </article>
+    <article class="proj">
+      <h3>Синхронный перевод звонков</h3>
+      <p class="ctx">Собственный проект · приложение для macOS</p>
+      <p>Двуязычные субтитры звонка: русская речь и английская речь собеседника распознаются и переводятся прямо на Mac; есть голосовой режим с озвучкой перевода.</p>
+      <ul><li>распознавание и перевод на устройстве, разговор никуда не отправляется</li><li>ошибки в русской дорожке снижены с 7,4% до 1,3% слов на проверочном диалоге</li><li>перевод появляется примерно через секунду после конца фразы</li></ul>
+      <div class="st">Swift · Apple Speech · Whisper</div>
+    </article>
+    <article class="proj">
+      <h3>Cool Planner</h3>
+      <p class="ctx">Собственный проект · личный планировщик</p>
+      <p>Задачи, время и прогресс навыков в одной базе: задачи подтягиваются с доски, время - из учёта активности и журналов ИИ-сессий, уровни навыков считаются сами.</p>
+      <ul><li>экраны «Сделано», «Развитие» и «Проекты»</li><li>работает локально, без интернета</li></ul>
+      <div class="st">Python · SQLite · Swift</div>
+    </article>
   </div>
 </section>
 
@@ -281,11 +321,23 @@
   </div>
   <div class="contacts" style="margin-top:14px">
     <a href="https://t.me/Smart_analytics_AV">@Smart_analytics_AV</a>
-    <a href="mailto:id378724@gmail.com">id378724@gmail.com</a>
+    <a href="mailto:regprofile48@gmail.com">regprofile48@gmail.com</a>
   </div>
 </section>
 
-<footer>Андрей Щекин · аналитика и автоматизация для продавцов маркетплейсов</footer>
+<footer>Андрей Щекин · аналитика и автоматизация для бизнеса и продавцов маркетплейсов</footer>
 </div>
+<script>
+  (function () {
+    var b = document.getElementById("theme"), r = document.documentElement;
+    function label() { b.textContent = r.dataset.theme === "dark" ? "Светлая тема" : "Тёмная тема"; }
+    label();
+    b.onclick = function () {
+      if (r.dataset.theme === "dark") { delete r.dataset.theme; } else { r.dataset.theme = "dark"; }
+      try { localStorage.setItem("theme", r.dataset.theme || "light"); } catch (e) {}
+      label();
+    };
+  })();
+</script>
 </body>
 </html>
