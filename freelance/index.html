@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Андрей Щекин - аналитика и автоматизация для продавцов маркетплейсов</title>
+<meta name="description" content="P&L по артикулам, разбор прибыли, автоматические выгрузки по API, планирование поставок, проверка начислений Wildberries и Ozon. Примеры проектов и что вы получите на выходе.">
+<style>
+  :root {
+    --bg: #fbfaf7; --text: #1f2328; --muted: #5d6470; --line: #e3e0d8;
+    --accent: #1d5c4f; --accent-soft: #e6efec; --card: #ffffff; --note: #fff6dc;
+    --series-1: #257de0; --series-3: #00b894;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15181c; --text: #e8e6e1; --muted: #a2a8b1; --line: #2c3138;
+            --accent: #7cc4ad; --accent-soft: #1f2b28; --card: #1b1f24; --note: #3a3320;
+            --series-1: #338ced; --series-3: #00a888; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.6 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
+  .role { color: var(--accent); font-weight: 600; font-size: 19px; margin: 0 0 18px; }
+  .lead { font-size: 19px; margin: 0 0 20px; }
+  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 24px; margin: 0 0 22px; }
+  .nums div { font-size: 14px; color: var(--muted); line-height: 1.35; }
+  .nums b { display: block; font-size: 24px; color: var(--accent); line-height: 1.2; white-space: nowrap; }
+  @media (prefers-color-scheme: dark) { .nums b { text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent); } }
+  .contacts { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 15px; }
+  .contacts a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+  .contacts a.cta, .cta { border-bottom: 0; display: inline-block; margin: 4px 0 0; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 16px;
+         color: var(--bg); background: var(--accent); text-decoration: none;
+         box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 30%, transparent); }
+  nav { display: flex; align-items: center; gap: 8px; padding: 8px; margin: 22px 0 0; font-size: 15px; overflow-x: auto;
+        background: color-mix(in srgb, var(--accent) 7%, var(--card)); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+        border-radius: 12px; box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 10%, transparent); }
+  nav a { color: var(--text); font-weight: 600; text-decoration: none; white-space: nowrap; padding: 7px 12px; border-radius: 8px;
+          background: color-mix(in srgb, var(--text) 6%, transparent); border: 1px solid color-mix(in srgb, var(--text) 14%, transparent); }
+  nav a:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+  nav a.all { margin-left: auto; color: var(--accent); font-weight: 800; background: color-mix(in srgb, var(--accent) 16%, transparent);
+              border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); }
+  section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 28px; font-weight: 800; line-height: 1.25; margin: 0 0 8px; padding-left: 16px;
+       border-left: 4px solid var(--accent); }
+  .tag { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  .plist { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin: 24px 0 8px; }
+  .proj { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 14px; display: flex; flex-direction: column; }
+  .proj.svc { position: relative; overflow: hidden; border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+  .proj.svc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+                      background: linear-gradient(90deg, var(--series-1), var(--accent), var(--series-3)); }
+  .proj h3 { margin: 0 0 4px; font-size: 18px; line-height: 1.3; color: var(--text); }
+  .proj .ctx { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+  .proj p { margin: 0 0 8px; font-size: 15px; }
+  .proj .lbl { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 6px 0 2px; }
+  .proj ul { margin: 0 0 10px; padding-left: 20px; font-size: 15px; }
+  .proj li { margin: 3px 0; }
+  .proj .st { margin-top: auto; font-size: 13px; color: color-mix(in srgb, var(--accent) 70%, var(--text)); font-weight: 600; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 22px 0 6px; counter-reset: s; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; font-size: 15px; }
+  .step b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .step b::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 24px; height: 24px;
+                    margin-right: 8px; border-radius: 50%; font-size: 13px; color: var(--bg); background: var(--accent); }
+  .note { background: var(--note); border-radius: 10px; padding: 14px 16px; font-size: 15px; margin: 16px 0 0; }
+  footer { padding: 32px 0 56px; font-size: 15px; color: var(--muted); }
+  @media (max-width: 560px) {
+    h1 { font-size: 28px; } h2 { font-size: 22px; padding-left: 12px; } .lead { font-size: 17px; }
+    nav { flex-wrap: wrap; overflow-x: visible; }
+    nav a.all { margin-left: 0; }
+    .nums b { font-size: 21px; }
+    .contacts { gap: 8px 14px; font-size: 14px; }
+    .plist { grid-template-columns: 1fr; }
+  }
+  /* полосы прокрутки в изумрудных тонах, как на остальных страницах */
+  :root { --sb-thumb: #14a37f; --sb-track: color-mix(in srgb, #14a37f 10%, var(--bg)); }
+  @media (prefers-color-scheme: dark) { :root { --sb-thumb: #23b892; --sb-track: color-mix(in srgb, #23b892 12%, var(--bg)); } }
+  html, nav { scrollbar-color: var(--sb-thumb) var(--sb-track); scrollbar-width: thin; }
+  ::-webkit-scrollbar { width: 10px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--sb-track); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #0e8f6e, var(--sb-thumb)); border-radius: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Андрей Щекин</h1>
+  <p class="role">Аналитика и автоматизация для продавцов маркетплейсов · Wildberries, Ozon</p>
+  <p class="lead">Показываю, какой товар зарабатывает, а какой съедает деньги, и убираю ручную работу с таблицами: данные сами приходят из кабинетов по API, отчёты сходятся с маркетплейсом до рубля.</p>
+  <div class="nums">
+    <div><b>320 часов</b>ручной работы в месяц сняты с команды клиента</div>
+    <div><b>до рубля</b>сходится выгрузка с отчётами маркетплейсов о реализации</div>
+    <div><b>69 загрузчиков</b>API Wildberries, Ozon и Lamoda в моём ETL-сервисе</div>
+    <div><b>191 анализ</b>в моей методической базе по аналитике маркетплейсов</div>
+  </div>
+  <div class="contacts">
+    <a class="cta" href="https://t.me/Smart_analytics_AV">Обсудить задачу в Telegram</a>
+  </div>
+  <div class="contacts" style="margin-top:14px">
+    <a href="https://t.me/Smart_analytics_AV">Telegram: @Smart_analytics_AV</a>
+    <a href="mailto:id378724@gmail.com">id378724@gmail.com</a>
+  </div>
+  <nav>
+    <a href="#services">Что делаю</a>
+    <a href="#projects">Примеры проектов</a>
+    <a href="#how">Как работаю</a>
+    <a class="all" href="#contact">Написать →</a>
+  </nav>
+</header>
+
+<section id="services">
+  <h2>Что могу сделать</h2>
+  <p class="tag">Для продавцов на Wildberries, Ozon и Яндекс Маркете, а также для юристов и небольших компаний, которым нужен порядок в данных</p>
+  <div class="plist">
+    <article class="proj svc">
+      <h3>P&amp;L и юнит-экономика по каждому артикулу</h3>
+      <p>Когда в среднем всё прибыльно, а денег на счёте меньше, чем ожидали.</p>
+      <p class="lbl">Что вы получите</p>
+      <ul><li>прибыль по каждому артикулу с разнесением комиссии, логистики, хранения, возвратов, рекламы и себестоимости</li><li>список артикулов, которые работают в минус, и причину по каждому</li><li>сверку с отчётом маркетплейса о реализации</li></ul>
+      <div class="st">SQL · Google Sheets · Excel · Power BI</div>
+    </article>
+    <article class="proj svc">
+      <h3>Разбор: почему упала прибыль и где теряются деньги</h3>
+      <p>Разовый разбор по проверенной методике: сначала проверка данных, потом дерево денег, отсев ложных выводов и рекомендации.</p>
+      <p class="lbl">Что вы получите</p>
+      <ul><li>разложение падения на причины в рублях: цена, реклама, условия площадки, отсутствие товара</li><li>оценку продаж, упущенных из-за пустых складов</li><li>короткую записку с решениями и тем, как проверить их эффект</li></ul>
+      <div class="st">SQL · Python · MPSTATS · Google Sheets</div>
+    </article>
+    <article class="proj svc">
+      <h3>Автоматические выгрузки и отчёты</h3>
+      <p>Вместо ручного скачивания отчётов из кабинетов: данные сами загружаются по расписанию.</p>
+      <p class="lbl">Что вы получите</p>
+      <ul><li>загрузку продаж, заказов, остатков, финансов, рекламы из API Wildberries, Ozon, Яндекс Маркета, Метрики и Директа</li><li>базу данных PostgreSQL или Google-таблицы, если удобнее работать в них</li><li>дашборд для руководителя: Power BI, DataLens, Looker Studio или Google Sheets</li></ul>
+      <div class="st">Python · PostgreSQL · Airflow · API маркетплейсов</div>
+    </article>
+    <article class="proj svc">
+      <h3>Планирование поставок и закупки</h3>
+      <p>Чтобы товар не заканчивался на складах и не лежал мёртвым грузом.</p>
+      <p class="lbl">Что вы получите</p>
+      <ul><li>расчёт подсорта по складам Wildberries и кластерам Ozon</li><li>расчёт закупки у поставщика с учётом кратности и сроков</li><li>единый справочник товаров для всех кабинетов и площадок</li></ul>
+      <div class="st">Python · API Wildberries и Ozon · Google Sheets</div>
+    </article>
+    <article class="proj svc">
+      <h3>Проверка начислений маркетплейса</h3>
+      <p>Для продавцов и юристов, которые готовят претензию или иск к маркетплейсу.</p>
+      <p class="lbl">Что вы получите</p>
+      <ul><li>построчную проверку логистики, хранения, удержаний и штрафов</li><li>восстановленные тарифы Wildberries за 2024-2025 годы</li><li>расчёт переплаты с объяснением по каждой строке</li></ul>
+      <div class="st">Excel · Google Sheets · API Wildberries</div>
+    </article>
+    <article class="proj svc">
+      <h3>Инструменты в Google-таблицах и Excel</h3>
+      <p>Когда нужна не система, а удобная таблица, которая считает сама.</p>
+      <p class="lbl">Что вы получите</p>
+      <ul><li>калькулятор себестоимости и цены, юнит-экономику поставок</li><li>бюджет и финансовый план по месяцам с план-фактом</li><li>таблицу без ручного участия: формулы, проверки, понятная структура</li></ul>
+      <div class="st">Google Sheets · Excel · Apps Script</div>
+    </article>
+    <article class="proj svc">
+      <h3>ТЗ для разработчиков и приёмка</h3>
+      <p>Если отчёты или расчёты переносят во внутренний портал или к подрядчику.</p>
+      <p class="lbl">Что вы получите</p>
+      <ul><li>техническое задание с контрольным примером и эталонной таблицей</li><li>приёмку: сверку каждого числа с эталоном</li><li>описание методик расчёта для финансистов</li></ul>
+      <div class="st">Excel · SQL</div>
+    </article>
+    <article class="proj svc">
+      <h3>ИИ в аналитике</h3>
+      <p>Настройка ИИ-агентов, которые помогают разбирать данные и не придумывают цифры.</p>
+      <p class="lbl">Что вы получите</p>
+      <ul><li>агента, который пишет запросы и расчёты по вашим данным</li><li>базу знаний и правила, на которые он опирается</li><li>проверку результата сверкой с источником</li></ul>
+      <div class="st">Claude Code · Python · SQL</div>
+    </article>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Примеры проектов</h2>
+  <p class="tag">Названия компаний не раскрываю, цифры - из реальных проектов</p>
+  <div class="plist">
+    <article class="proj">
+      <h3>P&amp;L по каждому артикулу</h3>
+      <p class="ctx">Парфюмерный бренд · Wildberries и Ozon</p>
+      <p>Ежедневный отчёт прибыли по каждому из ~400 артикулов с полным разнесением затрат площадки, рекламы и себестоимости.</p>
+      <ul><li>доля рекламного бюджета на убыточные артикулы: 11% → 0,7%</li><li>убыток по этим артикулам снизился в 23 раза</li><li>11 человек каждый день работают с отчётом, включая собственников</li></ul>
+      <div class="st">SQL · PostgreSQL · Power BI · Google Sheets</div>
+    </article>
+    <article class="proj">
+      <h3>Где компания теряла деньги</h3>
+      <p class="ctx">Парфюмерный бренд · управленческий P&amp;L</p>
+      <p>Разложил снижение доли затрат на цену и затраты на единицу и перевёл цены на ежедневный пересчёт.</p>
+      <ul><li>доля себестоимости в выручке: 30% → 16%</li><li>доля логистики: 9% → 5,5%</li><li>цены пересчитываются каждый день по фактической логистике и себестоимости</li></ul>
+      <div class="st">SQL · Python · Google Sheets</div>
+    </article>
+    <article class="proj">
+      <h3>Почему упала прибыль</h3>
+      <p class="ctx">Парфюмерный бренд</p>
+      <p>Разложил падение валовой прибыли Wildberries на причины и оценил продажи, упущенные из-за отсутствия товара.</p>
+      <ul><li>половина падения - раздачи товара, половина - изменение условий маркетплейса: доля выплаты продавцу снизилась с 64% до 58%</li><li>оценены заказы, упущенные из-за пустых складов, за 90 дней</li></ul>
+      <div class="st">SQL · PostgreSQL · Google Sheets</div>
+    </article>
+    <article class="proj">
+      <h3>Аналитика бренда с нуля</h3>
+      <p class="ctx">Парфюмерный бренд · первый и единственный аналитик</p>
+      <p>От ручных отчётов в Google-таблицах до автоматической ночной обработки на сервере.</p>
+      <ul><li>320 часов ручной работы в месяц сняты с сотрудников</li><li>пересчёт: почти сутки → 29 секунд</li></ul>
+      <div class="st">Python · PostgreSQL · Airflow · dbt</div>
+    </article>
+    <article class="proj">
+      <h3>Подсорт и закупка в одной системе</h3>
+      <p class="ctx">Бренд товаров для дома · 6 кабинетов на двух площадках</p>
+      <p>Три модели на одном справочнике товаров: подсорт Wildberries по округам, подсорт Ozon по кластерам, закупка у поставщика.</p>
+      <ul><li>12 часов ручной работы в неделю → 0</li><li>план подсорта уходит логисту, расчёт закупки - руководителю закупок</li></ul>
+      <div class="st">Python · API Wildberries и Ozon · Google Sheets</div>
+    </article>
+    <article class="proj">
+      <h3>Автосборка финансовой детализации Wildberries</h3>
+      <p class="ctx">Бренд товаров для дома</p>
+      <p>Детализация начислений собирается по API вместо ручного файла.</p>
+      <ul><li>найдено 6 544 строки, которых не было в ручном файле, в том числе штрафы</li><li>при тестовой сверке совпали все строки</li></ul>
+      <div class="st">Python · API Wildberries · Excel</div>
+    </article>
+    <article class="proj">
+      <h3>Сверка финотчётов и методики для финотдела</h3>
+      <p class="ctx">Бренд товаров для дома</p>
+      <p>Сверка отчётов маркетплейсов с API и описание методик расчёта для финансистов.</p>
+      <ul><li>отчёт личного кабинета Ozon (179 тыс. строк) сверен с API до копейки, найдена ошибка в эталонном расчёте</li><li>три методики: P&amp;L Wildberries, P&amp;L Ozon, средняя себестоимость</li></ul>
+      <div class="st">Python · API Ozon · Excel</div>
+    </article>
+    <article class="proj">
+      <h3>Проверка начислений Wildberries для юристов</h3>
+      <p class="ctx">Два дела продавцов против маркетплейса</p>
+      <p>Проверил контррасчёт маркетплейса по начислениям за логистику.</p>
+      <ul><li>показана переплата из-за завышенных габаритов: в одном товаре объём учтён в 4 раза больше фактического</li></ul>
+      <div class="st">Excel · API Wildberries</div>
+    </article>
+    <article class="proj">
+      <h3>Тарифы и логистика Wildberries за 2024-2025</h3>
+      <p class="ctx">Клуб продавцов</p>
+      <p>Восстановил базовые тарифы и логистику маркетплейса за два года.</p>
+      <ul><li>базовые ставки найдены за 24 месяца из 24</li><li>независимая сверка с данными юристов совпала по логистике примерно на 99%</li></ul>
+      <div class="st">Excel · Google Sheets</div>
+    </article>
+    <article class="proj">
+      <h3>Выгрузки заказчиков: с таблиц на ETL</h3>
+      <p class="ctx">Продавцы Wildberries и Ozon</p>
+      <p>Перевёл выгрузки заказчиков из Google-таблиц на ETL на Python.</p>
+      <ul><li>4 пайплайна вместо ручных выгрузок в таблицы</li></ul>
+      <div class="st">Python · PostgreSQL · Google Sheets</div>
+    </article>
+    <article class="proj">
+      <h3>Юнит-экономика логистики поставок</h3>
+      <p class="ctx">Логистика поставок на Wildberries и Ozon</p>
+      <p>Таблица юнит-экономики поставок для логиста: кратность коробов, коэффициенты складов, доставка газелями, кросс-докинг.</p>
+      <div class="st">Google Sheets</div>
+    </article>
+    <article class="proj">
+      <h3>Себестоимость и бюджет для магазинов на Etsy</h3>
+      <p class="ctx">Два магазина на Etsy</p>
+      <p>Калькулятор себестоимости продукции для одного магазина, структура годового бюджет-планировщика для другого.</p>
+      <div class="st">Google Sheets</div>
+    </article>
+  </div>
+</section>
+
+<section id="how">
+  <h2>Как я работаю</h2>
+  <div class="steps">
+    <div class="step"><b>Разбор задачи</b>Вы описываете, какое решение хотите принимать на основе данных. Я уточняю, какие данные есть и что нужно на выходе.</div>
+    <div class="step"><b>Оценка</b>Называю объём работ, сроки и стоимость. Большую задачу делю на этапы с отдельным результатом.</div>
+    <div class="step"><b>Работа с проверкой</b>Каждую цифру сверяю с источником: отчётом маркетплейса, личным кабинетом или контрольным примером.</div>
+    <div class="step"><b>Передача</b>Отдаю результат и объясняю, как им пользоваться и как обновлять.</div>
+  </div>
+  <p class="note">Для выгрузок и отчётов достаточно ключей API с правами только на чтение - доступ к управлению кабинетом не нужен.</p>
+</section>
+
+<section id="contact">
+  <h2>Обсудить задачу</h2>
+  <p>Напишите в Telegram в двух-трёх предложениях, что нужно сделать. Отвечу, как это решить и сколько времени займёт.</p>
+  <div class="contacts">
+    <a class="cta" href="https://t.me/Smart_analytics_AV">Написать в Telegram</a>
+  </div>
+  <div class="contacts" style="margin-top:14px">
+    <a href="https://t.me/Smart_analytics_AV">@Smart_analytics_AV</a>
+    <a href="mailto:id378724@gmail.com">id378724@gmail.com</a>
+  </div>
+</section>
+
+<footer>Андрей Щекин · аналитика и автоматизация для продавцов маркетплейсов</footer>
+</div>
+</body>
+</html>
