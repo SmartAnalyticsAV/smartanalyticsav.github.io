@@ -20,7 +20,7 @@
   .bar .wrap{display:flex;align-items:center;gap:24px;height:82px}
   .logo{display:flex;align-items:center;gap:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:17px;white-space:nowrap}
   .logo i{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(140deg,#2bd39f,#128a68);box-shadow:0 0 18px rgba(31,196,144,.35)}
-  .menu{display:flex;gap:34px;margin:0 auto;font-size:15px;color:var(--muted)} .menu a:hover{color:var(--text)}
+  .menu{display:flex;gap:30px;margin:0 0 0 auto;font-size:15px;color:var(--muted);white-space:nowrap} .menu a:hover{color:var(--text)}
   .btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;border-radius:10px;padding:13px 24px;white-space:nowrap;transition:.15s}
   .btn.pri{background:linear-gradient(180deg,#22cc96,#14a77b);color:#fff;box-shadow:0 0 22px rgba(31,196,144,.30)} .btn.pri:hover{filter:brightness(1.08)}
   .btn.sec{border:1px solid var(--line);background:var(--card)} .btn.sec:hover{border-color:var(--accline)}
@@ -37,20 +37,20 @@
   .ctas{display:flex;flex-wrap:wrap;gap:16px}
   /* dashboard mock */
   .dash{border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--card) 92%,transparent);padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
-  .dgrid{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;margin-top:16px}
+  .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.dgrid>.pane:first-child{grid-column:1/-1}.dgrid>.side{display:contents}
   .pane{border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:14px 14px 10px}
   .pane h4{margin:0 0 8px;font-size:15px}
-  .viz text{fill:var(--muted);font-size:11px}
-  .sku{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);padding:6px 0}
+  .viz text{fill:var(--muted);font-size:11px}.viz{display:block;max-height:210px;margin:0 auto}
+  .sku{white-space:nowrap;gap:10px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);padding:6px 0}
   .roi{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;color:var(--acc);background:var(--accsoft);border:1px solid var(--accline)}
   .roi.neg{color:var(--red);background:rgba(255,107,107,.10);border-color:rgba(255,107,107,.35)}
-  .conn{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding:5px 0} .ok{color:var(--acc)} .ok::before{content:"● ";font-size:10px}
+  .conn{white-space:nowrap;gap:10px;display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding:5px 0} .ok{color:var(--acc)} .ok::before{content:"● ";font-size:10px}
   .prog{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--acc2),var(--acc));margin:8px 0 4px}
   .demo{font-size:11px;color:var(--muted);margin:10px 2px 0}
   /* kpis */
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:34px 0 0;position:relative;z-index:1}
   .kpi{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px 22px;display:flex;justify-content:space-between;gap:12px;align-items:center}
-  .kpi b{font-size:26px;font-weight:800} .kpi b small{font-size:16px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-left:4px}
+  .kpi b{font-size:26px;font-weight:800;white-space:nowrap} .kpi b small{font-size:14px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-left:4px}
   .kpi p{margin:4px 0 0;font-size:13px;color:var(--muted)}
   .chip{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);border:1px solid var(--accline);background:var(--accsoft);border-radius:999px;padding:4px 10px;white-space:nowrap;position:absolute;top:16px;right:16px}
   .ico{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--accsoft);flex:none}
@@ -91,14 +91,13 @@
 <div class="bar"><div class="wrap">
   <a class="logo" href="#top"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 20v-6M10 20v-10M15 20v-7M20 20V6"/><path d="M4 11l5-5 4 4 7-6"/></svg></i><b>Андрей Щекин · Аналитика</b></a>
   <nav class="menu"><a href="#services">Что делаю</a><a href="#projects">Примеры проектов</a><a href="#how">Как работаю</a><a href="#contact">Контакты</a></nav>
-  <a class="btn pri" href="https://t.me/Smart_analytics_AV" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5ZM8.4 13.4l9.3-5.9c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.3-1.9-4.5Z"/></svg><span>Обсудить в Telegram</span> ↗</a>
   <button class="round" id="theme" type="button" aria-label="Сменить тему"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </div></div>
 
 <div class="hero" id="top"><div class="wrap">
   <div class="hgrid">
     <div>
-      <span class="badge">Аналитика и ETL для Wildberries, Ozon, Яндекс Маркета</span>
+      <span class="badge">Аналитика и ETL для Wildberries, Ozon, Яндекс Маркета и Lamoda</span>
       <h1>Убираю рутину из отчётов<br>и собираю P&amp;L до рубля</h1>
       <p class="sub">Автоматическая выгрузка данных по API, расчёт юнит-экономики, поставок и прибыли. Ваша команда занимается продажами, закупкой и продуктом, а не переносом цифр из таблицы в таблицу.</p>
       <div class="ctas">
@@ -110,25 +109,25 @@
       <span class="badge">Автоматический P&amp;L дашборд</span>
       <div class="dgrid">
         <div class="pane"><h4>Прибыль, тыс. ₽</h4>
-          <svg class="viz" viewBox="0 0 360 255" width="100%">
+          <svg class="viz" viewBox="0 0 580 255" width="100%">
             <defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1fc490" stop-opacity=".35"/><stop offset="1" stop-color="#1fc490" stop-opacity="0"/></linearGradient></defs>
-            <g stroke="var(--line)" stroke-dasharray="3 4"><path d="M38 27H352M38 81H352M38 135H352M38 189H352"/></g>
+            <g stroke="var(--line)" stroke-dasharray="3 4"><path d="M38 27H572M38 81H572M38 135H572M38 189H572"/></g>
             <text x="4" y="31">120</text><text x="4" y="85">90</text><text x="4" y="139">60</text><text x="4" y="193">30</text><text x="12" y="231">0</text>
-            <path d="M44 202 L72 173 L100 178 L128 151 L156 162 L184 124 L212 130 L240 119 L268 132 L296 84 L324 54 L348 40 L348 227 L44 227Z" fill="url(#ga)"/>
-            <path d="M44 202 L72 173 L100 178 L128 151 L156 162 L184 124 L212 130 L240 119 L268 132 L296 84 L324 54 L348 40" fill="none" stroke="#1fc490" stroke-width="2.5" stroke-linejoin="round"/>
-            <circle cx="296" cy="84" r="5" fill="var(--bg2)" stroke="#1fc490" stroke-width="2.5"/>
-            <g font-size="10"><text x="38" y="249">янв</text><text x="94" y="249">мар</text><text x="150" y="249">май</text><text x="206" y="249">июл</text><text x="262" y="249">сен</text><text x="318" y="249">ноя</text></g>
+            <path d="M48 202 L96 173 L143 178 L191 151 L239 162 L286 124 L334 130 L381 119 L429 132 L477 84 L524 54 L565 40 L565 227 L48 227Z" fill="url(#ga)"/>
+            <path d="M48 202 L96 173 L143 178 L191 151 L239 162 L286 124 L334 130 L381 119 L429 132 L477 84 L524 54 L565 40" fill="none" stroke="#1fc490" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="477" cy="84" r="5" fill="var(--bg2)" stroke="#1fc490" stroke-width="2.5"/>
+            <g font-size="11"><text x="38" y="249">янв</text><text x="133" y="249">мар</text><text x="228" y="249">май</text><text x="324" y="249">июл</text><text x="419" y="249">сен</text><text x="514" y="249">ноя</text></g>
           </svg></div>
-        <div>
-          <div class="pane"><h4>Юнит-экономика SKU</h4>
+        <div class="side">
+          <div class="pane"><h4>Юнит-экономика</h4>
             <div class="sku">Парфюм-04<span class="roi">ROI 64%</span></div>
             <div class="sku">Парфюм-02<span class="roi">ROI 31%</span></div>
             <div class="sku">Парфюм-07<span class="roi neg">ROI -12%</span></div>
           </div>
-          <div class="pane" style="margin-top:12px">
+          <div class="pane">
             <div class="conn">API Wildberries<span class="ok">подключено</span></div>
             <div class="conn">API Ozon<span class="ok">подключено</span></div>
-            <div class="conn">Сверка с отчётом<span>100%</span></div>
+            <div class="conn">Сверка с отчётом<span class="ok">сходится</span></div>
             <div class="prog"></div>
           </div>
         </div>
@@ -138,13 +137,76 @@
   </div>
   <div class="kpis">
     <div class="kpi"><div><b>320<small>часов / мес.</small></b><p>снято ручной работы с команды, это ~2 оклада</p></div><svg width="60" height="34" viewBox="0 0 60 34" fill="none" stroke="#1fc490" stroke-width="2.4" stroke-linecap="round"><path d="M2 30l12-8 9 4 13-12 9 5L58 4"/></svg></div>
-    <div class="kpi"><div><b>до рубля</b><p>точность сверки с отчётами маркетплейсов</p></div><span class="chip">100% совпадение</span></div>
+    <div class="kpi"><div><b>до рубля</b><p>точность сверки с отчётами маркетплейсов</p></div></div>
     <div class="kpi"><div><b>69<small>загрузчиков</small></b><p>API Wildberries, Ozon и Lamoda</p></div><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1fc490" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 10.8 15.7 7.2M8.3 13.2l7.4 3.6"/></svg></span></div>
     <div class="kpi"><div><b>в 23 раза</b><p>меньше убыток по убыточным артикулам</p></div><svg width="60" height="34" viewBox="0 0 60 34" fill="none" stroke="#1fc490" stroke-width="2.4" stroke-linecap="round"><path d="M2 4l10 8 9-3 12 12 9-3 16 12"/></svg></div>
   </div>
 </div></div>
 
 <div class="wrap">
+  <section id="services">
+    <h2>Что делаю</h2>
+    <p class="tag">Для продавцов на Wildberries, Ozon, Яндекс Маркете и Lamoda, а также для юристов и небольших компаний, которым нужен порядок в данных</p>
+    <div class="cards svcs">
+      <article class="card svc">
+        <h3>P&amp;L и юнит-экономика по каждому артикулу</h3>
+        <p class="ctx">Когда в среднем всё прибыльно, а денег на счёте меньше, чем ожидали.</p>
+        <p class="lbl">Что вы получите</p>
+        <ul><li>прибыль по каждому артикулу с разнесением комиссии, логистики, хранения, возвратов, рекламы и себестоимости</li><li>список артикулов, которые работают в минус, и причину по каждому</li><li>сверку с отчётом маркетплейса о реализации</li></ul>
+        <div class="tags"><span class="tg">SQL</span><span class="tg">Google Sheets</span><span class="tg">Excel</span><span class="tg">Power BI</span></div>
+      </article>
+      <article class="card svc">
+        <h3>Разбор: почему упала прибыль</h3>
+        <p class="ctx">Разовый разбор по проверенной методике: проверка данных, дерево денег, отсев ложных выводов и рекомендации.</p>
+        <p class="lbl">Что вы получите</p>
+        <ul><li>разложение падения на причины в рублях: цена, реклама, условия площадки, отсутствие товара</li><li>оценку продаж, упущенных из-за пустых складов</li><li>короткую записку с решениями и тем, как проверить их эффект</li></ul>
+        <div class="tags"><span class="tg">SQL</span><span class="tg">Python</span><span class="tg">MPSTATS</span><span class="tg">Google Sheets</span></div>
+      </article>
+      <article class="card svc">
+        <h3>Автоматические выгрузки и отчёты</h3>
+        <p class="ctx">Вместо ручного скачивания отчётов из кабинетов: данные сами загружаются по расписанию.</p>
+        <p class="lbl">Что вы получите</p>
+        <ul><li>загрузку продаж, заказов, остатков, финансов, рекламы из API Wildberries, Ozon, Яндекс Маркета, Метрики и Директа</li><li>базу данных PostgreSQL или Google-таблицы, если удобнее работать в них</li><li>дашборд для руководителя: Power BI, DataLens, Looker Studio или Google Sheets</li></ul>
+        <div class="tags"><span class="tg">Python</span><span class="tg">PostgreSQL</span><span class="tg">Airflow</span><span class="tg">API маркетплейсов</span></div>
+      </article>
+      <article class="card svc">
+        <h3>Планирование поставок и закупки</h3>
+        <p class="ctx">Чтобы товар не заканчивался на складах и не лежал мёртвым грузом.</p>
+        <p class="lbl">Что вы получите</p>
+        <ul><li>расчёт подсорта по складам Wildberries и кластерам Ozon</li><li>расчёт закупки у поставщика с учётом кратности и сроков</li><li>единый справочник товаров для всех кабинетов и площадок</li></ul>
+        <div class="tags"><span class="tg">Python</span><span class="tg">API Wildberries и Ozon</span><span class="tg">Google Sheets</span></div>
+      </article>
+      <article class="card svc">
+        <h3>Проверка начислений маркетплейса</h3>
+        <p class="ctx">Для продавцов и юристов, которые готовят претензию или иск к маркетплейсу.</p>
+        <p class="lbl">Что вы получите</p>
+        <ul><li>построчную проверку логистики, хранения, удержаний и штрафов</li><li>восстановленные тарифы Wildberries за 2024-2025 годы</li><li>расчёт переплаты с объяснением по каждой строке</li></ul>
+        <div class="tags"><span class="tg">Excel</span><span class="tg">Google Sheets</span><span class="tg">API Wildberries</span></div>
+      </article>
+      <article class="card svc">
+        <h3>Инструменты в Google-таблицах и Excel</h3>
+        <p class="ctx">Когда нужна не система, а удобная таблица, которая считает сама.</p>
+        <p class="lbl">Что вы получите</p>
+        <ul><li>калькулятор себестоимости и цены, юнит-экономику поставок</li><li>бюджет и финансовый план по месяцам с план-фактом</li><li>таблицу без ручного участия: формулы, проверки, понятная структура</li></ul>
+        <div class="tags"><span class="tg">Google Sheets</span><span class="tg">Excel</span><span class="tg">Apps Script</span></div>
+      </article>
+      <article class="card svc">
+        <h3>ТЗ для разработчиков и приёмка</h3>
+        <p class="ctx">Если отчёты или расчёты переносят во внутренний портал или к подрядчику.</p>
+        <p class="lbl">Что вы получите</p>
+        <ul><li>техническое задание с контрольным примером и эталонной таблицей</li><li>приёмку: сверку каждого числа с эталоном</li><li>описание методик расчёта для финансистов</li></ul>
+        <div class="tags"><span class="tg">Excel</span><span class="tg">SQL</span></div>
+      </article>
+      <article class="card svc">
+        <h3>ИИ в аналитике</h3>
+        <p class="ctx">Настройка ИИ-агентов, которые помогают разбирать данные и не придумывают цифры.</p>
+        <p class="lbl">Что вы получите</p>
+        <ul><li>агента, который пишет запросы и расчёты по вашим данным</li><li>базу знаний и правила, на которые он опирается</li><li>проверку результата сверкой с источником</li></ul>
+        <div class="tags"><span class="tg">Claude Code</span><span class="tg">Python</span><span class="tg">SQL</span></div>
+      </article>
+    </div>
+  </section>
+
   <section id="projects">
     <h2>Примеры проектов</h2>
     <p class="tag">Реальные кейсы в цифрах и результатах · названия компаний не раскрываю</p>
@@ -270,69 +332,6 @@
         <div class="pills"><span class="pill">работает без интернета</span></div>
         <ul><li>задачи, время и прогресс навыков в одной базе</li><li>время подтягивается из учёта активности и журналов ИИ-сессий</li></ul>
         <div class="tags"><span class="tg">Python</span><span class="tg">SQLite</span><span class="tg">Swift</span></div>
-      </article>
-    </div>
-  </section>
-
-  <section id="services">
-    <h2>Что делаю</h2>
-    <p class="tag">Для продавцов на Wildberries, Ozon и Яндекс Маркете, а также для юристов и небольших компаний, которым нужен порядок в данных</p>
-    <div class="cards svcs">
-      <article class="card svc">
-        <h3>P&amp;L и юнит-экономика по каждому артикулу</h3>
-        <p class="ctx">Когда в среднем всё прибыльно, а денег на счёте меньше, чем ожидали.</p>
-        <p class="lbl">Что вы получите</p>
-        <ul><li>прибыль по каждому артикулу с разнесением комиссии, логистики, хранения, возвратов, рекламы и себестоимости</li><li>список артикулов, которые работают в минус, и причину по каждому</li><li>сверку с отчётом маркетплейса о реализации</li></ul>
-        <div class="tags"><span class="tg">SQL</span><span class="tg">Google Sheets</span><span class="tg">Excel</span><span class="tg">Power BI</span></div>
-      </article>
-      <article class="card svc">
-        <h3>Разбор: почему упала прибыль</h3>
-        <p class="ctx">Разовый разбор по проверенной методике: проверка данных, дерево денег, отсев ложных выводов и рекомендации.</p>
-        <p class="lbl">Что вы получите</p>
-        <ul><li>разложение падения на причины в рублях: цена, реклама, условия площадки, отсутствие товара</li><li>оценку продаж, упущенных из-за пустых складов</li><li>короткую записку с решениями и тем, как проверить их эффект</li></ul>
-        <div class="tags"><span class="tg">SQL</span><span class="tg">Python</span><span class="tg">MPSTATS</span><span class="tg">Google Sheets</span></div>
-      </article>
-      <article class="card svc">
-        <h3>Автоматические выгрузки и отчёты</h3>
-        <p class="ctx">Вместо ручного скачивания отчётов из кабинетов: данные сами загружаются по расписанию.</p>
-        <p class="lbl">Что вы получите</p>
-        <ul><li>загрузку продаж, заказов, остатков, финансов, рекламы из API Wildberries, Ozon, Яндекс Маркета, Метрики и Директа</li><li>базу данных PostgreSQL или Google-таблицы, если удобнее работать в них</li><li>дашборд для руководителя: Power BI, DataLens, Looker Studio или Google Sheets</li></ul>
-        <div class="tags"><span class="tg">Python</span><span class="tg">PostgreSQL</span><span class="tg">Airflow</span><span class="tg">API маркетплейсов</span></div>
-      </article>
-      <article class="card svc">
-        <h3>Планирование поставок и закупки</h3>
-        <p class="ctx">Чтобы товар не заканчивался на складах и не лежал мёртвым грузом.</p>
-        <p class="lbl">Что вы получите</p>
-        <ul><li>расчёт подсорта по складам Wildberries и кластерам Ozon</li><li>расчёт закупки у поставщика с учётом кратности и сроков</li><li>единый справочник товаров для всех кабинетов и площадок</li></ul>
-        <div class="tags"><span class="tg">Python</span><span class="tg">API Wildberries и Ozon</span><span class="tg">Google Sheets</span></div>
-      </article>
-      <article class="card svc">
-        <h3>Проверка начислений маркетплейса</h3>
-        <p class="ctx">Для продавцов и юристов, которые готовят претензию или иск к маркетплейсу.</p>
-        <p class="lbl">Что вы получите</p>
-        <ul><li>построчную проверку логистики, хранения, удержаний и штрафов</li><li>восстановленные тарифы Wildberries за 2024-2025 годы</li><li>расчёт переплаты с объяснением по каждой строке</li></ul>
-        <div class="tags"><span class="tg">Excel</span><span class="tg">Google Sheets</span><span class="tg">API Wildberries</span></div>
-      </article>
-      <article class="card svc">
-        <h3>Инструменты в Google-таблицах и Excel</h3>
-        <p class="ctx">Когда нужна не система, а удобная таблица, которая считает сама.</p>
-        <p class="lbl">Что вы получите</p>
-        <ul><li>калькулятор себестоимости и цены, юнит-экономику поставок</li><li>бюджет и финансовый план по месяцам с план-фактом</li><li>таблицу без ручного участия: формулы, проверки, понятная структура</li></ul>
-        <div class="tags"><span class="tg">Google Sheets</span><span class="tg">Excel</span><span class="tg">Apps Script</span></div>
-      </article>
-      <article class="card svc">
-        <h3>ТЗ для разработчиков и приёмка</h3>
-        <p class="ctx">Если отчёты или расчёты переносят во внутренний портал или к подрядчику.</p>
-        <p class="lbl">Что вы получите</p>
-        <ul><li>техническое задание с контрольным примером и эталонной таблицей</li><li>приёмку: сверку каждого числа с эталоном</li><li>описание методик расчёта для финансистов</li></ul>
-        <div class="tags"><span class="tg">Excel</span><span class="tg">SQL</span></div>
-      </article>
-      <article class="card svc">
-        <h3>ИИ в аналитике</h3>
-        <p class="ctx">Настройка ИИ-агентов, которые помогают разбирать данные и не придумывают цифры.</p>
-        <p class="lbl">Что вы получите</p>
-        <ul><li>агента, который пишет запросы и расчёты по вашим данным</li><li>базу знаний и правила, на которые он опирается</li><li>проверку результата сверкой с источником</li></ul>
-        <div class="tags"><span class="tg">Claude Code</span><span class="tg">Python</span><span class="tg">SQL</span></div>
       </article>
     </div>
   </section>
