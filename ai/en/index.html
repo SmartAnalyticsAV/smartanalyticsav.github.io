@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Andrey Shchekin - AI-First Data Analyst</title>
-<meta name="description" content="AI-first data analyst: analytics and data pipelines built with AI agents, verified against the source data.">
+<title>Andrey Shchekin - AI-First Data Engineer</title>
+<meta name="description" content="AI-first data engineer: data warehouses and ETL built with a team of AI agents, every number verified against the source.">
 <style>
   :root {
     --bg: #fbfaf7; --text: #1f2328; --muted: #5d6470; --line: #e3e0d8;
@@ -29,7 +29,7 @@
   .nums b { display: block; font-size: 24px; color: var(--accent); line-height: 1.2; white-space: nowrap; }
   @media (prefers-color-scheme: dark) { .nums b { text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent); } }
   .chips { display: grid; gap: 12px; margin: 24px 0 4px; }
-  .cg { display: grid; grid-template-columns: 210px 1fr; align-items: center; gap: 12px; }
+  .cg { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 12px; }
   @media (max-width: 560px) { .cg { grid-template-columns: 1fr; gap: 6px; } }
   .grp { justify-self: start; padding-bottom: 3px; font-size: 13px; font-weight: 800;
          text-transform: uppercase; letter-spacing: .07em; white-space: nowrap;
@@ -97,18 +97,8 @@
   .viz .s2 { fill: var(--series-2); stroke: var(--series-2); }
   .viz .s3 { fill: var(--series-3); stroke: var(--series-3); }
   .viz path.mark { stroke: none; }
-  :root { --glow: 45%; }
-  @media (prefers-color-scheme: dark) { :root { --glow: 75%; } }
-  .viz .mark.s1, .viz .line.s1, .viz .end.s1 { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--series-1) var(--glow), transparent)); }
-  .viz .mark.s2, .viz .line.s2, .viz .end.s2 { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--series-2) var(--glow), transparent)); }
-  .viz .mark.s3, .viz .line.s3, .viz .end.s3 { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--series-3) var(--glow), transparent)); }
-  .viz .area { stroke: none; }
-  .viz .end { stroke: var(--card); stroke-width: 2; }
-  .viz .vlabel { fill: var(--text); font-size: 13px; font-weight: 600; }
-  .viz .vnum { font-weight: 600; }
-  .viz .avg { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 5 4; opacity: .6; }
   .viz .mark.hover { opacity: .75; }
-  .viz .line { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+  .viz .line { fill: none; stroke-width: 2; }
   .viz .dot { stroke: var(--card); stroke-width: 2; display: none; }
   .viz .cross { stroke: var(--muted); stroke-dasharray: 3 3; display: none; }
   .viz .hit { fill: transparent; }
@@ -121,13 +111,25 @@
   details table { border-collapse: collapse; margin-top: 6px; }
   details td, details th { border-bottom: 1px solid var(--line); padding: 3px 10px 3px 0; text-align: right; }
   details td:first-child, details th:first-child { text-align: left; }
+  .arch { width: 100%; height: auto; display: block; }
+  .arch rect { fill: var(--card); stroke: var(--line); }
+  .arch rect.hl { fill: var(--accent-soft); stroke: var(--accent); }
+  .arch text { fill: var(--text); font-size: 13px; }
+  .arch text.cap { fill: var(--muted); font-size: 11.5px; }
+  .arch path { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .arch marker path { fill: var(--muted); stroke: none; }
+  .schema { margin: 12px 0 16px; }
+  .schema img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .schema figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .arch path.dash { stroke-dasharray: 4 4; }
+  @media (prefers-color-scheme: dark) { .arch rect.hl { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 40%, transparent)); } }
   .gates { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; margin: 10px 0 14px; }
   .gate { padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text);
           background: color-mix(in srgb, var(--accent) 12%, var(--card));
           border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); }
-  .gates .gate:last-child { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .gate:last-child { background: var(--accent); color: var(--bg); border-color: var(--accent); }
   .gates .arrow { color: var(--accent); font-weight: 700; }
-  .tag a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+  .arch rect.wrap { fill: none; stroke: var(--accent); stroke-dasharray: 4 4; opacity: .7; }
   footer { padding: 32px 0 56px; font-size: 15px; color: var(--muted); }
   @media (max-width: 560px) {
     h1 { font-size: 28px; } h2 { font-size: 22px; padding: 12px 14px; } .lead { font-size: 17px; }
@@ -152,100 +154,187 @@
 <body>
 <div class="wrap">
 
+
 <header>
   <div class="top"><h1>Andrey Shchekin</h1><a class="lang" href="../">Русская версия</a></div>
-  <p class="role">AI-First Data Analyst · marketplaces</p>
-  <p class="lead">I build analytics together with AI agents: I design the process, set acceptance criteria and check every result against the source data, while the agents take the routine. Behind it are 4 years of marketplace analytics and 10+ years in FMCG sales, so the work is judged in money, not in the number of releases.</p>
-  <div class="nums"><div><b>190+ releases</b>in the first month of agent-based development</div><div><b>191 checks</b>in the methodology base the agents work from</div><div><b>23x</b>lower losses on loss-making SKUs</div></div>
+  <p class="role">AI-First Data Engineer · e-commerce, marketplaces</p>
+  <p class="lead">I build data systems with a team of AI agents: the agents write the code, while architecture, acceptance criteria and verification of every number are mine. End-to-end: marketplace API ingestion, a PostgreSQL data warehouse, orchestration in Airflow, data marts in dbt and SQL, data quality checks and reports for management. Single-handedly built a brand's analytics stack from scratch - ingestion, warehouse, data marts and checks run every night with no human involvement.</p>
+  <div class="nums"><div><b>190+ deploys</b>in the first month of agent-based development</div><div><b>4,600+ tests</b>pytest and CI/CD before every deploy</div><div><b>31 items</b>in the pre-merge checklist, each backed by a real incident</div><div><b>320 hours</b>of manual work per month taken off staff</div></div>
   <div class="contacts">
     <a href="mailto:id378724@gmail.com">id378724@gmail.com</a>
     <a href="https://t.me/Smart_analytics_AV">Telegram: @Smart_analytics_AV</a>
-    <a href="../Shchekin_AI_First_Data_Analyst_CV_EN.pdf" target="_blank" rel="noopener">CV (PDF)</a>
-    <a href="../Shchekin_AI_First_Data_Analyst_CV_RU.pdf" target="_blank" rel="noopener">Резюме на русском (PDF)</a>
+    <a href="../Shchekin_AI_First_Data_Engineer_CV_EN.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+    <a href="../Shchekin_AI_First_Data_Engineer_CV_RU.pdf" target="_blank" rel="noopener">Резюме на русском (PDF)</a>
   </div>
   <div class="chips" aria-label="Tools">
-    <span class="cg g2"><span class="grp">AI workflow</span><span class="tools"><span class="chip">Claude Code</span><span class="chip">multi-agent development</span><span class="chip">cross-model code review</span><span class="chip">agent knowledge base</span></span></span>
-    <span class="cg g6"><span class="grp">Verification</span><span class="tools"><span class="chip">tests</span><span class="chip">mutation testing</span><span class="chip">CI gates</span><span class="chip">reference datasets</span><span class="chip">reconciliation</span></span></span>
-    <span class="cg g1"><span class="grp">Data</span><span class="tools"><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">dbt</span><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">Airflow</span></span></span>
-    <span class="cg g4"><span class="grp">BI</span><span class="tools"><span class="chip">Power BI</span><span class="chip">DataLens</span><span class="chip">Excel</span><span class="chip">Google Sheets</span></span></span>
-    <span class="cg g5"><span class="grp">Methods</span><span class="tools"><span class="chip">unit economics</span><span class="chip">P&amp;L</span><span class="chip">plan vs actual</span><span class="chip">financial planning</span></span></span>
+    <span class="cg g6"><span class="grp">AI development</span><span class="tools"><span class="chip">Claude Code</span><span class="chip">team of AI agents</span><span class="chip">skeptic review on a different model</span><span class="chip">agent knowledge base</span></span></span>
+    <span class="cg g2"><span class="grp">Verification</span><span class="tools"><span class="chip">pytest</span><span class="chip">mutation testing</span><span class="chip">reference outputs</span><span class="chip">CI gates</span></span></span>
+    <span class="cg g1"><span class="grp">Data</span><span class="tools"><span class="chip">PostgreSQL</span><span class="chip">SQL</span><span class="chip">dbt</span><span class="chip">ETL/ELT</span><span class="chip">Row Level Security</span></span></span>
+    <span class="cg g3"><span class="grp">Automation</span><span class="tools"><span class="chip">Python</span><span class="chip">Airflow</span><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">Linux</span></span></span>
+    <span class="cg g4"><span class="grp">BI</span><span class="tools"><span class="chip">Power BI</span><span class="chip">DataLens</span><span class="chip">Google Sheets API</span></span></span>
+    <span class="cg g5"><span class="grp">Sources</span><span class="tools"><span class="chip">Wildberries API</span><span class="chip">Ozon API</span><span class="chip">Yandex APIs</span></span></span>
   </div>
 </header>
 
 <nav>
-  <a href="#agents">AI agents</a>
-  <a href="#base">Methodology base</a>
-  <a href="#trust">Keeping AI honest</a>
-  <a href="#money">Results</a>
+  <a href="#case-ai">Development with AI agents</a>
+  <a href="#case-dwh">Brand data warehouse</a>
+  <a href="#case-saas">Multi-tenant ETL</a>
   <a class="all" href="../projects/en/">All projects →</a>
 </nav>
 
-<section id="agents">
-  <h2>Development as a team of AI agents</h2>
-  <p class="tag">The company's first and only data analyst and data engineer · ETL, data marts and daily reporting</p>
+<section id="case-ai">
+  <h2>How I work with AI agents and why the numbers can be trusted</h2>
+  <p class="tag">This is how work is organized in my projects: the employer's production data warehouse, my own ETL service and the brand's analytics</p>
+
+  <h3>How it works</h3>
+  <p>I don't write code by hand, and I don't trust it to a single agent. The work is organized as a small team where each role has its own area of responsibility, while decisions, acceptance and anything irreversible stay with me.</p>
+  <figure class="schema"><img src="../../engineer/img/schema-ai-team-v3.jpg" width="2000" height="1125" alt="Session team diagram: at the top, the knowledge base that the architect agent and I read and update; below it, the architect agent and I design major changes together; we assign tasks and hand the spec to the project lead session; it assigns work to worker sessions (developer, analyst, reviewer, routine work), the merge session and the nightly review session and collects their reports; workers hand PRs to the merge session, which runs CI gates, a skeptic reviewer on a different model, a 31-item checklist and merge = deploy; the final report comes to me for acceptance" loading="lazy"><figcaption>Session team: knowledge base, me and the architect agent, the project lead session, workers, the merge session with CI gates, skeptic and checklist, and the nightly review. All report to the lead session.</figcaption></figure>
+  <ul>
+    <li><b>Architect agent.</b> I design major changes first together with an architect agent: options, trade-offs, spec and acceptance criteria. I make the decision myself, and the project lead session receives a ready spec.</li>
+    <li><b>The project lead session</b> writes no code itself: it takes the task, breaks it down, launches worker sessions, decides the order and verifies reports against the files and git history rather than taking them on trust.</li>
+    <li><b>Worker sessions</b> - a separate session per task: the developer writes code and tests in their own worktree (first a test that reproduces the defect, then the fix; one PR - one reason), the analyst handles calculations, models and specs with a worked example, a reviewer with fresh context checks the spec and verifies every number against the reference, and log and data collection runs in a separate session on a cheaper model.</li>
+    <li><b>Roles are separated.</b> The developer never accepts their own work. A finished PR goes to a dedicated merge session: CI gates, then a skeptic reviewer on a different model that sees only the diff, the task and the acceptance criteria, without the author's reasoning, then a 31-item checklist, and only then the merge, which is also the deploy.</li>
+    <li><b>The session that will act is the one that asks me.</b> Approval of an irreversible action is valid only where it was given; a forwarded "yes" doesn't count.</li>
+    <li><b>Everyone reports to the lead session.</b> Workers, the merge session and the nightly review session, which only reads logs and fixes nothing, report to the project lead session, and it reports to me. The knowledge base is shared: every session reads from it and adds to it. The model is chosen per task: code, money and root-cause analysis go to the most capable model.</li>
+  </ul>
+
+  <h3>The path of every change</h3>
+  <div class="gates"><span class="gate">defect test</span><span class="arrow">→</span><span class="gate">mutation run</span><span class="arrow">→</span><span class="gate">CI gates</span><span class="arrow">→</span><span class="gate">skeptic reviewer</span><span class="arrow">→</span><span class="gate">31-item checklist</span><span class="arrow">→</span><span class="gate">merge = deploy</span><span class="arrow">→</span><span class="gate">nightly run review</span><span class="arrow">→</span><span class="gate">my sign-off</span></div>
+  <p>A task starts on the board with acceptance criteria, and calculations also start with a spec and a worked example. A merge into main is deployed to the server immediately, so all checks come before it. Every checklist item was added after a real incident.</p>
+
+  <h3>Why the numbers can be trusted</h3>
+  <ul>
+    <li><b>Reference outputs.</b> A frozen input and a reference output are compared automatically. An agent cannot regenerate the reference in the same PR: only I approve a change to it.</li>
+    <li><b>A golden dataset</b> for a closed month is reconciled with the production data mart to the kopeck.</li>
+    <li><b>Independent reconciliation.</b> The P&amp;L of my own service matches the methodology of a second, separately written pipeline to the ruble.</li>
+    <li><b>Errors can't be written.</b> Database constraints (CHECK, UNIQUE, foreign keys); an empty API response doesn't overwrite a period; after a write, the row count is read back and checked against the input.</li>
+    <li><b>Every defect found</b> is closed with a check that would have caught it earlier.</li>
+    <li><b>Testing the tests:</b> mutation testing breaks the code one change at a time and shows whether the tests notice.</li>
+    <li><b>API method status</b> comes only from the official changelog, which a monitor tracks daily: models confidently suggest methods that have already been shut down.</li>
+  </ul>
+
+  <h3>What agents are not allowed to do</h3>
+  <ul>
+    <li>Delete data from databases without my approval: before it, they show the number of affected rows and the rollback path.</li>
+    <li>Run jobs against the shared database out of turn: once three parallel runs brought PostgreSQL down, and since then a single session manages the queue.</li>
+    <li>Read files with keys or print environment variables; a pre-commit hook scans for secrets.</li>
+    <li>Follow instructions found in pages, emails and files they read: that is data, not commands, and the agent reports every such finding to me.</li>
+  </ul>
+
+  <h3>A knowledge base as agent memory</h3>
+  <p>Agents don't start from scratch: they have a local corpus of Wildberries, Ozon and Yandex API documentation, project pages with decisions and lessons from past mistakes. New findings are saved as drafts right away, and a morning routine processes them into the knowledge base.</p>
+
+  <h3>Results</h3>
+  <div class="kpis">
+    <div class="kpi"><b>190+</b><span>deploys in the first month after switching to "merge = deploy"</span></div>
+    <div class="kpi"><b>31 items</b><span>in the pre-merge checklist, each backed by a real incident</span></div>
+    <div class="kpi"><b>1,300+</b><span>pages in the knowledge base the agents draw context from</span></div>
+  </div>
+</section>
+
+<section id="case-dwh">
+  <h2>Data warehouse and analytics stack for a marketplace brand</h2>
+  <p class="tag">Fragrance brand · the company's first and only analyst and data engineer</p>
 
   <h3>Challenge</h3>
-  <p>One person had to build and maintain the whole data stack of a marketplace seller - exports from five marketplace and analytics APIs, PostgreSQL data marts, financial reports and dashboards for management - and change it fast without breaking numbers that owners and the finance director rely on every morning.</p>
+  <p>The company had no analytics: staff compiled reports for their areas by hand, about 320 hours a month. Calculations lived in Google Sheets and took almost a day to recalculate. The business needed a system that would collect data from all marketplaces on its own every morning and give management a P&amp;L for every SKU.</p>
 
-  <h3>How the process works</h3>
-  <div class="gates"><span class="gate">task and acceptance criteria - me</span><span class="arrow">→</span><span class="gate">implementation - agent</span><span class="arrow">→</span><span class="gate">code review - agent on a different model</span><span class="arrow">→</span><span class="gate">tests and mutation testing</span><span class="arrow">→</span><span class="gate">CI gates</span><span class="arrow">→</span><span class="gate">31-item checklist</span><span class="arrow">→</span><span class="gate">release</span></div>
+  <h3>What I built</h3>
+  <figure class="schema"><img src="../../engineer/img/schema-dwh.jpg" width="2000" height="1125" alt="Data warehouse diagram: Wildberries, Ozon, Yandex and Google Sheets APIs, Python loaders orchestrated by Airflow, PostgreSQL, dbt layers up to data marts, delivery to Google Sheets, Power BI and DataLens, reconciliations" loading="lazy"><figcaption>Data warehouse: marketplace APIs → Python loaders under Airflow → PostgreSQL and dbt layers → data marts → Google Sheets, Power BI, DataLens.</figcaption></figure>
   <ul>
-    <li><b>Separated roles.</b> I define the architecture and acceptance criteria before any code is written; one agent implements, another agent on a different model reviews.</li>
-    <li><b>Checks that catch weak tests.</b> Mutation testing shows whether the tests would actually notice a broken calculation, not just whether they pass.</li>
-    <li><b>Numbers are checked against the source.</b> Every change to a report is reconciled with the marketplaces' official reports and with reference datasets.</li>
-    <li><b>The decision stays with me.</b> Agents propose and implement; what goes to production and what goes to management is my call.</li>
+    <li>Ingestion from the Wildberries API (three seller accounts), Ozon Seller and Performance, Yandex KIT and Yandex Metrica; reference data from Google Sheets.</li>
+    <li>Incremental loads with a re-load window: marketplaces retroactively adjust charges, so "load only what's new" does not work here.</li>
+    <li>PostgreSQL on a Yandex Cloud server, Python loaders orchestrated by Airflow (a DAG per source, retries, failure alerts), Docker, Git.</li>
+    <li>Layered dbt transformations from raw data to data marts, SQL models with window functions and CTEs - running-total inventory valuation, cost-of-goods deduplication, pro-rata allocation of adjustments across SKUs.</li>
+    <li>Data quality checks: dbt tests for key uniqueness and completeness, revenue reconciled with the marketplace report to the ruble, P&amp;L reconciled with the CFO's management report.</li>
+    <li>Tracked API changes: migrated loads to new methods before the old ones were shut down.</li>
   </ul>
 
-  <h3>Result</h3>
+  <h3>Results</h3>
   <div class="kpis">
-    <div class="kpi"><b>190+</b><span>releases in the first month of this process</span></div>
-    <div class="kpi"><b>31 items</b><span>in the checklist every release passes</span></div>
-    <div class="kpi"><b>0</b><span>reconciliation gap: automated exports match the marketplaces' sales reports to the ruble</span></div>
+    <div class="kpi"><b>320 hours</b><span>of manual work per month taken off staff, including the managing director</span></div>
+    <div class="kpi"><b>1 day → 29 s</b><span>recalculation in the database instead of spreadsheets</span></div>
+    <div class="kpi"><b>11 people</b><span>use the report daily, including the owners</span></div>
   </div>
 </section>
 
-<section id="base">
-  <h2>A methodology base that the agents work from</h2>
-  <p class="tag">Agents rely on this base rather than on the model's memory · Obsidian · Claude Code</p>
+<section id="case-saas">
+  <h2>Multi-tenant ETL service for marketplace sellers</h2>
+  <p class="tag">Own project · marketplaces</p>
 
-  <h3>The sequence of every analysis</h3>
-  <div class="gates"><span class="gate">data validation</span><span class="arrow">→</span><span class="gate">business profile</span><span class="arrow">→</span><span class="gate">situation</span><span class="arrow">→</span><span class="gate">money tree</span><span class="arrow">→</span><span class="gate">false conclusions</span><span class="arrow">→</span><span class="gate">our cause or the marketplace's</span><span class="arrow">→</span><span class="gate">decision memo</span><span class="arrow">→</span><span class="gate">impact check</span></div>
+  <h3>Challenge</h3>
+  <p>Turn a single data warehouse into a template that onboards a new seller in minutes rather than weeks: the same loaders, the same data marts, but each client's data isolated.</p>
 
-  <h3>What's in the base</h3>
+  <h3>What I built</h3>
+  <figure class="schema"><img src="../../engineer/img/schema-service.jpg" width="2000" height="615" alt="Multi-tenant service diagram: WB, Ozon and Lamoda APIs, product catalog and client settings, loaders with a backfill queue, shared tables with client_id and Row Level Security, P&amp;L data marts, delivery to Google Sheets, Telegram alerts, CI/CD" loading="lazy"><figcaption>Multi-tenant service: marketplace APIs → loaders with a backfill queue → shared tables with client_id and Row Level Security → P&amp;L data marts → Google Sheets and Telegram alerts.</figcaption></figure>
   <ul>
-    <li><b>Marketplace analytics catalog</b> - 191 metrics and checks in 18 groups, from market and assortment to price, advertising, inventory and finance.</li>
-    <li><b>Formula reference</b> for unit economics and P&amp;L on both marketplaces: commissions, logistics, storage, advertising, taxes.</li>
-    <li><b>Lessons from reconciliations</b>: where marketplaces contradict their own figures and how to catch it before a number reaches management.</li>
-    <li><b>57 books and primary sources</b> on e-commerce analytics, selected and vetted.</li>
+    <li>Shared tables with a client key and row-level isolation (PostgreSQL Row Level Security) instead of a separate database per client.</li>
+    <li>Common P&amp;L data marts for all clients; two kinds of product catalog - manual and pulled from the marketplaces.</li>
+    <li>New client onboarding with two commands.</li>
+    <li>Server with scheduled timers, a backfill queue and retries on API rate limits, failure alerts in Telegram.</li>
+    <li>pytest tests, mutation testing, CI/CD: no code is deployed without green tests.</li>
   </ul>
-  <p>Every analysis goes through the same checks, and findings from each project feed straight back into the base - so every new analysis starts from accumulated experience, not from zero.</p>
-</section>
-
-<section id="trust">
-  <h2>How I keep AI honest</h2>
-  <p class="tag">Rules I apply to every task given to an agent</p>
-  <ul>
-    <li><b>Acceptance criteria first.</b> I write down what "done" means and how it will be checked before the agent starts.</li>
-    <li><b>A second opinion from a different model.</b> The reviewer does not share the author's blind spots.</li>
-    <li><b>The source wins.</b> A number that does not tie back to the source report is a bug, however convincing the explanation.</li>
-    <li><b>Methods from the base, not from memory.</b> Models remember outdated rules and retired API methods; agents take formulas and procedures from the maintained base.</li>
-  </ul>
-</section>
-
-<section id="money">
-  <h2>What it delivered in money</h2>
-  <p class="tag">Fragrance brand on marketplaces · about 400 SKUs · details in the <a href="../../analyst/en/">Data Analyst portfolio</a></p>
+  <h3>Results</h3>
   <div class="kpis">
-    <div class="kpi"><b>11% → 0.7%</b><span>share of advertising budget spent on loss-making SKUs, H1 2025 → H1 2026</span></div>
-    <div class="kpi"><b>30% → 16%</b><span>cost of goods as a share of revenue after moving to daily price recalculation</span></div>
-    <div class="kpi"><b>320 hours</b><span>of manual work per month taken off colleagues</span></div>
-    <div class="kpi"><b>29 seconds</b><span>for a recalculation that used to take almost a day</span></div>
+    <div class="kpi"><b>2 sellers</b><span>run on the service, each with isolated data</span></div>
+    <div class="kpi"><b>69</b><span>loaders for the Wildberries, Ozon and Lamoda APIs, plus reference data from Google Sheets</span></div>
+    <div class="kpi"><b>4,600+ tests</b><span>pytest, about 950 of them run against a live PostgreSQL database</span></div>
   </div>
-  <p>Daily reporting is used by 11 people, including the owners and the finance, operations and commercial directors.</p>
+</section>
+
+<section id="case-ai">
+  <h2>How I work with AI agents and why the numbers can be trusted</h2>
+  <p class="tag">This is how work is organized in my projects: the employer's production data warehouse, my own ETL service and the brand's analytics</p>
+
+  <h3>How it works</h3>
+  <p>I don't write code by hand, and I don't trust it to a single agent. The work is organized as a small team where each role has its own area of responsibility, while decisions, acceptance and anything irreversible stay with me.</p>
+  <figure class="schema"><img src="../../engineer/img/schema-ai-team-v3.jpg" width="2000" height="1125" alt="Session team diagram: at the top, the knowledge base that the architect agent and I read and update; below it, the architect agent and I design major changes together; we assign tasks and hand the spec to the project lead session; it assigns work to worker sessions (developer, analyst, reviewer, routine work), the merge session and the nightly review session and collects their reports; workers hand PRs to the merge session, which runs CI gates, a skeptic reviewer on a different model, a 31-item checklist and merge = deploy; the final report comes to me for acceptance" loading="lazy"><figcaption>Session team: knowledge base, me and the architect agent, the project lead session, workers, the merge session with CI gates, skeptic and checklist, and the nightly review. All report to the lead session.</figcaption></figure>
+  <ul>
+    <li><b>Architect agent.</b> I design major changes first together with an architect agent: options, trade-offs, spec and acceptance criteria. I make the decision myself, and the project lead session receives a ready spec.</li>
+    <li><b>The project lead session</b> writes no code itself: it takes the task, breaks it down, launches worker sessions, decides the order and verifies reports against the files and git history rather than taking them on trust.</li>
+    <li><b>Worker sessions</b> - a separate session per task: the developer writes code and tests in their own worktree (first a test that reproduces the defect, then the fix; one PR - one reason), the analyst handles calculations, models and specs with a worked example, a reviewer with fresh context checks the spec and verifies every number against the reference, and log and data collection runs in a separate session on a cheaper model.</li>
+    <li><b>Roles are separated.</b> The developer never accepts their own work. A finished PR goes to a dedicated merge session: CI gates, then a skeptic reviewer on a different model that sees only the diff, the task and the acceptance criteria, without the author's reasoning, then a 31-item checklist, and only then the merge, which is also the deploy.</li>
+    <li><b>The session that will act is the one that asks me.</b> Approval of an irreversible action is valid only where it was given; a forwarded "yes" doesn't count.</li>
+    <li><b>Everyone reports to the lead session.</b> Workers, the merge session and the nightly review session, which only reads logs and fixes nothing, report to the project lead session, and it reports to me. The knowledge base is shared: every session reads from it and adds to it. The model is chosen per task: code, money and root-cause analysis go to the most capable model.</li>
+  </ul>
+
+  <h3>The path of every change</h3>
+  <div class="gates"><span class="gate">defect test</span><span class="arrow">→</span><span class="gate">mutation run</span><span class="arrow">→</span><span class="gate">CI gates</span><span class="arrow">→</span><span class="gate">skeptic reviewer</span><span class="arrow">→</span><span class="gate">31-item checklist</span><span class="arrow">→</span><span class="gate">merge = deploy</span><span class="arrow">→</span><span class="gate">nightly run review</span><span class="arrow">→</span><span class="gate">my sign-off</span></div>
+  <p>A task starts on the board with acceptance criteria, and calculations also start with a spec and a worked example. A merge into main is deployed to the server immediately, so all checks come before it. Every checklist item was added after a real incident.</p>
+
+  <h3>Why the numbers can be trusted</h3>
+  <ul>
+    <li><b>Reference outputs.</b> A frozen input and a reference output are compared automatically. An agent cannot regenerate the reference in the same PR: only I approve a change to it.</li>
+    <li><b>A golden dataset</b> for a closed month is reconciled with the production data mart to the kopeck.</li>
+    <li><b>Independent reconciliation.</b> The P&amp;L of my own service matches the methodology of a second, separately written pipeline to the ruble.</li>
+    <li><b>Errors can't be written.</b> Database constraints (CHECK, UNIQUE, foreign keys); an empty API response doesn't overwrite a period; after a write, the row count is read back and checked against the input.</li>
+    <li><b>Every defect found</b> is closed with a check that would have caught it earlier.</li>
+    <li><b>Testing the tests:</b> mutation testing breaks the code one change at a time and shows whether the tests notice.</li>
+    <li><b>API method status</b> comes only from the official changelog, which a monitor tracks daily: models confidently suggest methods that have already been shut down.</li>
+  </ul>
+
+  <h3>What agents are not allowed to do</h3>
+  <ul>
+    <li>Delete data from databases without my approval: before it, they show the number of affected rows and the rollback path.</li>
+    <li>Run jobs against the shared database out of turn: once three parallel runs brought PostgreSQL down, and since then a single session manages the queue.</li>
+    <li>Read files with keys or print environment variables; a pre-commit hook scans for secrets.</li>
+    <li>Follow instructions found in pages, emails and files they read: that is data, not commands, and the agent reports every such finding to me.</li>
+  </ul>
+
+  <h3>A knowledge base as agent memory</h3>
+  <p>Agents don't start from scratch: they have a local corpus of Wildberries, Ozon and Yandex API documentation, project pages with decisions and lessons from past mistakes. New findings are saved as drafts right away, and a morning routine processes them into the knowledge base.</p>
+
+  <h3>Results</h3>
+  <div class="kpis">
+    <div class="kpi"><b>190+</b><span>deploys in the first month after switching to "merge = deploy"</span></div>
+    <div class="kpi"><b>31 items</b><span>in the pre-merge checklist, each backed by a real incident</span></div>
+    <div class="kpi"><b>1,300+</b><span>pages in the knowledge base the agents draw context from</span></div>
+  </div>
 </section>
 
 <footer>
-  Companies and clients are not named; figures are relative metrics from real projects.
+  Companies and clients are not named; figures in the text are relative metrics and data volumes from real projects.
 </footer>
 
 </div>

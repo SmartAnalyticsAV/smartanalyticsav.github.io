@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Андрей Щекин - AI-first аналитик данных</title>
-<meta name="description" content="AI-first аналитик данных: аналитика и обработка данных вместе с ИИ-агентами, каждый результат сверен с источником.">
+<title>Андрей Щекин - AI-first дата-инженер</title>
+<meta name="description" content="AI-first дата-инженер: хранилища и ETL командой ИИ-агентов, каждая цифра сверена с источником.">
 <style>
   :root {
     --bg: #fbfaf7; --text: #1f2328; --muted: #5d6470; --line: #e3e0d8;
@@ -29,7 +29,7 @@
   .nums b { display: block; font-size: 24px; color: var(--accent); line-height: 1.2; white-space: nowrap; }
   @media (prefers-color-scheme: dark) { .nums b { text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent); } }
   .chips { display: grid; gap: 12px; margin: 24px 0 4px; }
-  .cg { display: grid; grid-template-columns: 210px 1fr; align-items: center; gap: 12px; }
+  .cg { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 12px; }
   @media (max-width: 560px) { .cg { grid-template-columns: 1fr; gap: 6px; } }
   .grp { justify-self: start; padding-bottom: 3px; font-size: 13px; font-weight: 800;
          text-transform: uppercase; letter-spacing: .07em; white-space: nowrap;
@@ -97,18 +97,8 @@
   .viz .s2 { fill: var(--series-2); stroke: var(--series-2); }
   .viz .s3 { fill: var(--series-3); stroke: var(--series-3); }
   .viz path.mark { stroke: none; }
-  :root { --glow: 45%; }
-  @media (prefers-color-scheme: dark) { :root { --glow: 75%; } }
-  .viz .mark.s1, .viz .line.s1, .viz .end.s1 { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--series-1) var(--glow), transparent)); }
-  .viz .mark.s2, .viz .line.s2, .viz .end.s2 { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--series-2) var(--glow), transparent)); }
-  .viz .mark.s3, .viz .line.s3, .viz .end.s3 { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--series-3) var(--glow), transparent)); }
-  .viz .area { stroke: none; }
-  .viz .end { stroke: var(--card); stroke-width: 2; }
-  .viz .vlabel { fill: var(--text); font-size: 13px; font-weight: 600; }
-  .viz .vnum { font-weight: 600; }
-  .viz .avg { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 5 4; opacity: .6; }
   .viz .mark.hover { opacity: .75; }
-  .viz .line { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+  .viz .line { fill: none; stroke-width: 2; }
   .viz .dot { stroke: var(--card); stroke-width: 2; display: none; }
   .viz .cross { stroke: var(--muted); stroke-dasharray: 3 3; display: none; }
   .viz .hit { fill: transparent; }
@@ -121,13 +111,24 @@
   details table { border-collapse: collapse; margin-top: 6px; }
   details td, details th { border-bottom: 1px solid var(--line); padding: 3px 10px 3px 0; text-align: right; }
   details td:first-child, details th:first-child { text-align: left; }
+  .arch { width: 100%; height: auto; display: block; }
+  .arch rect { fill: var(--card); stroke: var(--line); }
+  .arch rect.hl { fill: var(--accent-soft); stroke: var(--accent); }
+  .arch text { fill: var(--text); font-size: 13px; }
+  .arch text.cap { fill: var(--muted); font-size: 11.5px; }
+  .arch path { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .arch marker path { fill: var(--muted); stroke: none; }
+  .schema { margin: 12px 0 16px; }
+  .schema img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .arch path.dash { stroke-dasharray: 4 4; }
+  @media (prefers-color-scheme: dark) { .arch rect.hl { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 40%, transparent)); } }
   .gates { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; margin: 10px 0 14px; }
   .gate { padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text);
           background: color-mix(in srgb, var(--accent) 12%, var(--card));
           border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); }
-  .gates .gate:last-child { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .gate:last-child { background: var(--accent); color: var(--bg); border-color: var(--accent); }
   .gates .arrow { color: var(--accent); font-weight: 700; }
-  .tag a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+  .arch rect.wrap { fill: none; stroke: var(--accent); stroke-dasharray: 4 4; opacity: .7; }
   footer { padding: 32px 0 56px; font-size: 15px; color: var(--muted); }
   @media (max-width: 560px) {
     h1 { font-size: 28px; } h2 { font-size: 22px; padding: 12px 14px; } .lead { font-size: 17px; }
@@ -154,98 +155,184 @@
 
 <header>
   <div class="top"><h1>Андрей Щекин</h1><a class="lang" href="en/">English version</a></div>
-  <p class="role">AI-first аналитик данных · Wildberries, Ozon</p>
-  <p class="lead">Строю аналитику вместе с ИИ-агентами: проектирую процесс, задаю критерии приёмки и проверяю каждый результат по исходным данным, а рутину берут на себя агенты. За этим 4 года аналитики маркетплейсов и 10+ лет в продажах FMCG, поэтому работу я оцениваю в деньгах, а не в количестве выкладок.</p>
-  <div class="nums"><div><b>190+ выкладок</b>за первый месяц разработки с ИИ-агентами</div><div><b>191 проверка</b>в методической базе, по которой работают агенты</div><div><b>в 23 раза</b>снизился убыток по убыточным артикулам</div></div>
+  <p class="role">AI-first дата-инженер · e-commerce, Wildberries и Ozon</p>
+  <p class="lead">Строю системы данных командой ИИ-агентов: код пишут агенты, а архитектура, критерии приёмки и сверка каждой цифры - мои. Под ключ: загрузка по API маркетплейсов, хранилище на PostgreSQL, оркестрация в Airflow, витрины на dbt и SQL, проверки качества и отчёты для руководства. В одиночку построил с нуля аналитический контур бренда - загрузка, хранилище, витрины и проверки каждую ночь работают без участия людей.</p>
+  <div class="nums"><div><b>190+ выкладок</b>за первый месяц разработки с ИИ-агентами</div><div><b>4 600+ тестов</b>pytest и CI/CD перед каждой выкладкой</div><div><b>31 пункт</b>в чеклисте перед слиянием, за каждым - реальный инцидент</div><div><b>320 часов</b>ручной работы в месяц сняты с сотрудников</div></div>
   <div class="contacts">
     <a href="mailto:id378724@gmail.com">id378724@gmail.com</a>
     <a href="https://t.me/Smart_analytics_AV">Telegram: @Smart_analytics_AV</a>
-    <a href="Shchekin_AI_First_Data_Analyst_CV_RU.pdf" target="_blank" rel="noopener">Резюме (PDF)</a>
-    <a href="Shchekin_AI_First_Data_Analyst_CV_EN.pdf" target="_blank" rel="noopener">CV in English (PDF)</a>
+    <a href="Shchekin_AI_First_Data_Engineer_CV_RU.pdf" target="_blank" rel="noopener">Резюме (PDF)</a>
+    <a href="Shchekin_AI_First_Data_Engineer_CV_EN.pdf" target="_blank" rel="noopener">CV in English (PDF)</a>
   </div>
   <div class="chips" aria-label="Инструменты">
-    <span class="cg g2"><span class="grp">Работа с ИИ</span><span class="tools"><span class="chip">Claude Code</span><span class="chip">команда ИИ-агентов</span><span class="chip">ревью другой моделью</span><span class="chip">база знаний агентов</span></span></span>
-    <span class="cg g6"><span class="grp">Контроль</span><span class="tools"><span class="chip">тесты</span><span class="chip">мутационное тестирование</span><span class="chip">шлюзы CI</span><span class="chip">эталоны</span><span class="chip">сверка</span></span></span>
-    <span class="cg g1"><span class="grp">Данные</span><span class="tools"><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">dbt</span><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">Airflow</span></span></span>
-    <span class="cg g4"><span class="grp">BI</span><span class="tools"><span class="chip">Power BI</span><span class="chip">DataLens</span><span class="chip">Excel</span><span class="chip">Google Sheets</span></span></span>
-    <span class="cg g5"><span class="grp">Методы</span><span class="tools"><span class="chip">юнит-экономика</span><span class="chip">P&amp;L</span><span class="chip">план-факт</span><span class="chip">финансовый план</span></span></span>
+    <span class="cg g6"><span class="grp">Разработка с ИИ</span><span class="tools"><span class="chip">Claude Code</span><span class="chip">команда ИИ-агентов</span><span class="chip">скептик на другой модели</span><span class="chip">база знаний агентов</span></span></span>
+    <span class="cg g2"><span class="grp">Контроль</span><span class="tools"><span class="chip">pytest</span><span class="chip">мутационное тестирование</span><span class="chip">эталонные выходы</span><span class="chip">шлюзы CI</span></span></span>
+    <span class="cg g1"><span class="grp">Данные</span><span class="tools"><span class="chip">PostgreSQL</span><span class="chip">SQL</span><span class="chip">dbt</span><span class="chip">ETL/ELT</span><span class="chip">Row Level Security</span></span></span>
+    <span class="cg g3"><span class="grp">Автоматизация</span><span class="tools"><span class="chip">Python</span><span class="chip">Airflow</span><span class="chip">Docker</span><span class="chip">Git</span><span class="chip">Linux</span></span></span>
+    <span class="cg g4"><span class="grp">BI</span><span class="tools"><span class="chip">Power BI</span><span class="chip">DataLens</span><span class="chip">Google Sheets API</span></span></span>
+    <span class="cg g5"><span class="grp">Источники</span><span class="tools"><span class="chip">API Wildberries</span><span class="chip">API Ozon</span><span class="chip">API Яндекса</span></span></span>
   </div>
 </header>
 
 <nav>
-  <a href="#agents">ИИ-агенты</a>
-  <a href="#base">Методическая база</a>
-  <a href="#trust">Как я проверяю ИИ</a>
-  <a href="#money">Результаты</a>
+  <a href="#case-ai">Разработка с ИИ-агентами</a>
+  <a href="#case-dwh">Хранилище бренда</a>
+  <a href="#case-saas">Мультиклиентский ETL</a>
   <a class="all" href="projects/">Все проекты →</a>
 </nav>
 
-<section id="agents">
-  <h2>Разработка командой ИИ-агентов</h2>
-  <p class="tag">Первый и единственный аналитик и дата-инженер в компании · ETL, витрины и ежедневная отчётность</p>
+<section id="case-ai">
+  <h2>Как я работаю с ИИ-агентами и почему цифрам можно верить</h2>
+  <p class="tag">Так устроена работа в моих проектах: продакшн-хранилище работодателя, собственный ETL-сервис и аналитика бренда</p>
+
+  <h3>Как устроено</h3>
+  <p>Я не пишу код руками и не доверяю его одному агенту. Работа устроена как небольшая команда, где у каждой роли своя зона ответственности, а решения, приёмка и всё необратимое остаются за мной.</p>
+  <figure class="schema"><img src="../engineer/img/schema-ai-team-v3.jpg" width="2000" height="1125" alt="Схема команды сессий: сверху база знаний, которую я и агент-архитектор читаем и пополняем; ниже я и архитектор, крупные изменения проектируем вместе; мы ставим задачи и передаём спецификацию главной сессии проекта; она раздаёт задачи исполнителям (разработчик, аналитик, рецензент, механика), сессии слияний и сессии разбора ночи и получает от них отчёты; исполнители передают PR в сессию слияний, где идут шлюзы CI, скептик на другой модели, чеклист из 31 пункта и слияние, равное выкладке; итоговый отчёт приходит мне на приёмку" loading="lazy"></figure>
+  <ul>
+    <li><b>Архитектор-агент.</b> Крупные изменения сначала проектирую вместе с агентом-архитектором: варианты, компромиссы, спецификация и критерии приёмки. Решение принимаю сам, а главная сессия получает уже готовую спецификацию.</li>
+    <li><b>Главная сессия проекта</b> сама код не пишет: принимает задачу, нарезает её, запускает исполнителей, решает порядок и проверяет отчёты по файлам и истории git, а не на слово.</li>
+    <li><b>Исполнители</b> - отдельная сессия на каждую задачу: разработчик пишет код и тесты в своей копии репозитория (сначала тест, который воспроизводит дефект, потом правка; один PR - одна причина), аналитик ведёт расчёты, модели и ТЗ с контрольным примером, рецензент со свежим контекстом проверяет ТЗ и сверяет каждое число с эталоном, а сбор логов и выгрузок идёт в отдельной сессии на модели дешевле.</li>
+    <li><b>Роли разведены.</b> Разработчик не принимает свою работу. Готовый PR уходит в отдельную сессию слияний: шлюзы CI, затем скептик на другой модели, который видит только дифф, задачу и критерии приёмки, без рассуждений автора, затем чеклист из 31 пункта и только потом слияние, которое сразу становится выкладкой.</li>
+    <li><b>Вопрос мне задаёт та сессия, которая будет действовать.</b> Согласие на необратимое действует только там, где его дали; пересланное «да» не считается.</li>
+    <li><b>Все отчитываются главной сессии.</b> Исполнители, сессия слияний и сессия разбора ночи, которая только читает логи и ничего не чинит, возвращают отчёты главной, а она - мне. База знаний общая: из неё читают и в неё пишут все сессии. Модель подбирается по задаче: код, деньги и разбор причин - на старшей.</li>
+  </ul>
+
+  <h3>Путь каждого изменения</h3>
+  <div class="gates"><span class="gate">тест на дефект</span><span class="arrow">→</span><span class="gate">мутационный прогон</span><span class="arrow">→</span><span class="gate">шлюзы CI</span><span class="arrow">→</span><span class="gate">скептик</span><span class="arrow">→</span><span class="gate">чеклист из 31 пункта</span><span class="arrow">→</span><span class="gate">слияние = выкладка</span><span class="arrow">→</span><span class="gate">разбор ночи</span><span class="arrow">→</span><span class="gate">моя приёмка</span></div>
+  <p>Задача начинается на доске с критериями приёмки, для расчётов - с ТЗ и контрольным примером. Слияние в main сразу выкладывается на сервер, поэтому все проверки стоят до него. Каждый пункт чеклиста появился после реального инцидента.</p>
+
+  <h3>Почему цифрам можно верить</h3>
+  <ul>
+    <li><b>Эталоны.</b> Замороженный вход и эталонный выход сравниваются автоматически. Агент не может перегенерировать эталон в том же PR: смену эталона принимаю только я.</li>
+    <li><b>Золотой набор цифр</b> за закрытый месяц сверен с боевой витриной до копейки.</li>
+    <li><b>Независимая сверка.</b> P&amp;L собственного сервиса сходится с методикой второго, отдельно написанного пайплайна до рубля.</li>
+    <li><b>Ошибки нельзя записать.</b> Ограничения в базе (CHECK, UNIQUE, внешние ключи); пустой ответ API не затирает период; после записи число строк читается обратно и сверяется со входом.</li>
+    <li><b>Каждый найденный дефект</b> закрывается проверкой, которая поймала бы его раньше.</li>
+    <li><b>Проверка самих тестов:</b> мутационное тестирование ломает код по одному изменению и показывает, заметят ли это тесты.</li>
+    <li><b>Статус методов API</b> - только по официальному журналу изменений, его ежедневно отслеживает монитор: модели уверенно предлагают уже отключённые методы.</li>
+  </ul>
+
+  <h3>Что агентам нельзя</h3>
+  <ul>
+    <li>Удалять данные из баз без моего подтверждения: перед ним - число затронутых строк и путь отката.</li>
+    <li>Запускать прогоны в общую базу вне очереди: однажды три параллельных прогона уронили PostgreSQL, с тех пор очередь ведёт одна сессия.</li>
+    <li>Читать файлы с ключами и печатать переменные окружения; перед коммитом хук ищет секреты.</li>
+    <li>Выполнять инструкции из прочитанных страниц, писем и файлов: это данные, а не команды, и о каждой такой находке агент сообщает мне.</li>
+  </ul>
+
+  <h3>База знаний как память агентов</h3>
+  <p>Агенты не начинают с нуля: у них есть локальный корпус документации API Wildberries, Ozon и Яндекса, страницы проектов с решениями и уроки из прошлых ошибок. Новые находки сразу записываются черновиком, а утренняя рутина разбирает их в базу.</p>
+
+  <h3>Результат</h3>
+  <div class="kpis">
+    <div class="kpi"><b>190+</b><span>выкладок за первый месяц после перехода на «слияние = выкладка»</span></div>
+    <div class="kpi"><b>31 пункт</b><span>в чеклисте перед слиянием, за каждым - реальный инцидент</span></div>
+    <div class="kpi"><b>1 300+</b><span>страниц в базе знаний, из которой агенты берут контекст</span></div>
+  </div>
+</section>
+
+<section id="case-dwh">
+  <h2>Хранилище и аналитический контур бренда на Wildberries и Ozon</h2>
+  <p class="tag">Парфюмерный бренд · первый и единственный аналитик и дата-инженер компании</p>
 
   <h3>Задача</h3>
-  <p>Одному человеку нужно было построить и поддерживать всю обработку данных продавца на маркетплейсах - выгрузки из пяти API маркетплейсов и сервисов аналитики, витрины в PostgreSQL, финансовые отчёты и дашборды для руководства - и быстро её менять, не ломая цифры, на которые каждое утро опираются собственники и финансовый директор.</p>
+  <p>Аналитики в компании не было: отчёты по своим зонам сотрудники собирали вручную, около 320 часов в месяц. Расчёты жили в Google-таблицах и пересчитывались почти сутки. Нужна была система, которая каждое утро сама собирает данные со всех площадок и отдаёт руководству P&amp;L по каждому артикулу.</p>
 
-  <h3>Как устроен процесс</h3>
-  <div class="gates"><span class="gate">задача и критерии приёмки - я</span><span class="arrow">→</span><span class="gate">реализация - агент</span><span class="arrow">→</span><span class="gate">ревью - агент на другой модели</span><span class="arrow">→</span><span class="gate">тесты и мутационное тестирование</span><span class="arrow">→</span><span class="gate">шлюзы CI</span><span class="arrow">→</span><span class="gate">чеклист из 31 пункта</span><span class="arrow">→</span><span class="gate">выкладка</span></div>
+  <h3>Что построил</h3>
+  <figure class="schema"><img src="../engineer/img/schema-dwh.jpg" width="2000" height="1125" alt="Схема хранилища: API Wildberries, Ozon, Яндекс и Google Sheets, загрузчики на Python под Airflow, PostgreSQL, слои dbt до витрин, выдача в Google Sheets, Power BI и DataLens, сверки" loading="lazy"></figure>
   <ul>
-    <li><b>Разведённые роли.</b> Архитектуру и критерии приёмки задаю я до того, как написана первая строка кода; один агент реализует, другой - на другой модели - делает ревью.</li>
-    <li><b>Проверки, которые ловят слабые тесты.</b> Мутационное тестирование показывает, заметят ли тесты сломанный расчёт, а не только то, что они проходят.</li>
-    <li><b>Цифры сверяются с источником.</b> Каждое изменение отчёта сверяется с официальными отчётами маркетплейсов и с эталонными наборами данных.</li>
-    <li><b>Решение остаётся за мной.</b> Агенты предлагают и делают; что уходит в работу и что попадает к руководству, решаю я.</li>
+    <li>Загрузка по API Wildberries (три кабинета), Ozon Seller и Performance, Яндекс КИТ и Метрики; справочники из Google Sheets.</li>
+    <li>Инкрементальная загрузка с перезаливкой окна дат: маркетплейсы задним числом корректируют начисления, поэтому «догрузить только новое» здесь не работает.</li>
+    <li>PostgreSQL на сервере в Yandex Cloud, Python-загрузчики под управлением Airflow (DAG по источникам, ретраи, оповещения о сбоях), Docker, Git.</li>
+    <li>Трансформации слоями в dbt от сырых данных до витрин, модели на SQL: оконные функции и CTE - оценка остатков нарастающим итогом, дедупликация себестоимости, пропорциональное распределение корректировок по артикулам.</li>
+    <li>Проверки качества: тесты dbt на уникальность и полноту ключей, выручка сверяется с отчётом маркетплейса до рубля, P&amp;L - с управленческим отчётом финансового директора.</li>
+    <li>Отслеживание изменений API: загрузки переводились на новые методы до отключения старых.</li>
   </ul>
 
   <h3>Результат</h3>
   <div class="kpis">
-    <div class="kpi"><b>190+</b><span>выкладок за первый месяц работы по этому процессу</span></div>
-    <div class="kpi"><b>31 пункт</b><span>в чеклисте, который проходит каждая выкладка</span></div>
-    <div class="kpi"><b>0</b><span>расхождений в сверке: автоматическая выгрузка сходится с отчётами маркетплейсов до рубля</span></div>
+    <div class="kpi"><b>320 часов</b><span>ручной работы в месяц сняты с сотрудников, включая директора</span></div>
+    <div class="kpi"><b>сутки → 29 с</b><span>пересчёт на базе данных вместо таблиц</span></div>
+    <div class="kpi"><b>11 человек</b><span>каждый день работают с отчётом, включая собственников</span></div>
   </div>
 </section>
 
-<section id="base">
-  <h2>Методическая база, по которой работают агенты</h2>
-  <p class="tag">Агенты опираются на эту базу, а не на память модели · Obsidian · Claude Code</p>
+<section id="case-saas">
+  <h2>Мультиклиентский ETL-сервис для продавцов маркетплейсов</h2>
+  <p class="tag">Собственный проект · Wildberries, Ozon, Lamoda</p>
 
-  <h3>Порядок любого разбора</h3>
-  <div class="gates"><span class="gate">допуск данных</span><span class="arrow">→</span><span class="gate">профиль бизнеса</span><span class="arrow">→</span><span class="gate">ситуация</span><span class="arrow">→</span><span class="gate">дерево денег</span><span class="arrow">→</span><span class="gate">ложные выводы</span><span class="arrow">→</span><span class="gate">наша причина или площадка</span><span class="arrow">→</span><span class="gate">записка с решением</span><span class="arrow">→</span><span class="gate">проверка эффекта</span></div>
+  <h3>Задача</h3>
+  <p>Сделать из одного хранилища шаблон, который подключает нового продавца за минуты, а не неделями: те же загрузчики, те же витрины, но данные каждого клиента изолированы.</p>
 
-  <h3>Что в базе</h3>
+  <h3>Что построил</h3>
+  <figure class="schema"><img src="../engineer/img/schema-service.jpg" width="2000" height="615" alt="Схема мультиклиентского сервиса: API WB, Ozon, Lamoda, справочник товаров и настройки клиента, загрузчики с очередью догрузки, единые таблицы с client_id и Row Level Security, витрины ОПиУ, выдача в Google Sheets, оповещения в Telegram, CI/CD" loading="lazy"></figure>
   <ul>
-    <li><b>Каталог аналитики маркетплейсов</b> - 191 показатель и проверка в 18 группах: от рынка и ассортимента до цены, рекламы, запасов и финансов.</li>
-    <li><b>Справочник формул</b> юнит-экономики и P&amp;L для обеих площадок: комиссии, логистика, хранение, реклама, налоги.</li>
-    <li><b>Уроки из сверок</b>: где маркетплейсы расходятся сами с собой и как это поймать до того, как цифра попадёт к руководству.</li>
-    <li><b>57 книг и первоисточников</b> по аналитике e-commerce, отобранных и проверенных.</li>
+    <li>Единые таблицы с ключом клиента и изоляцией на уровне строк (PostgreSQL Row Level Security) вместо отдельной базы на каждого.</li>
+    <li>Общие витрины ОПиУ для всех клиентов; справочник товаров двух видов - ручной и полученный от площадок.</li>
+    <li>Подключение нового клиента двумя командами.</li>
+    <li>Сервер с таймерами запуска, очередь догрузки и повторы при ограничениях API, оповещения о сбоях в Telegram.</li>
+    <li>Тесты на pytest, мутационное тестирование, CI/CD: код не выкладывается без зелёных тестов.</li>
   </ul>
-  <p>Каждый разбор идёт по одним и тем же проверкам, а находки из каждого проекта сразу пополняют базу, поэтому новый разбор начинается с накопленного опыта, а не с нуля.</p>
-</section>
-
-<section id="trust">
-  <h2>Как я проверяю ИИ</h2>
-  <p class="tag">Правила для каждой задачи, которую получает агент</p>
-  <ul>
-    <li><b>Сначала критерии приёмки.</b> До начала работы записываю, что значит «готово» и как это будет проверено.</li>
-    <li><b>Второе мнение от другой модели.</b> У ревьюера нет тех же слепых пятен, что у автора.</li>
-    <li><b>Источник важнее объяснения.</b> Цифра, которая не сходится с исходным отчётом, - ошибка, каким бы убедительным ни было объяснение.</li>
-    <li><b>Методы из базы, а не из памяти.</b> Модели помнят устаревшие правила и отключённые методы API; агенты берут формулы и порядок работы из поддерживаемой базы.</li>
-  </ul>
-</section>
-
-<section id="money">
-  <h2>Что это дало в деньгах</h2>
-  <p class="tag">Парфюмерный бренд на маркетплейсах · около 400 артикулов · подробности в <a href="../analyst/">портфолио аналитика данных</a></p>
+  <h3>Результат</h3>
   <div class="kpis">
-    <div class="kpi"><b>11% → 0,7%</b><span>доля рекламного бюджета на убыточные артикулы, 1П 2025 → 1П 2026</span></div>
-    <div class="kpi"><b>30% → 16%</b><span>себестоимость в выручке после перехода на ежедневный пересчёт цен</span></div>
-    <div class="kpi"><b>320 часов</b><span>ручной работы в месяц сняты с коллег</span></div>
-    <div class="kpi"><b>29 секунд</b><span>на пересчёт, который раньше занимал почти сутки</span></div>
+    <div class="kpi"><b>2 продавца</b><span>работают на сервисе, данные каждого изолированы</span></div>
+    <div class="kpi"><b>69</b><span>загрузчиков API Wildberries, Ozon и Lamoda, плюс справочники из Google Sheets</span></div>
+    <div class="kpi"><b>4 600+ тестов</b><span>pytest, из них около 950 проверяют работу на живой базе PostgreSQL</span></div>
   </div>
-  <p>Ежедневной отчётностью пользуются 11 человек, включая собственников, финансового, операционного и коммерческого директоров.</p>
+</section>
+
+<section id="case-ai">
+  <h2>Как я работаю с ИИ-агентами и почему цифрам можно верить</h2>
+  <p class="tag">Так устроена работа в моих проектах: продакшн-хранилище работодателя, собственный ETL-сервис и аналитика бренда</p>
+
+  <h3>Как устроено</h3>
+  <p>Я не пишу код руками и не доверяю его одному агенту. Работа устроена как небольшая команда, где у каждой роли своя зона ответственности, а решения, приёмка и всё необратимое остаются за мной.</p>
+  <figure class="schema"><img src="../engineer/img/schema-ai-team-v3.jpg" width="2000" height="1125" alt="Схема команды сессий: сверху база знаний, которую я и агент-архитектор читаем и пополняем; ниже я и архитектор, крупные изменения проектируем вместе; мы ставим задачи и передаём спецификацию главной сессии проекта; она раздаёт задачи исполнителям (разработчик, аналитик, рецензент, механика), сессии слияний и сессии разбора ночи и получает от них отчёты; исполнители передают PR в сессию слияний, где идут шлюзы CI, скептик на другой модели, чеклист из 31 пункта и слияние, равное выкладке; итоговый отчёт приходит мне на приёмку" loading="lazy"></figure>
+  <ul>
+    <li><b>Архитектор-агент.</b> Крупные изменения сначала проектирую вместе с агентом-архитектором: варианты, компромиссы, спецификация и критерии приёмки. Решение принимаю сам, а главная сессия получает уже готовую спецификацию.</li>
+    <li><b>Главная сессия проекта</b> сама код не пишет: принимает задачу, нарезает её, запускает исполнителей, решает порядок и проверяет отчёты по файлам и истории git, а не на слово.</li>
+    <li><b>Исполнители</b> - отдельная сессия на каждую задачу: разработчик пишет код и тесты в своей копии репозитория (сначала тест, который воспроизводит дефект, потом правка; один PR - одна причина), аналитик ведёт расчёты, модели и ТЗ с контрольным примером, рецензент со свежим контекстом проверяет ТЗ и сверяет каждое число с эталоном, а сбор логов и выгрузок идёт в отдельной сессии на модели дешевле.</li>
+    <li><b>Роли разведены.</b> Разработчик не принимает свою работу. Готовый PR уходит в отдельную сессию слияний: шлюзы CI, затем скептик на другой модели, который видит только дифф, задачу и критерии приёмки, без рассуждений автора, затем чеклист из 31 пункта и только потом слияние, которое сразу становится выкладкой.</li>
+    <li><b>Вопрос мне задаёт та сессия, которая будет действовать.</b> Согласие на необратимое действует только там, где его дали; пересланное «да» не считается.</li>
+    <li><b>Все отчитываются главной сессии.</b> Исполнители, сессия слияний и сессия разбора ночи, которая только читает логи и ничего не чинит, возвращают отчёты главной, а она - мне. База знаний общая: из неё читают и в неё пишут все сессии. Модель подбирается по задаче: код, деньги и разбор причин - на старшей.</li>
+  </ul>
+
+  <h3>Путь каждого изменения</h3>
+  <div class="gates"><span class="gate">тест на дефект</span><span class="arrow">→</span><span class="gate">мутационный прогон</span><span class="arrow">→</span><span class="gate">шлюзы CI</span><span class="arrow">→</span><span class="gate">скептик</span><span class="arrow">→</span><span class="gate">чеклист из 31 пункта</span><span class="arrow">→</span><span class="gate">слияние = выкладка</span><span class="arrow">→</span><span class="gate">разбор ночи</span><span class="arrow">→</span><span class="gate">моя приёмка</span></div>
+  <p>Задача начинается на доске с критериями приёмки, для расчётов - с ТЗ и контрольным примером. Слияние в main сразу выкладывается на сервер, поэтому все проверки стоят до него. Каждый пункт чеклиста появился после реального инцидента.</p>
+
+  <h3>Почему цифрам можно верить</h3>
+  <ul>
+    <li><b>Эталоны.</b> Замороженный вход и эталонный выход сравниваются автоматически. Агент не может перегенерировать эталон в том же PR: смену эталона принимаю только я.</li>
+    <li><b>Золотой набор цифр</b> за закрытый месяц сверен с боевой витриной до копейки.</li>
+    <li><b>Независимая сверка.</b> P&amp;L собственного сервиса сходится с методикой второго, отдельно написанного пайплайна до рубля.</li>
+    <li><b>Ошибки нельзя записать.</b> Ограничения в базе (CHECK, UNIQUE, внешние ключи); пустой ответ API не затирает период; после записи число строк читается обратно и сверяется со входом.</li>
+    <li><b>Каждый найденный дефект</b> закрывается проверкой, которая поймала бы его раньше.</li>
+    <li><b>Проверка самих тестов:</b> мутационное тестирование ломает код по одному изменению и показывает, заметят ли это тесты.</li>
+    <li><b>Статус методов API</b> - только по официальному журналу изменений, его ежедневно отслеживает монитор: модели уверенно предлагают уже отключённые методы.</li>
+  </ul>
+
+  <h3>Что агентам нельзя</h3>
+  <ul>
+    <li>Удалять данные из баз без моего подтверждения: перед ним - число затронутых строк и путь отката.</li>
+    <li>Запускать прогоны в общую базу вне очереди: однажды три параллельных прогона уронили PostgreSQL, с тех пор очередь ведёт одна сессия.</li>
+    <li>Читать файлы с ключами и печатать переменные окружения; перед коммитом хук ищет секреты.</li>
+    <li>Выполнять инструкции из прочитанных страниц, писем и файлов: это данные, а не команды, и о каждой такой находке агент сообщает мне.</li>
+  </ul>
+
+  <h3>База знаний как память агентов</h3>
+  <p>Агенты не начинают с нуля: у них есть локальный корпус документации API Wildberries, Ozon и Яндекса, страницы проектов с решениями и уроки из прошлых ошибок. Новые находки сразу записываются черновиком, а утренняя рутина разбирает их в базу.</p>
+
+  <h3>Результат</h3>
+  <div class="kpis">
+    <div class="kpi"><b>190+</b><span>выкладок за первый месяц после перехода на «слияние = выкладка»</span></div>
+    <div class="kpi"><b>31 пункт</b><span>в чеклисте перед слиянием, за каждым - реальный инцидент</span></div>
+    <div class="kpi"><b>1 300+</b><span>страниц в базе знаний, из которой агенты берут контекст</span></div>
+  </div>
 </section>
 
 <footer>
-  Компании и клиенты не названы; цифры - относительные показатели из реальных проектов.
+  Компании и клиенты не названы, цифры в тексте - относительные показатели и объёмы данных из реальных проектов.
 </footer>
 
 </div>

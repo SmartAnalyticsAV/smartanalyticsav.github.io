@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Andrey Shchekin - AI-first data analyst projects</title>
-<meta name="description" content="Delivered projects: what was done and the result. Projects marked as a case are covered in detail on the main page.">
+<title>Andrey Shchekin - AI-first data engineer projects</title>
+<meta name="description" content="Delivered projects: what was built and the result. Projects marked as a case are covered in detail on the main page.">
 <style>
   :root {
     --bg: #fbfaf7; --text: #1f2328; --muted: #5d6470; --line: #e3e0d8;
@@ -29,7 +29,7 @@
   .nums b { display: block; font-size: 24px; color: var(--accent); line-height: 1.2; white-space: nowrap; }
   @media (prefers-color-scheme: dark) { .nums b { text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent); } }
   .chips { display: grid; gap: 12px; margin: 24px 0 4px; }
-  .cg { display: grid; grid-template-columns: 210px 1fr; align-items: center; gap: 12px; }
+  .cg { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 12px; }
   @media (max-width: 560px) { .cg { grid-template-columns: 1fr; gap: 6px; } }
   .grp { justify-self: start; padding-bottom: 3px; font-size: 13px; font-weight: 800;
          text-transform: uppercase; letter-spacing: .07em; white-space: nowrap;
@@ -85,18 +85,8 @@
   .viz .s2 { fill: var(--series-2); stroke: var(--series-2); }
   .viz .s3 { fill: var(--series-3); stroke: var(--series-3); }
   .viz path.mark { stroke: none; }
-  :root { --glow: 45%; }
-  @media (prefers-color-scheme: dark) { :root { --glow: 75%; } }
-  .viz .mark.s1, .viz .line.s1, .viz .end.s1 { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--series-1) var(--glow), transparent)); }
-  .viz .mark.s2, .viz .line.s2, .viz .end.s2 { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--series-2) var(--glow), transparent)); }
-  .viz .mark.s3, .viz .line.s3, .viz .end.s3 { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--series-3) var(--glow), transparent)); }
-  .viz .area { stroke: none; }
-  .viz .end { stroke: var(--card); stroke-width: 2; }
-  .viz .vlabel { fill: var(--text); font-size: 13px; font-weight: 600; }
-  .viz .vnum { font-weight: 600; }
-  .viz .avg { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 5 4; opacity: .6; }
   .viz .mark.hover { opacity: .75; }
-  .viz .line { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+  .viz .line { fill: none; stroke-width: 2; }
   .viz .dot { stroke: var(--card); stroke-width: 2; display: none; }
   .viz .cross { stroke: var(--muted); stroke-dasharray: 3 3; display: none; }
   .viz .hit { fill: transparent; }
@@ -109,12 +99,25 @@
   details table { border-collapse: collapse; margin-top: 6px; }
   details td, details th { border-bottom: 1px solid var(--line); padding: 3px 10px 3px 0; text-align: right; }
   details td:first-child, details th:first-child { text-align: left; }
+  .arch { width: 100%; height: auto; display: block; }
+  .arch rect { fill: var(--card); stroke: var(--line); }
+  .arch rect.hl { fill: var(--accent-soft); stroke: var(--accent); }
+  .arch text { fill: var(--text); font-size: 13px; }
+  .arch text.cap { fill: var(--muted); font-size: 11.5px; }
+  .arch path { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .arch marker path { fill: var(--muted); stroke: none; }
+  .schema { margin: 12px 0 16px; }
+  .schema img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .schema figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .arch path.dash { stroke-dasharray: 4 4; }
+  @media (prefers-color-scheme: dark) { .arch rect.hl { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 40%, transparent)); } }
   .gates { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; margin: 10px 0 14px; }
   .gate { padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text);
           background: color-mix(in srgb, var(--accent) 12%, var(--card));
           border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); }
   .gate:last-child { background: var(--accent); color: var(--bg); border-color: var(--accent); }
   .gates .arrow { color: var(--accent); font-weight: 700; }
+  .arch rect.wrap { fill: none; stroke: var(--accent); stroke-dasharray: 4 4; opacity: .7; }
   footer { padding: 32px 0 56px; font-size: 15px; color: var(--muted); }
   @media (max-width: 560px) {
     h1 { font-size: 28px; } h2 { font-size: 22px; padding-left: 12px; } .lead { font-size: 17px; }
@@ -159,127 +162,92 @@
 <div class="wrap">
 <header>
   <h1>Andrey Shchekin</h1>
-  <p class="role">AI-First Data Analyst · projects</p>
-  <p class="lead">Delivered projects: what was done and the result. Projects marked as a case are covered in detail on the main page.</p>
+  <p class="role">AI-First Data Engineer · projects</p>
+  <p class="lead">Delivered projects: what was built and the result. Projects marked as a case are covered in detail on the main page.</p>
   <div class="back"><a href="../../en/">← Back to CV</a><a href="../">Русская версия</a></div>
 </header>
 <section>
 <div class="plist">
   <article class="proj case">
-    <h3>Development as a team of AI agents<span class="badge">case</span></h3>
-    <p class="ctx">Fragrance brand · ETL, data marts and daily reporting</p>
-    <p>A process in which agents implement and review the code, while I set the architecture and acceptance criteria and own every release.</p>
-    <ul><li>more than 190 releases in the first month</li><li>code review by an agent on a different model, mutation testing, CI gates and a 31-item checklist</li><li>automated exports match the marketplaces' sales reports to the ruble</li></ul>
-    <div class="st">Claude Code · Python · PostgreSQL · Airflow · dbt</div><div class="more"><a href="../../en/#agents">Read the case →</a></div>
+    <h3>Development with AI agents<span class="badge">case</span></h3>
+    <p class="ctx">All projects</p>
+    <p>A team of sessions with separated roles: architect, lead session, workers, skeptic reviewer, merge session.</p>
+    <ul><li>190+ deployments in the first month after switching to merge = deploy</li><li>a 31-item checklist, each item backed by a real incident</li></ul>
+    <div class="st">Claude Code · pytest · mutation testing</div><div class="more"><a href="../../en/#case-ai">Read the case →</a></div>
   </article>
-  <article class="proj case">
-    <h3>Personal methodology base<span class="badge">case</span></h3>
+  <article class="proj">
+    <h3>Knowledge base maintained by AI agents</h3>
     <p class="ctx">Personal project</p>
-    <p>A marketplace analytics catalog and analysis workflow that my AI agents work from instead of the model's memory.</p>
-    <ul><li>191 metrics and checks in 18 groups</li><li>8 steps in every analysis</li><li>57 books and primary sources</li></ul>
-    <div class="st">Obsidian · Claude Code</div><div class="more"><a href="../../en/#base">Read the case →</a></div>
+    <p>A personal Obsidian knowledge base: agents record findings, process them and take context from it.</p>
+    <ul><li>1,300+ pages, a morning routine processes new notes</li><li>5 monitoring agents, including one for marketplace API changes</li><li>agent skills for the Wildberries, Ozon, Yandex Metrica and Direct APIs</li></ul>
+    <div class="st">Claude Code · Python · cron</div>
+  </article>
+  <article class="proj">
+    <h3>Sessions panel for Claude Code</h3>
+    <p class="ctx">Open source · MIT license</p>
+    <p>A Claude Code mod: a live sessions panel with statuses, rate limits and sounds.</p>
+    <ul><li>published on GitHub</li></ul>
+    <div class="st">TypeScript</div><div class="more"><a href="https://github.com/SmartAnalyticsAV/claude-sessions-panel">GitHub repository →</a></div>
   </article>
   <article class="proj case">
-    <h3>P&amp;L for every SKU<span class="badge">case</span></h3>
-    <p class="ctx">Fragrance brand · marketplaces</p>
-    <p>A daily profit report for each of ~400 SKUs with full allocation of marketplace fees, advertising and cost of goods.</p>
-    <ul><li>share of ad budget on loss-making SKUs: 11% → 0.7%</li><li>losses on those SKUs fell 23-fold</li><li>11 people use the report every day, including the owners</li></ul>
-    <div class="st">SQL · PostgreSQL · Power BI · Google Sheets</div><div class="more"><a href="../../en/#money">Read the case →</a></div>
+    <h3>Brand data warehouse and analytics pipeline<span class="badge">case</span></h3>
+    <p class="ctx">Fragrance brand · first and only data engineer</p>
+    <p>From scratch: from manual reports in Google Sheets to automated nightly processing on a server.</p>
+    <ul><li>320 hours of manual work per month removed from the team</li><li>recalculation: almost a day → 29 seconds</li><li>2,577 unit and 840 integration tests</li></ul>
+    <div class="st">Python · PostgreSQL · Airflow · dbt · Docker</div><div class="more"><a href="../../en/#case-dwh">Read the case →</a></div>
   </article>
   <article class="proj case">
-    <h3>Where the company was losing money<span class="badge">case</span></h3>
-    <p class="ctx">Fragrance brand · management P&amp;L</p>
-    <p>Split the drop in cost shares into price and per-unit cost effects and moved pricing to daily recalculation.</p>
-    <ul><li>cost of goods: 30% → 16% of revenue</li><li>logistics: 9% → 5.5% of revenue</li><li>prices are recalculated daily from actual logistics and unit cost</li></ul>
-    <div class="st">SQL · Python · Google Sheets</div><div class="more"><a href="../../en/#money">Read the case →</a></div>
+    <h3>Multi-tenant ETL service<span class="badge">case</span></h3>
+    <p class="ctx">Personal project · marketplaces</p>
+    <p>One warehouse for many sellers with each client data isolated.</p>
+    <ul><li>2 sellers, 69 API loaders, 4,600+ tests</li><li>full run: 225.6 → 82.5 minutes, data mart build: 24 minutes → 16 seconds</li><li>client isolation verified on 56 tables</li></ul>
+    <div class="st">Python · PostgreSQL · Row Level Security · CI/CD</div><div class="more"><a href="../../en/#case-saas">Read the case →</a></div>
   </article>
   <article class="proj">
-    <h3>Replenishment and purchasing in one system</h3>
-    <p class="ctx">Home goods brand · 6 seller accounts on two marketplaces</p>
-    <p>Three models on a single product catalog: Wildberries replenishment by region, Ozon replenishment by cluster, supplier purchasing.</p>
-    <ul><li>12 hours of manual work per week → 0</li><li>the replenishment plan goes to logistics, the purchase plan to the head of purchasing</li><li>specs written for moving all models into the internal portal</li></ul>
-    <div class="st">Python · Wildberries and Ozon APIs · Airflow · Google Sheets</div>
-  </article>
-  <article class="proj">
-    <h3>Why profit dropped</h3>
+    <h3>Moving analytics to a cloud server</h3>
     <p class="ctx">Fragrance brand</p>
-    <p>Broke down the drop in Wildberries gross profit by cause and estimated sales lost to stock-outs.</p>
-    <ul><li>half of the drop came from product giveaways, half from changed marketplace terms: the payout share fell from 64% to 58%</li><li>estimated orders lost to empty warehouses over 90 days</li></ul>
-    <div class="st">SQL · PostgreSQL · Google Sheets</div>
-  </article>
-  <article class="proj">
-    <h3>Company financial plan</h3>
-    <p class="ctx">Fragrance brand</p>
-    <p>Annual financial plan by month and quarter plus a SKU-level P&amp;L plan, reconciled against actuals.</p>
-    <ul><li>17-sheet plan regularly reconciled with the management P&amp;L</li><li>found an error in the restocking calculation: Wildberries demand was understated 4.4-fold</li></ul>
-    <div class="st">Google Sheets · SQL</div>
-  </article>
-  <article class="proj">
-    <h3>Marketing analytics from scratch</h3>
-    <p class="ctx">Fragrance brand</p>
-    <p>Analytics of external traffic, influencer seeding and advertising for management.</p>
-    <ul><li>moved the external traffic report from manual exports to the API and a database: about 150k rows left the spreadsheets</li><li>the API revealed 9 substituted search queries with orders, while the seller account showed 1</li><li>TikTok seeding tracked with ad cost ratio per video</li><li>strategy session report: ad cost ratio, ROMI, CPS, plan vs actual</li></ul>
-    <div class="st">Wildberries API · PostgreSQL · Google Sheets</div>
-  </article>
-  <article class="proj">
-    <h3>Sales review playbook</h3>
-    <p class="ctx">Fragrance brand</p>
-    <p>Daily, weekly and monthly reviews: which metrics to check, in what order and which decisions follow.</p>
-    <ul><li>each review is a short note for management plus a workbook with pulse, breakdown and alerts</li><li>the same order of analysis at every level</li></ul>
-    <div class="st">SQL · Excel · Google Sheets</div>
-  </article>
-  <article class="proj">
-    <h3>Financial report reconciliation and methods for finance</h3>
-    <p class="ctx">Home goods brand</p>
-    <p>Reconciled marketplace reports against the APIs and documented calculation methods for the finance team.</p>
-    <ul><li>Ozon seller account report (179k rows) matched the API to the kopeck; found an error in the reference calculation</li><li>three methods: Wildberries P&amp;L, Ozon P&amp;L, average cost of goods</li><li>the cost reference covers 97.9% of Wildberries revenue</li></ul>
-    <div class="st">Python · Ozon API · Excel</div>
+    <p>The brand analytics moved from a laptop to a server with scheduled loads.</p>
+    <ul><li>orders refresh twice a day, stock every 4 hours</li><li>server disk usage: 80% → 30%</li><li>Yandex Direct spend allocated by product: 90 of 90 rows with no discrepancies</li></ul>
+    <div class="st">Docker · PostgreSQL · Yandex Direct API · GitHub Actions</div>
   </article>
   <article class="proj">
     <h3>Automated Wildberries financial breakdown</h3>
     <p class="ctx">Home goods brand</p>
-    <p>The fee breakdown is built from the API instead of a manual file.</p>
-    <ul><li>found 6,544 rows missing from the manual file, including penalties</li><li>all rows matched in the test reconciliation</li><li>built automatically on the server since December 2026</li></ul>
+    <p>The fee breakdown is built from the API on a server instead of a manual file.</p>
+    <ul><li>found 6,544 rows missing from the manual file, including penalties</li><li>all rows matched in the test reconciliation</li><li>runs automatically on the server since December 2026</li></ul>
     <div class="st">Python · Wildberries API · Excel</div>
   </article>
   <article class="proj">
-    <h3>Single product catalog</h3>
-    <p class="ctx">Home goods brand</p>
-    <p>One source of product codes, barcodes and listings for all calculations.</p>
-    <ul><li>2,045 barcodes and 280 product items</li><li>covers 8.2% of Wildberries and 19.2% of Ozon orders that the accounting system barcodes miss</li></ul>
-    <div class="st">Google Sheets · Python</div>
+    <h3>ETL for clients</h3>
+    <p class="ctx">Freelance</p>
+    <p>Moved clients Wildberries and Ozon exports from Google Sheets to Python ETL.</p>
+    <ul><li>4 pipelines replacing manual exports to spreadsheets</li></ul>
+    <div class="st">Python · PostgreSQL · gspread</div>
   </article>
   <article class="proj">
-    <h3>Specs for the internal portal</h3>
-    <p class="ctx">Home goods brand</p>
-    <p>Technical specifications for developers: purchasing, Wildberries and Ozon replenishment, Ozon P&amp;L.</p>
-    <ul><li>every spec includes a worked example with a reference table</li><li>acceptance means checking every portal number against the reference; the worked example matches to the unit</li></ul>
-    <div class="st">Excel · SQL</div>
+    <h3>Call recording and transcription</h3>
+    <p class="ctx">Personal project · macOS app</p>
+    <p>A menu bar app that records calls on its own, transcribes them locally on the Mac and prepares a summary.</p>
+    <ul><li>two audio tracks, local transcription and speaker separation</li><li>export to Google Docs and Telegram</li><li>tested on real team meetings</li></ul>
+    <div class="st">Swift · SwiftUI · ScreenCaptureKit · mlx-whisper · Python</div>
   </article>
   <article class="proj">
-    <h3>Niche analysis with MPSTATS</h3>
-    <p class="ctx">Home goods brand</p>
-    <p>Assessment of new product categories.</p>
-    <ul><li>showed that in FBS mode the top 500 includes 288 junk listings, about 60% of the top revenue</li><li>takeaway for the team: assess Wildberries niches in FBO mode</li></ul>
-    <div class="st">MPSTATS · Excel</div>
+    <h3>Live call translation</h3>
+    <p class="ctx">Personal project · macOS app</p>
+    <p>Bilingual call subtitles: Russian speech from the microphone and English from the call are recognized and translated right on the Mac; a voice mode also speaks the translation.</p>
+    <ul><li>recognition and translation run on the device, nothing leaves the Mac</li><li>combining Apple Speech with Whisper cut the Russian word error rate from 7.4% to 1.3% on a test dialogue</li><li>the translation appears about a second after the end of a phrase</li></ul>
+    <div class="st">Swift · Apple Speech · Translation · AVFoundation · mlx-whisper</div>
   </article>
   <article class="proj">
-    <h3>Wildberries fee audit for lawyers</h3>
-    <p class="ctx">Freelance · two seller cases against the marketplace</p>
-    <p>Checked the marketplace counter-calculation of logistics fees.</p>
-    <ul><li>showed overpayment due to inflated dimensions: one product was billed for 4 times its actual volume</li></ul>
-    <div class="st">Excel · Wildberries API</div>
-  </article>
-  <article class="proj">
-    <h3>Wildberries rates and logistics for 2024-2025</h3>
-    <p class="ctx">Freelance · seller community</p>
-    <p>Reconstructed the marketplace base rates and logistics for two years.</p>
-    <ul><li>base rates recovered for 24 of 24 months</li><li>an independent check against the lawyers data matched logistics at about 99%</li></ul>
-    <div class="st">Excel · Google Sheets</div>
+    <h3>Automatic time tracking</h3>
+    <p class="ctx">Personal project</p>
+    <p>Combines computer activity and AI session work into a single spreadsheet.</p>
+    <ul><li>ActivityWatch and Claude Code logs are merged into a Google Sheet every 10 minutes</li></ul>
+    <div class="st">Python · LaunchAgent · Google Sheets API</div>
   </article>
 </div>
 </section>
-<footer>Companies and clients are not named; figures are relative metrics and data volumes from real projects.</footer>
+<footer>Companies and clients are not named; figures are data volumes and metrics from real projects.</footer>
 </div>
 </body>
 </html>
