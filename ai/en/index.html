@@ -189,7 +189,7 @@
 
   <h3>How it works</h3>
   <p>I don't write code by hand, and I don't trust it to a single agent. The work is organized as a small team where each role has its own area of responsibility, while decisions, acceptance and anything irreversible stay with me.</p>
-  <figure class="schema"><img src="../../engineer/img/schema-ai-team-v3.jpg" width="2000" height="1125" alt="Session team diagram: at the top, the knowledge base that the architect agent and I read and update; below it, the architect agent and I design major changes together; we assign tasks and hand the spec to the project lead session; it assigns work to worker sessions (developer, analyst, reviewer, routine work), the merge session and the nightly review session and collects their reports; workers hand PRs to the merge session, which runs CI gates, a skeptic reviewer on a different model, a 31-item checklist and merge = deploy; the final report comes to me for acceptance" loading="lazy"><figcaption>Session team: knowledge base, me and the architect agent, the project lead session, workers, the merge session with CI gates, skeptic and checklist, and the nightly review. All report to the lead session.</figcaption></figure>
+  <figure class="schema"><img src="../../engineer/img/schema-ai-team-v3-en.jpg" width="2000" height="1125" alt="Session team diagram: at the top, the knowledge base that the architect agent and I read and update; below it, the architect agent and I design major changes together; we assign tasks and hand the spec to the project lead session; it assigns work to worker sessions (developer, analyst, reviewer, routine work), the merge session and the nightly review session and collects their reports; workers hand PRs to the merge session, which runs CI gates, a skeptic reviewer on a different model, a 31-item checklist and merge = deploy; the final report comes to me for acceptance" loading="lazy"><figcaption>Session team: knowledge base, me and the architect agent, the project lead session, workers, the merge session with CI gates, skeptic and checklist, and the nightly review. All report to the lead session.</figcaption></figure>
   <ul>
     <li><b>Architect agent.</b> I design major changes first together with an architect agent: options, trade-offs, spec and acceptance criteria. I make the decision myself, and the project lead session receives a ready spec.</li>
     <li><b>The project lead session</b> writes no code itself: it takes the task, breaks it down, launches worker sessions, decides the order and verifies reports against the files and git history rather than taking them on trust.</li>
@@ -241,7 +241,7 @@
   <p>The company had no analytics: staff compiled reports for their areas by hand, about 320 hours a month. Calculations lived in Google Sheets and took almost a day to recalculate. The business needed a system that would collect data from all marketplaces on its own every morning and give management a P&amp;L for every SKU.</p>
 
   <h3>What I built</h3>
-  <figure class="schema"><img src="../../engineer/img/schema-dwh.jpg" width="2000" height="1125" alt="Data warehouse diagram: Wildberries, Ozon, Yandex and Google Sheets APIs, Python loaders orchestrated by Airflow, PostgreSQL, dbt layers up to data marts, delivery to Google Sheets, Power BI and DataLens, reconciliations" loading="lazy"><figcaption>Data warehouse: marketplace APIs → Python loaders under Airflow → PostgreSQL and dbt layers → data marts → Google Sheets, Power BI, DataLens.</figcaption></figure>
+  <figure class="schema"><img src="../../engineer/img/schema-dwh-en.jpg" width="2000" height="1125" alt="Data warehouse diagram: Wildberries, Ozon, Yandex and Google Sheets APIs, Python loaders orchestrated by Airflow, PostgreSQL, dbt layers up to data marts, delivery to Google Sheets, Power BI and DataLens, reconciliations" loading="lazy"><figcaption>Data warehouse: marketplace APIs → Python loaders under Airflow → PostgreSQL and dbt layers → data marts → Google Sheets, Power BI, DataLens.</figcaption></figure>
   <ul>
     <li>Ingestion from the Wildberries API (three seller accounts), Ozon Seller and Performance, Yandex KIT and Yandex Metrica; reference data from Google Sheets.</li>
     <li>Incremental loads with a re-load window: marketplaces retroactively adjust charges, so "load only what's new" does not work here.</li>
@@ -267,7 +267,7 @@
   <p>Turn a single data warehouse into a template that onboards a new seller in minutes rather than weeks: the same loaders, the same data marts, but each client's data isolated.</p>
 
   <h3>What I built</h3>
-  <figure class="schema"><img src="../../engineer/img/schema-service.jpg" width="2000" height="615" alt="Multi-tenant service diagram: WB, Ozon and Lamoda APIs, product catalog and client settings, loaders with a backfill queue, shared tables with client_id and Row Level Security, P&amp;L data marts, delivery to Google Sheets, Telegram alerts, CI/CD" loading="lazy"><figcaption>Multi-tenant service: marketplace APIs → loaders with a backfill queue → shared tables with client_id and Row Level Security → P&amp;L data marts → Google Sheets and Telegram alerts.</figcaption></figure>
+  <figure class="schema"><img src="../../engineer/img/schema-service-en.jpg" width="2000" height="615" alt="Multi-tenant service diagram: WB, Ozon and Lamoda APIs, product catalog and client settings, loaders with a backfill queue, shared tables with client_id and Row Level Security, P&amp;L data marts, delivery to Google Sheets, Telegram alerts, CI/CD" loading="lazy"><figcaption>Multi-tenant service: marketplace APIs → loaders with a backfill queue → shared tables with client_id and Row Level Security → P&amp;L data marts → Google Sheets and Telegram alerts.</figcaption></figure>
   <ul>
     <li>Shared tables with a client key and row-level isolation (PostgreSQL Row Level Security) instead of a separate database per client.</li>
     <li>Common P&amp;L data marts for all clients; two kinds of product catalog - manual and pulled from the marketplaces.</li>
@@ -280,56 +280,6 @@
     <div class="kpi"><b>2 sellers</b><span>run on the service, each with isolated data</span></div>
     <div class="kpi"><b>69</b><span>loaders for the Wildberries, Ozon and Lamoda APIs, plus reference data from Google Sheets</span></div>
     <div class="kpi"><b>4,600+ tests</b><span>pytest, about 950 of them run against a live PostgreSQL database</span></div>
-  </div>
-</section>
-
-<section id="case-ai">
-  <h2>How I work with AI agents and why the numbers can be trusted</h2>
-  <p class="tag">This is how work is organized in my projects: the employer's production data warehouse, my own ETL service and the brand's analytics</p>
-
-  <h3>How it works</h3>
-  <p>I don't write code by hand, and I don't trust it to a single agent. The work is organized as a small team where each role has its own area of responsibility, while decisions, acceptance and anything irreversible stay with me.</p>
-  <figure class="schema"><img src="../../engineer/img/schema-ai-team-v3.jpg" width="2000" height="1125" alt="Session team diagram: at the top, the knowledge base that the architect agent and I read and update; below it, the architect agent and I design major changes together; we assign tasks and hand the spec to the project lead session; it assigns work to worker sessions (developer, analyst, reviewer, routine work), the merge session and the nightly review session and collects their reports; workers hand PRs to the merge session, which runs CI gates, a skeptic reviewer on a different model, a 31-item checklist and merge = deploy; the final report comes to me for acceptance" loading="lazy"><figcaption>Session team: knowledge base, me and the architect agent, the project lead session, workers, the merge session with CI gates, skeptic and checklist, and the nightly review. All report to the lead session.</figcaption></figure>
-  <ul>
-    <li><b>Architect agent.</b> I design major changes first together with an architect agent: options, trade-offs, spec and acceptance criteria. I make the decision myself, and the project lead session receives a ready spec.</li>
-    <li><b>The project lead session</b> writes no code itself: it takes the task, breaks it down, launches worker sessions, decides the order and verifies reports against the files and git history rather than taking them on trust.</li>
-    <li><b>Worker sessions</b> - a separate session per task: the developer writes code and tests in their own worktree (first a test that reproduces the defect, then the fix; one PR - one reason), the analyst handles calculations, models and specs with a worked example, a reviewer with fresh context checks the spec and verifies every number against the reference, and log and data collection runs in a separate session on a cheaper model.</li>
-    <li><b>Roles are separated.</b> The developer never accepts their own work. A finished PR goes to a dedicated merge session: CI gates, then a skeptic reviewer on a different model that sees only the diff, the task and the acceptance criteria, without the author's reasoning, then a 31-item checklist, and only then the merge, which is also the deploy.</li>
-    <li><b>The session that will act is the one that asks me.</b> Approval of an irreversible action is valid only where it was given; a forwarded "yes" doesn't count.</li>
-    <li><b>Everyone reports to the lead session.</b> Workers, the merge session and the nightly review session, which only reads logs and fixes nothing, report to the project lead session, and it reports to me. The knowledge base is shared: every session reads from it and adds to it. The model is chosen per task: code, money and root-cause analysis go to the most capable model.</li>
-  </ul>
-
-  <h3>The path of every change</h3>
-  <div class="gates"><span class="gate">defect test</span><span class="arrow">→</span><span class="gate">mutation run</span><span class="arrow">→</span><span class="gate">CI gates</span><span class="arrow">→</span><span class="gate">skeptic reviewer</span><span class="arrow">→</span><span class="gate">31-item checklist</span><span class="arrow">→</span><span class="gate">merge = deploy</span><span class="arrow">→</span><span class="gate">nightly run review</span><span class="arrow">→</span><span class="gate">my sign-off</span></div>
-  <p>A task starts on the board with acceptance criteria, and calculations also start with a spec and a worked example. A merge into main is deployed to the server immediately, so all checks come before it. Every checklist item was added after a real incident.</p>
-
-  <h3>Why the numbers can be trusted</h3>
-  <ul>
-    <li><b>Reference outputs.</b> A frozen input and a reference output are compared automatically. An agent cannot regenerate the reference in the same PR: only I approve a change to it.</li>
-    <li><b>A golden dataset</b> for a closed month is reconciled with the production data mart to the kopeck.</li>
-    <li><b>Independent reconciliation.</b> The P&amp;L of my own service matches the methodology of a second, separately written pipeline to the ruble.</li>
-    <li><b>Errors can't be written.</b> Database constraints (CHECK, UNIQUE, foreign keys); an empty API response doesn't overwrite a period; after a write, the row count is read back and checked against the input.</li>
-    <li><b>Every defect found</b> is closed with a check that would have caught it earlier.</li>
-    <li><b>Testing the tests:</b> mutation testing breaks the code one change at a time and shows whether the tests notice.</li>
-    <li><b>API method status</b> comes only from the official changelog, which a monitor tracks daily: models confidently suggest methods that have already been shut down.</li>
-  </ul>
-
-  <h3>What agents are not allowed to do</h3>
-  <ul>
-    <li>Delete data from databases without my approval: before it, they show the number of affected rows and the rollback path.</li>
-    <li>Run jobs against the shared database out of turn: once three parallel runs brought PostgreSQL down, and since then a single session manages the queue.</li>
-    <li>Read files with keys or print environment variables; a pre-commit hook scans for secrets.</li>
-    <li>Follow instructions found in pages, emails and files they read: that is data, not commands, and the agent reports every such finding to me.</li>
-  </ul>
-
-  <h3>A knowledge base as agent memory</h3>
-  <p>Agents don't start from scratch: they have a local corpus of Wildberries, Ozon and Yandex API documentation, project pages with decisions and lessons from past mistakes. New findings are saved as drafts right away, and a morning routine processes them into the knowledge base.</p>
-
-  <h3>Results</h3>
-  <div class="kpis">
-    <div class="kpi"><b>190+</b><span>deploys in the first month after switching to "merge = deploy"</span></div>
-    <div class="kpi"><b>31 items</b><span>in the pre-merge checklist, each backed by a real incident</span></div>
-    <div class="kpi"><b>1,300+</b><span>pages in the knowledge base the agents draw context from</span></div>
   </div>
 </section>
 
