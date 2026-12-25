@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Андрей Щекин - AI-first аналитик данных</title>
+<meta name="description" content="AI-first аналитик данных: аналитика и обработка данных вместе с ИИ-агентами, каждый результат сверен с источником.">
+<style>
+  :root {
+    --bg: #fbfaf7; --text: #1f2328; --muted: #5d6470; --line: #e3e0d8;
+    --accent: #1d5c4f; --accent-soft: #e6efec; --card: #ffffff; --note: #fff6dc;
+    --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15181c; --text: #e8e6e1; --muted: #a2a8b1; --line: #2c3138;
+            --accent: #7cc4ad; --accent-soft: #1f2b28; --card: #1b1f24; --note: #3a3320;
+            --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.6 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
+  .role { color: var(--accent); font-weight: 600; font-size: 19px; margin: 0 0 18px; }
+  .lead { font-size: 19px; margin: 0 0 20px; }
+  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px 24px; margin: 0 0 22px; }
+  .nums div { font-size: 14px; color: var(--muted); line-height: 1.35; }
+  .nums b { display: block; font-size: 24px; color: var(--accent); line-height: 1.2; white-space: nowrap; }
+  @media (prefers-color-scheme: dark) { .nums b { text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent); } }
+  .chips { display: grid; gap: 12px; margin: 24px 0 4px; }
+  .cg { display: grid; grid-template-columns: 210px 1fr; align-items: center; gap: 12px; }
+  @media (max-width: 560px) { .cg { grid-template-columns: 1fr; gap: 6px; } }
+  .grp { justify-self: start; padding-bottom: 3px; font-size: 13px; font-weight: 800;
+         text-transform: uppercase; letter-spacing: .07em; white-space: nowrap;
+         color: color-mix(in srgb, var(--h) 80%, #000); border-bottom: 2px solid var(--h); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; }
+  .chip { font-size: 15px; font-weight: 600; color: color-mix(in srgb, var(--h) 60%, var(--text)); }
+  .chip:not(:last-child)::after { content: "·"; margin: 0 10px; color: var(--muted); font-weight: 400; }
+  @media (prefers-color-scheme: dark) {
+    .grp { color: var(--h); text-shadow: 0 0 12px color-mix(in srgb, var(--h) 50%, transparent);
+           box-shadow: 0 6px 10px -8px var(--h); }
+    .chip { color: color-mix(in srgb, var(--h) 35%, #fff); }
+  }
+  .g1 { --h: #2f86e8; } .g2 { --h: #8a63ff; } .g3 { --h: #00b894; } .g4 { --h: #f47230; } .g5 { --h: #e0458b; } .g6 { --h: #14a8c4; }
+  .contacts { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 15px; }
+  .contacts a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }
+  .top h1 { margin-bottom: 8px; }
+  .lang { font-size: 15px; color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); white-space: nowrap; margin-left: auto; }
+  nav { display: flex; align-items: center; gap: 8px; padding: 8px; margin: 22px 0 0; font-size: 15px; overflow-x: auto;
+        background: color-mix(in srgb, var(--accent) 7%, var(--card)); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+        border-radius: 12px; box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 10%, transparent); }
+  nav a { color: var(--text); font-weight: 600; text-decoration: none; white-space: nowrap; padding: 7px 12px; border-radius: 8px;
+          background: color-mix(in srgb, var(--text) 6%, transparent); border: 1px solid color-mix(in srgb, var(--text) 14%, transparent); }
+  nav a:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+  nav a.all { margin-left: auto; color: var(--accent); font-weight: 800; background: color-mix(in srgb, var(--accent) 16%, transparent);
+              border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); }
+  @media (prefers-color-scheme: dark) { nav a.all { text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent);
+              box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 25%, transparent); } }
+  section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 28px; font-weight: 800; line-height: 1.25; margin: 0 0 10px; padding: 14px 18px;
+       border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0;
+       background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 18%, var(--card)), color-mix(in srgb, var(--accent) 4%, var(--card))); }
+  .tag { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
+  h3 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; text-transform: uppercase;
+       letter-spacing: .07em; color: var(--accent); margin: 30px 0 8px; }
+  h3::before { content: ""; width: 20px; height: 3px; border-radius: 2px; background: var(--accent);
+               box-shadow: 0 0 8px var(--accent); }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 22px 0 6px; }
+  .kpi { position: relative; overflow: hidden; border-radius: 12px; padding: 18px 18px 14px;
+         background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, var(--card)), var(--card) 75%);
+         border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+         box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 16%, transparent); }
+  .kpi::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+                 background: linear-gradient(90deg, var(--series-1), var(--accent), var(--series-3)); }
+  .kpi b { display: block; font-size: 32px; font-weight: 800; line-height: 1.15; margin-bottom: 4px;
+           background: linear-gradient(90deg, var(--accent), var(--series-1)); -webkit-background-clip: text;
+           background-clip: text; color: transparent; }
+  @media (prefers-color-scheme: dark) { .kpi b { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 45%, transparent)); } }
+  .kpi span { font-size: 14px; color: var(--muted); }
+  .chart { background: var(--accent-soft); border: 1px dashed var(--accent); border-radius: 10px;
+           padding: 22px; color: var(--muted); font-size: 15px; margin: 18px 0; }
+  .draft { background: var(--note); border-radius: 10px; padding: 14px 16px; font-size: 15px; margin: 16px 0; }
+  .stack { font-size: 15px; color: var(--muted); }
+  .viz-box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 8px; margin: 18px 0; }
+  .viz-title { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+  .viz-sub { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .viz { width: 100%; height: auto; display: block; font-family: inherit; }
+  .viz .grid { stroke: var(--line); stroke-width: 1; }
+  .viz .axis { stroke: var(--muted); stroke-width: 1; }
+  .viz .tick { fill: var(--muted); font-size: 12px; }
+  .viz .dlabel, .viz .rlabel { fill: var(--text); font-size: 13px; }
+  .viz .s1 { fill: var(--series-1); stroke: var(--series-1); }
+  .viz .s2 { fill: var(--series-2); stroke: var(--series-2); }
+  .viz .s3 { fill: var(--series-3); stroke: var(--series-3); }
+  .viz path.mark { stroke: none; }
+  :root { --glow: 45%; }
+  @media (prefers-color-scheme: dark) { :root { --glow: 75%; } }
+  .viz .mark.s1, .viz .line.s1, .viz .end.s1 { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--series-1) var(--glow), transparent)); }
+  .viz .mark.s2, .viz .line.s2, .viz .end.s2 { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--series-2) var(--glow), transparent)); }
+  .viz .mark.s3, .viz .line.s3, .viz .end.s3 { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--series-3) var(--glow), transparent)); }
+  .viz .area { stroke: none; }
+  .viz .end { stroke: var(--card); stroke-width: 2; }
+  .viz .vlabel { fill: var(--text); font-size: 13px; font-weight: 600; }
+  .viz .vnum { font-weight: 600; }
+  .viz .avg { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 5 4; opacity: .6; }
+  .viz .mark.hover { opacity: .75; }
+  .viz .line { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+  .viz .dot { stroke: var(--card); stroke-width: 2; display: none; }
+  .viz .cross { stroke: var(--muted); stroke-dasharray: 3 3; display: none; }
+  .viz .hit { fill: transparent; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin: 4px 0 6px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .sw.s1 { background: var(--series-1); } .sw.s2 { background: var(--series-2); } .sw.s3 { background: var(--series-3); }
+  .viz-tip { position: fixed; display: none; pointer-events: none; z-index: 10; background: var(--card); color: var(--text);
+             border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.45; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+  details { font-size: 13px; color: var(--muted); margin: 6px 0 4px; }
+  details table { border-collapse: collapse; margin-top: 6px; }
+  details td, details th { border-bottom: 1px solid var(--line); padding: 3px 10px 3px 0; text-align: right; }
+  details td:first-child, details th:first-child { text-align: left; }
+  .gates { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; margin: 10px 0 14px; }
+  .gate { padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text);
+          background: color-mix(in srgb, var(--accent) 12%, var(--card));
+          border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .gates .gate:last-child { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .gates .arrow { color: var(--accent); font-weight: 700; }
+  .tag a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+  footer { padding: 32px 0 56px; font-size: 15px; color: var(--muted); }
+  @media (max-width: 560px) {
+    h1 { font-size: 28px; } h2 { font-size: 22px; padding: 12px 14px; } .lead { font-size: 17px; }
+    nav { flex-wrap: wrap; overflow-x: visible; gap: 4px; } nav a { padding: 6px 10px; } nav a.all { margin-left: 0; }
+    .nums b { font-size: 21px; } .kpi b { font-size: 26px; }
+    .contacts { gap: 8px 14px; font-size: 14px; }
+    /* графики и схемы на телефоне не сжимаются до нечитаемого: прокрутка по горизонтали внутри блока */
+    .viz-box, .schema { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .viz-box .viz, .viz-box .arch { min-width: 640px; }
+    .schema img { width: 900px; max-width: none; }
+  }
+  /* полосы прокрутки в изумрудных тонах */
+  :root { --sb-thumb: #14a37f; --sb-track: color-mix(in srgb, #14a37f 10%, var(--bg)); }
+  @media (prefers-color-scheme: dark) { :root { --sb-thumb: #23b892; --sb-track: color-mix(in srgb, #23b892 12%, var(--bg)); } }
+  html, nav, .viz-box, .schema { scrollbar-color: var(--sb-thumb) var(--sb-track); scrollbar-width: thin; }
+  ::-webkit-scrollbar { width: 10px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--sb-track); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #0e8f6e, var(--sb-thumb)); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2fd1a6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="top"><h1>Андрей Щекин</h1><a class="lang" href="en/">English version</a></div>
+  <p class="role">AI-first аналитик данных · Wildberries, Ozon</p>
+  <p class="lead">Строю аналитику вместе с ИИ-агентами: проектирую процесс, задаю критерии приёмки и проверяю каждый результат по исходным данным, а рутину берут на себя агенты. За этим 4 года аналитики маркетплейсов и 10+ лет в продажах FMCG, поэтому работу я оцениваю в деньгах, а не в количестве выкладок.</p>
+  <div class="nums"><div><b>190+ выкладок</b>за первый месяц разработки с ИИ-агентами</div><div><b>191 проверка</b>в методической базе, по которой работают агенты</div><div><b>в 23 раза</b>снизился убыток по убыточным артикулам</div></div>
+  <div class="contacts">
+    <a href="mailto:id378724@gmail.com">id378724@gmail.com</a>
+    <a href="https://t.me/Smart_analytics_AV">Telegram: @Smart_analytics_AV</a>
+    <a href="Shchekin_AI_First_Data_Analyst_CV_RU.pdf" target="_blank" rel="noopener">Резюме (PDF)</a>
+    <a href="Shchekin_AI_First_Data_Analyst_CV_EN.pdf" target="_blank" rel="noopener">CV in English (PDF)</a>
+    <a href="../analyst/">Портфолио аналитика данных</a>
+  </div>
+  <div class="chips" aria-label="Инструменты">
+    <span class="cg g2"><span class="grp">Работа с ИИ</span><span class="tools"><span class="chip">Claude Code</span><span class="chip">команда ИИ-агентов</span><span class="chip">ревью другой моделью</span><span class="chip">база знаний агентов</span></span></span>
+    <span class="cg g6"><span class="grp">Контроль</span><span class="tools"><span class="chip">тесты</span><span class="chip">мутационное тестирование</span><span class="chip">шлюзы CI</span><span class="chip">эталоны</span><span class="chip">сверка</span></span></span>
+    <span class="cg g1"><span class="grp">Данные</span><span class="tools"><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">dbt</span><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">Airflow</span></span></span>
+    <span class="cg g4"><span class="grp">BI</span><span class="tools"><span class="chip">Power BI</span><span class="chip">DataLens</span><span class="chip">Excel</span><span class="chip">Google Sheets</span></span></span>
+    <span class="cg g5"><span class="grp">Методы</span><span class="tools"><span class="chip">юнит-экономика</span><span class="chip">P&amp;L</span><span class="chip">план-факт</span><span class="chip">финансовый план</span></span></span>
+  </div>
+</header>
+
+<nav>
+  <a href="#agents">ИИ-агенты</a>
+  <a href="#base">Методическая база</a>
+  <a href="#trust">Как я проверяю ИИ</a>
+  <a href="#money">Результаты</a>
+  <a class="all" href="../analyst/projects/">Все проекты →</a>
+</nav>
+
+<section id="agents">
+  <h2>Разработка командой ИИ-агентов</h2>
+  <p class="tag">Первый и единственный аналитик и дата-инженер в компании · ETL, витрины и ежедневная отчётность</p>
+
+  <h3>Задача</h3>
+  <p>Одному человеку нужно было построить и поддерживать всю обработку данных продавца на маркетплейсах - выгрузки из пяти API маркетплейсов и сервисов аналитики, витрины в PostgreSQL, финансовые отчёты и дашборды для руководства - и быстро её менять, не ломая цифры, на которые каждое утро опираются собственники и финансовый директор.</p>
+
+  <h3>Как устроен процесс</h3>
+  <div class="gates"><span class="gate">задача и критерии приёмки - я</span><span class="arrow">→</span><span class="gate">реализация - агент</span><span class="arrow">→</span><span class="gate">ревью - агент на другой модели</span><span class="arrow">→</span><span class="gate">тесты и мутационное тестирование</span><span class="arrow">→</span><span class="gate">шлюзы CI</span><span class="arrow">→</span><span class="gate">чеклист из 31 пункта</span><span class="arrow">→</span><span class="gate">выкладка</span></div>
+  <ul>
+    <li><b>Разведённые роли.</b> Архитектуру и критерии приёмки задаю я до того, как написана первая строка кода; один агент реализует, другой - на другой модели - делает ревью.</li>
+    <li><b>Проверки, которые ловят слабые тесты.</b> Мутационное тестирование показывает, заметят ли тесты сломанный расчёт, а не только то, что они проходят.</li>
+    <li><b>Цифры сверяются с источником.</b> Каждое изменение отчёта сверяется с официальными отчётами маркетплейсов и с эталонными наборами данных.</li>
+    <li><b>Решение остаётся за мной.</b> Агенты предлагают и делают; что уходит в работу и что попадает к руководству, решаю я.</li>
+  </ul>
+
+  <h3>Результат</h3>
+  <div class="kpis">
+    <div class="kpi"><b>190+</b><span>выкладок за первый месяц работы по этому процессу</span></div>
+    <div class="kpi"><b>31 пункт</b><span>в чеклисте, который проходит каждая выкладка</span></div>
+    <div class="kpi"><b>0</b><span>расхождений в сверке: автоматическая выгрузка сходится с отчётами маркетплейсов до рубля</span></div>
+  </div>
+</section>
+
+<section id="base">
+  <h2>Методическая база, по которой работают агенты</h2>
+  <p class="tag">Агенты опираются на эту базу, а не на память модели · Obsidian · Claude Code</p>
+
+  <h3>Порядок любого разбора</h3>
+  <div class="gates"><span class="gate">допуск данных</span><span class="arrow">→</span><span class="gate">профиль бизнеса</span><span class="arrow">→</span><span class="gate">ситуация</span><span class="arrow">→</span><span class="gate">дерево денег</span><span class="arrow">→</span><span class="gate">ложные выводы</span><span class="arrow">→</span><span class="gate">наша причина или площадка</span><span class="arrow">→</span><span class="gate">записка с решением</span><span class="arrow">→</span><span class="gate">проверка эффекта</span></div>
+
+  <h3>Что в базе</h3>
+  <ul>
+    <li><b>Каталог аналитики маркетплейсов</b> - 191 показатель и проверка в 18 группах: от рынка и ассортимента до цены, рекламы, запасов и финансов.</li>
+    <li><b>Справочник формул</b> юнит-экономики и P&amp;L для обеих площадок: комиссии, логистика, хранение, реклама, налоги.</li>
+    <li><b>Уроки из сверок</b>: где маркетплейсы расходятся сами с собой и как это поймать до того, как цифра попадёт к руководству.</li>
+    <li><b>57 книг и первоисточников</b> по аналитике e-commerce, отобранных и проверенных.</li>
+  </ul>
+  <p>Каждый разбор идёт по одним и тем же проверкам, а находки из каждого проекта сразу пополняют базу, поэтому новый разбор начинается с накопленного опыта, а не с нуля.</p>
+</section>
+
+<section id="trust">
+  <h2>Как я проверяю ИИ</h2>
+  <p class="tag">Правила для каждой задачи, которую получает агент</p>
+  <ul>
+    <li><b>Сначала критерии приёмки.</b> До начала работы записываю, что значит «готово» и как это будет проверено.</li>
+    <li><b>Второе мнение от другой модели.</b> У ревьюера нет тех же слепых пятен, что у автора.</li>
+    <li><b>Источник важнее объяснения.</b> Цифра, которая не сходится с исходным отчётом, - ошибка, каким бы убедительным ни было объяснение.</li>
+    <li><b>Методы из базы, а не из памяти.</b> Модели помнят устаревшие правила и отключённые методы API; агенты берут формулы и порядок работы из поддерживаемой базы.</li>
+  </ul>
+</section>
+
+<section id="money">
+  <h2>Что это дало в деньгах</h2>
+  <p class="tag">Парфюмерный бренд на маркетплейсах · около 400 артикулов · подробности в <a href="../analyst/">портфолио аналитика данных</a></p>
+  <div class="kpis">
+    <div class="kpi"><b>11% → 0,7%</b><span>доля рекламного бюджета на убыточные артикулы, 1П 2025 → 1П 2026</span></div>
+    <div class="kpi"><b>30% → 16%</b><span>себестоимость в выручке после перехода на ежедневный пересчёт цен</span></div>
+    <div class="kpi"><b>320 часов</b><span>ручной работы в месяц сняты с коллег</span></div>
+    <div class="kpi"><b>29 секунд</b><span>на пересчёт, который раньше занимал почти сутки</span></div>
+  </div>
+  <p>Ежедневной отчётностью пользуются 11 человек, включая собственников, финансового, операционного и коммерческого директоров.</p>
+</section>
+
+<footer>
+  Компании и клиенты не названы; цифры - относительные показатели из реальных проектов.
+</footer>
+
+</div>
+</body>
+</html>
