@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Андрей Щекин - проекты AI-first аналитика данных</title>
+<meta name="description" content="Реализованные проекты: что сделано и какой результат. Отмеченные как кейс разобраны подробно на основной странице.">
+<style>
+  :root {
+    --bg: #fbfaf7; --text: #1f2328; --muted: #5d6470; --line: #e3e0d8;
+    --accent: #1d5c4f; --accent-soft: #e6efec; --card: #ffffff; --note: #fff6dc;
+    --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15181c; --text: #e8e6e1; --muted: #a2a8b1; --line: #2c3138;
+            --accent: #7cc4ad; --accent-soft: #1f2b28; --card: #1b1f24; --note: #3a3320;
+            --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.6 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
+  .role { color: var(--accent); font-weight: 600; font-size: 19px; margin: 0 0 18px; }
+  .lead { font-size: 19px; margin: 0 0 20px; }
+  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px 24px; margin: 0 0 22px; }
+  .nums div { font-size: 14px; color: var(--muted); line-height: 1.35; }
+  .nums b { display: block; font-size: 24px; color: var(--accent); line-height: 1.2; white-space: nowrap; }
+  @media (prefers-color-scheme: dark) { .nums b { text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent); } }
+  .chips { display: grid; gap: 12px; margin: 24px 0 4px; }
+  .cg { display: grid; grid-template-columns: 210px 1fr; align-items: center; gap: 12px; }
+  @media (max-width: 560px) { .cg { grid-template-columns: 1fr; gap: 6px; } }
+  .grp { justify-self: start; padding-bottom: 3px; font-size: 13px; font-weight: 800;
+         text-transform: uppercase; letter-spacing: .07em; white-space: nowrap;
+         color: color-mix(in srgb, var(--h) 80%, #000); border-bottom: 2px solid var(--h); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; }
+  .chip { font-size: 15px; font-weight: 600; color: color-mix(in srgb, var(--h) 60%, var(--text)); }
+  .chip:not(:last-child)::after { content: "·"; margin: 0 10px; color: var(--muted); font-weight: 400; }
+  @media (prefers-color-scheme: dark) {
+    .grp { color: var(--h); text-shadow: 0 0 12px color-mix(in srgb, var(--h) 50%, transparent);
+           box-shadow: 0 6px 10px -8px var(--h); }
+    .chip { color: color-mix(in srgb, var(--h) 35%, #fff); }
+  }
+  .g1 { --h: #2f86e8; } .g2 { --h: #8a63ff; } .g3 { --h: #00b894; } .g4 { --h: #f47230; } .g5 { --h: #e0458b; } .g6 { --h: #14a8c4; }
+  .contacts { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 15px; }
+  .contacts a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+  nav { display: flex; gap: 18px; padding: 14px 0; font-size: 15px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+  section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 28px; font-weight: 800; line-height: 1.25; margin: 0 0 8px; padding-left: 16px;
+       border-left: 4px solid var(--accent); }
+  .tag { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
+  h3 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; text-transform: uppercase;
+       letter-spacing: .07em; color: var(--accent); margin: 30px 0 8px; }
+  h3::before { content: ""; width: 20px; height: 3px; border-radius: 2px; background: var(--accent);
+               box-shadow: 0 0 8px var(--accent); }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 22px 0 6px; }
+  .kpi { position: relative; overflow: hidden; border-radius: 12px; padding: 18px 18px 14px;
+         background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, var(--card)), var(--card) 75%);
+         border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+         box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 16%, transparent); }
+  .kpi::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+                 background: linear-gradient(90deg, var(--series-1), var(--accent), var(--series-3)); }
+  .kpi b { display: block; font-size: 32px; font-weight: 800; line-height: 1.15; margin-bottom: 4px;
+           background: linear-gradient(90deg, var(--accent), var(--series-1)); -webkit-background-clip: text;
+           background-clip: text; color: transparent; }
+  @media (prefers-color-scheme: dark) { .kpi b { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 45%, transparent)); } }
+  .kpi span { font-size: 14px; color: var(--muted); }
+  .chart { background: var(--accent-soft); border: 1px dashed var(--accent); border-radius: 10px;
+           padding: 22px; color: var(--muted); font-size: 15px; margin: 18px 0; }
+  .draft { background: var(--note); border-radius: 10px; padding: 14px 16px; font-size: 15px; margin: 16px 0; }
+  .stack { font-size: 15px; color: var(--muted); }
+  .viz-box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 8px; margin: 18px 0; }
+  .viz-title { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+  .viz-sub { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .viz { width: 100%; height: auto; display: block; font-family: inherit; }
+  .viz .grid { stroke: var(--line); stroke-width: 1; }
+  .viz .axis { stroke: var(--muted); stroke-width: 1; }
+  .viz .tick { fill: var(--muted); font-size: 12px; }
+  .viz .dlabel, .viz .rlabel { fill: var(--text); font-size: 13px; }
+  .viz .s1 { fill: var(--series-1); stroke: var(--series-1); }
+  .viz .s2 { fill: var(--series-2); stroke: var(--series-2); }
+  .viz .s3 { fill: var(--series-3); stroke: var(--series-3); }
+  .viz path.mark { stroke: none; }
+  :root { --glow: 45%; }
+  @media (prefers-color-scheme: dark) { :root { --glow: 75%; } }
+  .viz .mark.s1, .viz .line.s1, .viz .end.s1 { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--series-1) var(--glow), transparent)); }
+  .viz .mark.s2, .viz .line.s2, .viz .end.s2 { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--series-2) var(--glow), transparent)); }
+  .viz .mark.s3, .viz .line.s3, .viz .end.s3 { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--series-3) var(--glow), transparent)); }
+  .viz .area { stroke: none; }
+  .viz .end { stroke: var(--card); stroke-width: 2; }
+  .viz .vlabel { fill: var(--text); font-size: 13px; font-weight: 600; }
+  .viz .vnum { font-weight: 600; }
+  .viz .avg { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 5 4; opacity: .6; }
+  .viz .mark.hover { opacity: .75; }
+  .viz .line { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+  .viz .dot { stroke: var(--card); stroke-width: 2; display: none; }
+  .viz .cross { stroke: var(--muted); stroke-dasharray: 3 3; display: none; }
+  .viz .hit { fill: transparent; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin: 4px 0 6px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .sw.s1 { background: var(--series-1); } .sw.s2 { background: var(--series-2); } .sw.s3 { background: var(--series-3); }
+  .viz-tip { position: fixed; display: none; pointer-events: none; z-index: 10; background: var(--card); color: var(--text);
+             border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.45; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+  details { font-size: 13px; color: var(--muted); margin: 6px 0 4px; }
+  details table { border-collapse: collapse; margin-top: 6px; }
+  details td, details th { border-bottom: 1px solid var(--line); padding: 3px 10px 3px 0; text-align: right; }
+  details td:first-child, details th:first-child { text-align: left; }
+  .gates { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; margin: 10px 0 14px; }
+  .gate { padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--text);
+          background: color-mix(in srgb, var(--accent) 12%, var(--card));
+          border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .gate:last-child { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .gates .arrow { color: var(--accent); font-weight: 700; }
+  footer { padding: 32px 0 56px; font-size: 15px; color: var(--muted); }
+  @media (max-width: 560px) {
+    h1 { font-size: 28px; } h2 { font-size: 22px; padding-left: 12px; } .lead { font-size: 17px; }
+    nav { flex-wrap: wrap; overflow-x: visible; gap: 8px 16px; }
+    .nums b { font-size: 21px; } .kpi b { font-size: 26px; }
+    .contacts { gap: 8px 14px; font-size: 14px; }
+    /* графики и схемы на телефоне не сжимаются до нечитаемого: прокрутка по горизонтали внутри блока */
+    .viz-box, .schema { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .viz-box .viz, .viz-box .arch { min-width: 640px; }
+    .schema img { width: 900px; max-width: none; }
+  }
+
+  .back { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 15px; margin: 0 0 6px; }
+  .back a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+  .plist { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin: 24px 0 8px; }
+  .proj { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 14px; display: flex; flex-direction: column; }
+  .proj.case { border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+               box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 12%, transparent); }
+  .proj h3 { margin: 0 0 4px; font-size: 18px; text-transform: none; letter-spacing: 0; color: var(--text); display: block; }
+  .proj h3::before { display: none; }
+  .proj .ctx { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+  .proj p { margin: 0 0 8px; font-size: 15px; }
+  .proj ul { margin: 0 0 10px; padding-left: 20px; font-size: 15px; }
+  .proj li { margin: 3px 0; }
+  .proj .st { margin-top: auto; font-size: 13px; color: color-mix(in srgb, var(--accent) 70%, var(--text)); font-weight: 600; }
+  .proj .more { font-size: 14px; margin-top: 8px; }
+  .proj .more a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+  .badge { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+           color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+  @media (max-width: 560px) { .plist { grid-template-columns: 1fr; } }
+  /* полосы прокрутки в изумрудных тонах */
+  :root { --sb-thumb: #14a37f; --sb-track: color-mix(in srgb, #14a37f 10%, var(--bg)); }
+  @media (prefers-color-scheme: dark) { :root { --sb-thumb: #23b892; --sb-track: color-mix(in srgb, #23b892 12%, var(--bg)); } }
+  html, nav, .viz-box, .schema { scrollbar-color: var(--sb-thumb) var(--sb-track); scrollbar-width: thin; }
+  ::-webkit-scrollbar { width: 10px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--sb-track); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #0e8f6e, var(--sb-thumb)); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2fd1a6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Андрей Щекин</h1>
+  <p class="role">AI-first аналитик данных · проекты</p>
+  <p class="lead">Реализованные проекты: что сделано и какой результат. Отмеченные как кейс разобраны подробно на основной странице.</p>
+  <div class="back"><a href="../">← К резюме</a><a href="en/">English version</a></div>
+</header>
+<section>
+<div class="plist">
+  <article class="proj case">
+    <h3>Разработка командой ИИ-агентов<span class="badge">кейс</span></h3>
+    <p class="ctx">Парфюмерный бренд · ETL, витрины и ежедневная отчётность</p>
+    <p>Процесс, в котором код пишут и проверяют агенты, а архитектуру и критерии приёмки задаю я и отвечаю за каждую выкладку.</p>
+    <ul><li>более 190 выкладок за первый месяц</li><li>ревью агентом на другой модели, мутационное тестирование, шлюзы CI и чеклист из 31 пункта</li><li>автоматическая выгрузка сходится с отчётами маркетплейсов до рубля</li></ul>
+    <div class="st">Claude Code · Python · PostgreSQL · Airflow · dbt</div><div class="more"><a href="../#agents">Подробнее в кейсе →</a></div>
+  </article>
+  <article class="proj case">
+    <h3>Своя методическая база<span class="badge">кейс</span></h3>
+    <p class="ctx">Собственный проект</p>
+    <p>Каталог аналитики маркетплейсов и порядок разбора, по которым работают мои ИИ-агенты вместо памяти модели.</p>
+    <ul><li>191 показатель и проверка в 18 группах</li><li>8 шагов каждого разбора</li><li>57 книг и первоисточников</li></ul>
+    <div class="st">Obsidian · Claude Code</div><div class="more"><a href="../#base">Подробнее в кейсе →</a></div>
+  </article>
+  <article class="proj case">
+    <h3>P&amp;L по каждому артикулу<span class="badge">кейс</span></h3>
+    <p class="ctx">Парфюмерный бренд · Wildberries и Ozon</p>
+    <p>Ежедневный отчёт прибыли по каждому из ~400 артикулов с полным разнесением затрат площадки, рекламы и себестоимости.</p>
+    <ul><li>доля рекламного бюджета на убыточные артикулы: 11% → 0,7%</li><li>убыток по этим артикулам снизился в 23 раза</li><li>11 человек каждый день работают с отчётом, включая собственников</li></ul>
+    <div class="st">SQL · PostgreSQL · Power BI · Google Sheets</div><div class="more"><a href="../#money">Подробнее в кейсе →</a></div>
+  </article>
+  <article class="proj case">
+    <h3>Где компания теряла деньги<span class="badge">кейс</span></h3>
+    <p class="ctx">Парфюмерный бренд · управленческий P&amp;L</p>
+    <p>Разложил снижение доли затрат на цену и затраты на единицу и перевёл цены на ежедневный пересчёт.</p>
+    <ul><li>доля себестоимости в выручке: 30% → 16%</li><li>доля логистики: 9% → 5,5%</li><li>цены пересчитываются каждый день по фактической логистике и себестоимости</li></ul>
+    <div class="st">SQL · Python · Google Sheets</div><div class="more"><a href="../#money">Подробнее в кейсе →</a></div>
+  </article>
+  <article class="proj">
+    <h3>Подсорт и закупка в одной системе</h3>
+    <p class="ctx">Бренд товаров для дома · 6 кабинетов на двух площадках</p>
+    <p>Три модели на одном справочнике товаров: подсорт Wildberries по округам, подсорт Ozon по кластерам, закупка у поставщика.</p>
+    <ul><li>12 часов ручной работы в неделю → 0</li><li>план подсорта уходит логисту, расчёт закупки - руководителю закупок</li><li>по всем моделям подготовлены ТЗ для переноса во внутренний портал</li></ul>
+    <div class="st">Python · API Wildberries и Ozon · Airflow · Google Sheets</div>
+  </article>
+  <article class="proj">
+    <h3>Почему упала прибыль</h3>
+    <p class="ctx">Парфюмерный бренд</p>
+    <p>Разложил падение валовой прибыли Wildberries на причины и оценил продажи, упущенные из-за отсутствия товара.</p>
+    <ul><li>половина падения - раздачи товара, половина - изменение условий маркетплейса: доля выплаты продавцу снизилась с 64% до 58%</li><li>оценены заказы, упущенные из-за пустых складов, за 90 дней</li></ul>
+    <div class="st">SQL · PostgreSQL · Google Sheets</div>
+  </article>
+  <article class="proj">
+    <h3>Финансовый план компании</h3>
+    <p class="ctx">Парфюмерный бренд</p>
+    <p>Годовой финансовый план по месяцам и кварталам и план P&amp;L по артикулам со сверкой с фактом.</p>
+    <ul><li>план на 17 листов с регулярной сверкой с управленческим P&amp;L</li><li>найдена ошибка в расчёте допоставок: потребность Wildberries была занижена в 4,4 раза</li></ul>
+    <div class="st">Google Sheets · SQL</div>
+  </article>
+  <article class="proj">
+    <h3>Маркетинговая аналитика с нуля</h3>
+    <p class="ctx">Парфюмерный бренд</p>
+    <p>Аналитика внешнего трафика, посевов и рекламы для руководства.</p>
+    <ul><li>отчёт по внешнему трафику переведён с ручных выгрузок на API и базу: из таблиц ушло около 150 тыс. строк</li><li>по API найдено 9 подменных поисковых запросов с заказами, в кабинете продавца был виден 1</li><li>учёт TikTok-посевов с ДРР по каждому ролику</li><li>отчёт к стратегической сессии: ДРР, ROMI, CPS, план-факт</li></ul>
+    <div class="st">API Wildberries · PostgreSQL · Google Sheets</div>
+  </article>
+  <article class="proj">
+    <h3>Регламент обзоров продаж</h3>
+    <p class="ctx">Парфюмерный бренд</p>
+    <p>Ежедневный, еженедельный и ежемесячный обзор: какие показатели смотреть, в каком порядке и какие решения принимать.</p>
+    <ul><li>каждый обзор - короткий текст для руководства и книга с пульсом, детализацией и сигналами</li><li>один порядок разбора на всех уровнях</li></ul>
+    <div class="st">SQL · Excel · Google Sheets</div>
+  </article>
+  <article class="proj">
+    <h3>Сверки финотчётов и методики для финотдела</h3>
+    <p class="ctx">Бренд товаров для дома</p>
+    <p>Сверка отчётов маркетплейсов с API и описание методик расчёта для финансистов.</p>
+    <ul><li>отчёт личного кабинета Ozon (179 тыс. строк) сверен с API до копейки, найдена ошибка в эталонном расчёте</li><li>три методики: P&amp;L Wildberries, P&amp;L Ozon, средняя себестоимость</li><li>справочник себестоимости покрывает 97,9% выручки Wildberries</li></ul>
+    <div class="st">Python · API Ozon · Excel</div>
+  </article>
+  <article class="proj">
+    <h3>Автосборка финансовой детализации Wildberries</h3>
+    <p class="ctx">Бренд товаров для дома</p>
+    <p>Детализация начислений собирается по API вместо ручного файла.</p>
+    <ul><li>найдено 6 544 строки, которых не было в ручном файле, в том числе штрафы</li><li>при тестовой сверке совпали все строки</li><li>с декабря 2026 собирается на сервере автоматически</li></ul>
+    <div class="st">Python · API Wildberries · Excel</div>
+  </article>
+  <article class="proj">
+    <h3>Единый справочник товаров</h3>
+    <p class="ctx">Бренд товаров для дома</p>
+    <p>Один источник кодов товаров, штрихкодов и карточек для всех расчётов.</p>
+    <ul><li>2 045 штрихкодов и 280 номенклатур</li><li>закрывает 8,2% заказов Wildberries и 19,2% заказов Ozon, которые не покрывают штрихкоды учётной системы</li></ul>
+    <div class="st">Google Sheets · Python</div>
+  </article>
+  <article class="proj">
+    <h3>ТЗ для внутреннего портала</h3>
+    <p class="ctx">Бренд товаров для дома</p>
+    <p>Технические задания для разработчиков: закупка, подсорт Wildberries и Ozon, P&amp;L Ozon.</p>
+    <ul><li>в каждом ТЗ - контрольный пример с эталонной таблицей</li><li>приёмка - сверка каждого числа портала с эталоном, контрольный пример сходится до штуки</li></ul>
+    <div class="st">Excel · SQL</div>
+  </article>
+  <article class="proj">
+    <h3>Анализ ниш по данным MPSTATS</h3>
+    <p class="ctx">Бренд товаров для дома</p>
+    <p>Оценка новых категорий для ассортимента.</p>
+    <ul><li>показал, что в режиме FBS в топ-500 попадают 288 «мусорных» карточек - около 60% выручки топа</li><li>вывод для команды: нишу на Wildberries оценивать в режиме FBO</li></ul>
+    <div class="st">MPSTATS · Excel</div>
+  </article>
+  <article class="proj">
+    <h3>Проверка начислений Wildberries для юристов</h3>
+    <p class="ctx">Фриланс · два дела продавцов против маркетплейса</p>
+    <p>Проверил контррасчёт маркетплейса по начислениям за логистику.</p>
+    <ul><li>показана переплата из-за завышенных габаритов: в одном товаре объём учтён в 4 раза больше фактического</li></ul>
+    <div class="st">Excel · API Wildberries</div>
+  </article>
+  <article class="proj">
+    <h3>Тарифы и логистика Wildberries за 2024-2025</h3>
+    <p class="ctx">Фриланс · клуб продавцов</p>
+    <p>Восстановил базовые тарифы и логистику маркетплейса за два года.</p>
+    <ul><li>базовые ставки найдены за 24 месяца из 24</li><li>независимая сверка с данными юристов совпала по логистике примерно на 99%</li></ul>
+    <div class="st">Excel · Google Sheets</div>
+  </article>
+</div>
+</section>
+<footer>Компании и клиенты не названы, цифры - относительные показатели и объёмы данных из реальных проектов.</footer>
+</div>
+</body>
+</html>
